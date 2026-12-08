@@ -1,0 +1,6 @@
+# Bundle patch for patent-bot-dsh. Installed into the desktop profile by
+# Plugin Manager; the Host half registers one HTTP prefix route and one tool.
+- insert:
+    - id: patent-agent
+      name: 'patent-bot-dsh'
+      config: {}

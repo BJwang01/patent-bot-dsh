@@ -1,0 +1,30 @@
+# 参考实现（独立仓库，不纳入本仓库）
+old-agent/
+
+# 设计原始材料（产品输出物之外）
+design-guide.txt
+
+# 运行时数据
+*.db
+*.db-journal
+*.db-wal
+outbox/
+agencies.json
+scan_roots.json
+
+# 已被替代的脚本与草稿
+.tools/legacy/
+
+# 依赖与系统噪声
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+plugin/client.js.bak-*
+.tools/v3-pages.html
+.tools/v3-draft.html
+.tools/v3-chat.html
+.tools/align-probe.html
+
+# npm 打包产物
+*.tgz

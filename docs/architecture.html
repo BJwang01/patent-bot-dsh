@@ -1,0 +1,189 @@
+<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:#0a0e1a}</style><svg xmlns="http://www.w3.org/2000/svg" width="1520" height="1050" viewBox="0 0 1520 1050" font-family="'Segoe UI', 'Microsoft YaHei', system-ui, sans-serif">
+<rect width="1520" height="1050" fill="#0a0e1a" />
+<defs><pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" opacity="0.045" /></pattern></defs>
+<rect width="1520" height="1050" fill="url(#dots)" />
+<rect x="40" y="24" width="4" height="36" rx="2" fill="#8b6cff" />
+<text x="56" y="52" font-size="25" fill="#e8edf7" font-weight="800" text-anchor="start">专利智能体 · 单进程架构</text>
+<text x="56" y="76" font-size="11.5" fill="#6b7a99" font-weight="400" text-anchor="start" font-family="ui-monospace, Consolas, monospace">DSH 插件 = 外壳 + 内核 ｜ index.js + lib/{db,agents,review,handoff,ambient,vectorstore,orchestrator}.js</text>
+<rect x="1200" y="30" width="118" height="24" rx="12" fill="#34d3991c" stroke="#34d39955" />
+<text x="1259" y="46" font-size="11" fill="#34d399" font-weight="600" text-anchor="middle">无 Python 进程</text>
+<rect x="1330" y="30" width="150" height="24" rx="12" fill="#8b6cff1c" stroke="#8b6cff55" />
+<text x="1405" y="46" font-size="11" fill="#8b6cff" font-weight="600" text-anchor="middle">node:sqlite 内置</text>
+<rect x="40" y="104" width="1440" height="96" rx="18" fill="#0e1424" stroke="#1e2942" />
+<text x="60" y="128" font-size="12" fill="#98a4bd" font-weight="800" text-anchor="start" letter-spacing="1.2">① 入口 ENTRY</text>
+<rect x="40" y="138" width="700" height="52" rx="12" fill="#151d2e" stroke="#8b6cff55" />
+<rect x="40" y="138" width="700" height="3" rx="1.5" fill="#8b6cff" opacity="0.9" />
+<text x="56" y="164" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">左侧导航 · 专利智能体</text>
+<text x="56" y="186" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">main 面板（key = patent-agent）+ sidebar.panellist 图标</text>
+<rect x="780" y="138" width="700" height="52" rx="12" fill="#151d2e" stroke="#5b8cff55" />
+<rect x="780" y="138" width="700" height="3" rx="1.5" fill="#5b8cff" opacity="0.9" />
+<text x="796" y="164" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">设置 → 专利智能体</text>
+<text x="796" y="186" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">模型 API 增删测 · 每环节模型路由 · settings.section</text>
+<rect x="40" y="208" width="1440" height="196" rx="18" fill="#0e1424" stroke="#1e2942" />
+<text x="60" y="232" font-size="12" fill="#98a4bd" font-weight="800" text-anchor="start" letter-spacing="1.2">② 界面 CLIENT　五个视图：入口 / 工作台 / 收件箱 / 看板 / 内核</text>
+<rect x="40" y="242" width="348" height="148" rx="12" fill="#151d2e" stroke="#8b6cff55" />
+<rect x="40" y="242" width="348" height="3" rx="1.5" fill="#8b6cff" opacity="0.9" />
+<text x="56" y="268" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">入口 · 统一目标输入</text>
+<text x="56" y="290" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">一句话目标 → 真 SSE 编排轨迹</text>
+<text x="56" y="308" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">上下文条：新想法 / 继续案件 #N</text>
+<text x="56" y="326" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">落地卡：进入案件 / 继续 / 新想法</text>
+<text x="56" y="344" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">快捷指令 + 能力标签</text>
+<rect x="290" y="253" width="88" height="18" rx="9" fill="#8b6cff22" stroke="#8b6cff66" />
+<text x="334" y="266" font-size="10" fill="#8b6cff" font-weight="600" text-anchor="middle">Launcher</text>
+<rect x="404" y="242" width="348" height="148" rx="12" fill="#151d2e" stroke="#fbbf2455" />
+<rect x="404" y="242" width="348" height="3" rx="1.5" fill="#fbbf24" opacity="0.9" />
+<text x="420" y="268" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">工作台 · 六页</text>
+<text x="420" y="290" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">概览：状态推进 / 调用记录 / 风险</text>
+<text x="420" y="308" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">素材：FR-xxxx 引用</text>
+<text x="420" y="326" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">产物：Markdown / JSON</text>
+<text x="420" y="344" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">Gate：PASS·REJECT（未过 409）</text>
+<text x="420" y="362" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">溯源：特征树锚定 + 缺口登记</text>
+<rect x="645" y="253" width="97" height="18" rx="9" fill="#fbbf2422" stroke="#fbbf2466" />
+<text x="693.5" y="266" font-size="10" fill="#fbbf24" font-weight="600" text-anchor="middle">Workbench</text>
+<rect x="768" y="242" width="348" height="148" rx="12" fill="#151d2e" stroke="#34d39955" />
+<rect x="768" y="242" width="348" height="3" rx="1.5" fill="#34d399" opacity="0.9" />
+<text x="784" y="268" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">收件箱 · 防守捕获</text>
+<text x="784" y="290" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">授权目录 → 扫描 → 候选</text>
+<text x="784" y="308" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">立项 / 丢弃 / 没价值（调阈值）</text>
+<text x="784" y="326" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">误报率 &gt;30% 自动静音</text>
+<text x="784" y="344" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">案件盲区清单</text>
+<rect x="1045" y="253" width="61" height="18" rx="9" fill="#34d39922" stroke="#34d39966" />
+<text x="1075.5" y="266" font-size="10" fill="#34d399" font-weight="600" text-anchor="middle">Inbox</text>
+<rect x="1132" y="242" width="348" height="148" rx="12" fill="#151d2e" stroke="#22d3ee55" />
+<rect x="1132" y="242" width="348" height="3" rx="1.5" fill="#22d3ee" opacity="0.9" />
+<text x="1148" y="268" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">看板 / 内核状态</text>
+<text x="1148" y="290" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">状态分布 · 已签 Gate 数</text>
+<text x="1148" y="308" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">8 状态 + 5 Gate 清单</text>
+<text x="1148" y="326" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">模型就绪 / 数据库路径</text>
+<text x="1148" y="344" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">原生模式：无子进程</text>
+<rect x="1409" y="253" width="61" height="18" rx="9" fill="#22d3ee22" stroke="#22d3ee66" />
+<text x="1439.5" y="266" font-size="10" fill="#22d3ee" font-weight="600" text-anchor="middle">Board</text>
+<rect x="40" y="418" width="1440" height="132" rx="18" fill="#0e1424" stroke="#1e2942" />
+<text x="60" y="442" font-size="12" fill="#98a4bd" font-weight="800" text-anchor="start" letter-spacing="1.2">③ 编排 ORCHESTRATOR　function calling · 最多 8 轮 · SSE 事件 · 22 个工具（13 领域 + 3 溯源 + 6 防守）</text>
+<path d="M 40 462 H 298 L 312 500 L 298 538 H 40 L 54 500 Z" fill="#8b6cff1f" stroke="#8b6cff88" />
+<text x="64" y="490" font-size="11" fill="#8b6cff" font-weight="800" text-anchor="start" font-family="ui-monospace, Consolas, monospace">1</text>
+<text x="80" y="490" font-size="13" fill="#e8edf7" font-weight="700" text-anchor="start">理解目标</text>
+<circle cx="73" cy="515" r="3" fill="#6b7a99" />
+<text x="83" y="519" font-size="10" fill="#6b7a99" font-weight="400" text-anchor="start" font-family="ui-monospace, Consolas, monospace">stage: understand</text>
+<path d="M 328 462 H 586 L 600 500 L 586 538 H 328 L 342 500 Z" fill="#5b8cff1f" stroke="#5b8cff88" />
+<text x="352" y="490" font-size="11" fill="#5b8cff" font-weight="800" text-anchor="start" font-family="ui-monospace, Consolas, monospace">2</text>
+<text x="368" y="490" font-size="13" fill="#e8edf7" font-weight="700" text-anchor="start">规划工具</text>
+<circle cx="361" cy="515" r="3" fill="#8b6cff" />
+<text x="371" y="519" font-size="10" fill="#6b7a99" font-weight="400" text-anchor="start" font-family="ui-monospace, Consolas, monospace">stage: planning</text>
+<path d="M 616 462 H 874 L 888 500 L 874 538 H 616 L 630 500 Z" fill="#22d3ee1f" stroke="#22d3ee88" />
+<text x="640" y="490" font-size="11" fill="#22d3ee" font-weight="800" text-anchor="start" font-family="ui-monospace, Consolas, monospace">3</text>
+<text x="656" y="490" font-size="13" fill="#e8edf7" font-weight="700" text-anchor="start">执行工具</text>
+<circle cx="649" cy="515" r="3" fill="#34d399" />
+<text x="659" y="519" font-size="10" fill="#6b7a99" font-weight="400" text-anchor="start" font-family="ui-monospace, Consolas, monospace">stage: acting</text>
+<path d="M 904 462 H 1162 L 1176 500 L 1162 538 H 904 L 918 500 Z" fill="#34d3991f" stroke="#34d39988" />
+<text x="928" y="490" font-size="11" fill="#34d399" font-weight="800" text-anchor="start" font-family="ui-monospace, Consolas, monospace">4</text>
+<text x="944" y="490" font-size="13" fill="#e8edf7" font-weight="700" text-anchor="start">汇总结果</text>
+<circle cx="937" cy="515" r="3" fill="#8b6cff" />
+<text x="947" y="519" font-size="10" fill="#6b7a99" font-weight="400" text-anchor="start" font-family="ui-monospace, Consolas, monospace">stage: synthesize</text>
+<path d="M 1192 462 H 1450 L 1464 500 L 1450 538 H 1192 L 1206 500 Z" fill="#fbbf241f" stroke="#fbbf2488" />
+<text x="1216" y="490" font-size="11" fill="#fbbf24" font-weight="800" text-anchor="start" font-family="ui-monospace, Consolas, monospace">5</text>
+<text x="1232" y="490" font-size="13" fill="#e8edf7" font-weight="700" text-anchor="start">落地判定</text>
+<circle cx="1225" cy="515" r="3" fill="#34d399" />
+<text x="1235" y="519" font-size="10" fill="#6b7a99" font-weight="400" text-anchor="start" font-family="ui-monospace, Consolas, monospace">landing(tab)</text>
+<defs><marker id="a1c2q78" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#8b6cff" /></marker></defs>
+<line x1="212" y1="390" x2="212" y2="458" stroke="#8b6cff" stroke-width="1.6" marker-end="url(#a1c2q78)" opacity="0.85" />
+<rect x="40" y="560" width="1440" height="196" rx="18" fill="#0e1424" stroke="#1e2942" />
+<text x="60" y="584" font-size="12" fill="#98a4bd" font-weight="800" text-anchor="start" letter-spacing="1.2">④ 能力 CAPABILITY　业务实现，约束写死在这里而不是交给模型</text>
+<rect x="40" y="594" width="272" height="148" rx="12" fill="#151d2e" stroke="#8b6cff55" />
+<rect x="40" y="594" width="272" height="3" rx="1.5" fill="#8b6cff" opacity="0.9" />
+<text x="56" y="620" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">agents · 6 能力</text>
+<text x="56" y="642" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">capture / draft_tree / search</text>
+<text x="56" y="660" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">draft / review / prosecute / revisions</text>
+<text x="56" y="678" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">脱敏后调用 · 引用校验</text>
+<text x="56" y="696" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">无源不生成效果数值</text>
+<rect x="268" y="605" width="34" height="18" rx="9" fill="#8b6cff22" stroke="#8b6cff66" />
+<text x="285" y="618" font-size="10" fill="#8b6cff" font-weight="600" text-anchor="middle">L2</text>
+<rect x="328" y="594" width="272" height="148" rx="12" fill="#151d2e" stroke="#ec489955" />
+<rect x="328" y="594" width="272" height="3" rx="1.5" fill="#ec4899" opacity="0.9" />
+<text x="344" y="620" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">review · 特征树锚定溯源</text>
+<text x="344" y="642" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">树节点 anchor_ref(ref+offset)</text>
+<text x="344" y="660" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">GROUNDED / INFERRED / MISSING</text>
+<text x="344" y="678" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">反查写进哪一权项</text>
+<text x="344" y="696" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">gap_register 缺口登记</text>
+<rect x="538" y="605" width="52" height="18" rx="9" fill="#ec489922" stroke="#ec489966" />
+<text x="564" y="618" font-size="10" fill="#ec4899" font-weight="600" text-anchor="middle">V1.3</text>
+<rect x="616" y="594" width="272" height="148" rx="12" fill="#151d2e" stroke="#34d39955" />
+<rect x="616" y="594" width="272" height="3" rx="1.5" fill="#34d399" opacity="0.9" />
+<text x="632" y="620" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">handoff · 交接包</text>
+<text x="632" y="642" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">5 组件校验 · 缺一不发</text>
+<text x="632" y="660" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">版本锁定防发旧版</text>
+<text x="632" y="678" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">领域×专长×负载路由</text>
+<text x="632" y="696" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">.eml 草稿 · 3 工作日催办</text>
+<rect x="826" y="605" width="52" height="18" rx="9" fill="#34d39922" stroke="#34d39966" />
+<text x="852" y="618" font-size="10" fill="#34d399" font-weight="600" text-anchor="middle">V1.2</text>
+<rect x="904" y="594" width="272" height="148" rx="12" fill="#151d2e" stroke="#fbbf2455" />
+<rect x="904" y="594" width="272" height="3" rx="1.5" fill="#fbbf24" opacity="0.9" />
+<text x="920" y="620" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">ambient · 防守捕获</text>
+<text x="920" y="642" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">只扫显式授权目录</text>
+<text x="920" y="660" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">指纹去重 · 5 类变更信号</text>
+<text x="920" y="678" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">每周 ≤5 条 · 误报&gt;30% 静音</text>
+<text x="920" y="696" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">每条候选必须给理由</text>
+<rect x="1114" y="605" width="52" height="18" rx="9" fill="#fbbf2422" stroke="#fbbf2466" />
+<text x="1140" y="618" font-size="10" fill="#fbbf24" font-weight="600" text-anchor="middle">V1.1</text>
+<rect x="1192" y="594" width="288" height="148" rx="12" fill="#151d2e" stroke="#22d3ee55" />
+<rect x="1192" y="594" width="288" height="3" rx="1.5" fill="#22d3ee" opacity="0.9" />
+<text x="1208" y="620" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">vectorstore · 本地查重</text>
+<text x="1208" y="642" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">TF-IDF + 中文 bigram（纯 JS）</text>
+<text x="1208" y="660" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">余弦相似度召回</text>
+<text x="1208" y="678" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">零依赖 · 不出本机</text>
+<text x="1208" y="696" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">标注集&lt;50 案只作候选</text>
+<rect x="1418" y="605" width="52" height="18" rx="9" fill="#22d3ee22" stroke="#22d3ee66" />
+<text x="1444" y="618" font-size="10" fill="#22d3ee" font-weight="600" text-anchor="middle">V1.1</text>
+<rect x="40" y="770" width="1440" height="152" rx="18" fill="#0e1424" stroke="#1e2942" />
+<text x="60" y="794" font-size="12" fill="#98a4bd" font-weight="800" text-anchor="start" letter-spacing="1.2">⑤ 约束与数据 STATE　硬约束在这里，任何路径都绕不过</text>
+<rect x="40" y="812" width="460" height="104" rx="12" fill="#151d2e" stroke="#8b6cff55" />
+<rect x="40" y="812" width="460" height="3" rx="1.5" fill="#8b6cff" opacity="0.9" />
+<text x="56" y="838" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">db · 状态机与 Gate</text>
+<text x="56" y="860" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">8 状态 IDEA→CLOSED</text>
+<text x="56" y="878" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">5 个人工 Gate：未 PASS 推进返回 409</text>
+<text x="56" y="896" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">版本化产物 · FR-xxxx 溯源 · agent_runs 审计</text>
+<rect x="447" y="823" width="43" height="18" rx="9" fill="#8b6cff22" stroke="#8b6cff66" />
+<text x="468.5" y="836" font-size="10" fill="#8b6cff" font-weight="600" text-anchor="middle">硬约束</text>
+<rect x="520" y="812" width="460" height="104" rx="12" fill="#151d2e" stroke="#5b8cff55" />
+<rect x="520" y="812" width="460" height="3" rx="1.5" fill="#5b8cff" opacity="0.9" />
+<text x="536" y="838" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">SQLite 单文件</text>
+<text x="536" y="860" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">~/.dsh/patent-agent/patent_agent.db</text>
+<text x="536" y="878" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">14 张表：cases / artifacts / fragments / gate_log …</text>
+<text x="536" y="896" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">node:sqlite 内置，无原生编译</text>
+<rect x="1000" y="812" width="480" height="104" rx="12" fill="#151d2e" stroke="#22d3ee55" />
+<rect x="1000" y="812" width="480" height="3" rx="1.5" fill="#22d3ee" opacity="0.9" />
+<text x="1016" y="838" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start">config.json · 模型路由</text>
+<text x="1016" y="860" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">providers：Base URL / Key / 默认模型</text>
+<text x="1016" y="878" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">stageModels：每环节可覆盖 model 与 max_tokens</text>
+<text x="1016" y="896" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">推理模型截断 → 指数升额重试（≤16k）</text>
+<rect x="40" y="928" width="1440" height="78" rx="18" fill="#0e1424" stroke="#1e2942" />
+<text x="60" y="952" font-size="12" fill="#98a4bd" font-weight="800" text-anchor="start" letter-spacing="1.2">⑥ 外部 EXTERNAL</text>
+<rect x="40" y="962" width="460" height="32" rx="12" fill="#151d2e" stroke="#8b6cff55" />
+<rect x="40" y="962" width="460" height="3" rx="1.5" fill="#8b6cff" opacity="0.9" />
+<text x="56" y="988" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start"></text>
+<text x="56" y="983" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">模型 API（OpenAI 兼容，可每环节不同）</text>
+<rect x="520" y="962" width="460" height="32" rx="12" fill="#151d2e" stroke="#34d39955" />
+<rect x="520" y="962" width="460" height="3" rx="1.5" fill="#34d399" opacity="0.9" />
+<text x="536" y="988" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start"></text>
+<text x="536" y="983" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">outbox/*.eml（SMTP 未配时的真实草稿）</text>
+<rect x="1000" y="962" width="480" height="32" rx="12" fill="#151d2e" stroke="#6b7a9955" />
+<rect x="1000" y="962" width="480" height="3" rx="1.5" fill="#6b7a99" opacity="0.9" />
+<text x="1016" y="988" font-size="14" fill="#e8edf7" font-weight="700" text-anchor="start"></text>
+<text x="1016" y="983" font-size="11.5" fill="#98a4bd" font-weight="400" text-anchor="start">未来：商用专利库 · IM/IDE 触点 · 私有化端点</text>
+<defs><marker id="apmj217" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#98a4bd" /></marker></defs>
+<line x1="760" y1="404" x2="760" y2="446" stroke="#98a4bd" stroke-width="1.6" marker-end="url(#apmj217)" opacity="0.85" />
+<defs><marker id="a462maj" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#98a4bd" /></marker></defs>
+<line x1="760" y1="550" x2="760" y2="590" stroke="#98a4bd" stroke-width="1.6" marker-end="url(#a462maj)" opacity="0.85" />
+<defs><marker id="adknmfv" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#8b6cff" /></marker></defs>
+<line x1="180" y1="742" x2="180" y2="808" stroke="#8b6cff" stroke-width="1.6" marker-end="url(#adknmfv)" opacity="0.85" />
+<text x="40" y="1036" font-size="11" fill="#6b7a99" font-weight="700" text-anchor="start">图例</text>
+<rect x="84" y="1020" width="60" height="22" rx="11" fill="#8b6cff1c" stroke="#8b6cff66" />
+<text x="114" y="1035" font-size="10.5" fill="#8b6cff" font-weight="600" text-anchor="middle">调用模型</text>
+<rect x="154" y="1020" width="71" height="22" rx="11" fill="#34d3991c" stroke="#34d39966" />
+<text x="189.5" y="1035" font-size="10.5" fill="#34d399" font-weight="600" text-anchor="middle">确定性代码</text>
+<rect x="235" y="1020" width="60" height="22" rx="11" fill="#fbbf241c" stroke="#fbbf2466" />
+<text x="265" y="1035" font-size="10.5" fill="#fbbf24" font-weight="600" text-anchor="middle">人工操作</text>
+<rect x="305" y="1020" width="60" height="22" rx="11" fill="#5b8cff1c" stroke="#5b8cff66" />
+<text x="335" y="1035" font-size="10.5" fill="#5b8cff" font-weight="600" text-anchor="middle">数据落库</text>
+<text x="1200" y="1036" font-size="11" fill="#6b7a99" font-weight="400" text-anchor="start">一个案件 = 一份结构化数据，不是一段聊天记录</text>
+</svg>
