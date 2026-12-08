@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root{
+    --paper:#F6F5F2; --sunk:#EFEDE7; --card:#FFFFFF;
+    --ink:#1C1B18; --ink-2:#6B6862; --hair:rgba(28,24,16,.12);
+    --accent:#0071E3; --accent-wash:rgba(0,113,227,.10);
+    --green:#1D9A63; --green-wash:rgba(29,154,99,.10);
+    --coral:#C4573A; --coral-wash:rgba(196,87,58,.10);
+    --mono:ui-monospace,"SF Mono",Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#EDEDE8;font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 24px 48px}
+  h1{font-size:20px;font-weight:600;margin:0 0 4px}
+  .sub{color:var(--ink-2);font-size:12.5px;margin-bottom:22px}
+  .frame{background:var(--paper);border:.5px solid var(--hair);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px -24px rgba(28,24,16,.35);margin-bottom:22px}
+  .frame-h{display:flex;align-items:center;gap:10px;padding:11px 16px;background:#FBFAF7;border-bottom:.5px solid var(--hair)}
+  .tag{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);background:var(--accent-wash);padding:4px 7px;border-radius:5px}
+  .frame-h b{font-size:12.5px}
+  .frame-h span{font-size:11.5px;color:var(--ink-2)}
+  .body{padding:22px 26px 26px}
+  .col{width:760px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+  .guide{position:relative}
+  .guide::before,.guide::after{content:"";position:absolute;top:0;bottom:0;border-left:1px dashed #E0533D;opacity:.55}
+  .guide::before{left:-10px}
+  .guide::after{right:-10px}
+  .guide-label{position:absolute;right:0;top:-18px;font:11px/1 var(--mono);color:#E0533D}
+  .folds{display:flex;flex-direction:column;gap:4px;font-size:11.5px;color:var(--ink-2)}
+  .fold .t{color:var(--green);margin-right:5px}
+  .fold button{font:inherit;font-size:11.5px;color:var(--accent);border:0;background:none;padding:0;margin-left:6px;cursor:pointer}
+  .msg{position:relative;display:flex;gap:10px;align-items:flex-start}
+  .msg .ava.bot{position:absolute;left:-40px;top:0}
+  .msg.me{justify-content:flex-end}
+  .ava{width:26px;height:26px;border-radius:7px;flex:0 0 auto;background:#F0EFEA;border:.5px solid var(--hair);display:grid;place-items:center;font-size:11px;color:var(--ink-2)}
+  .ava.bot{background:linear-gradient(160deg,#2B2B31,#1B1B20);color:#fff;font-size:12px}
+  .bubble{position:relative;background:var(--card);border:.5px solid rgba(255,255,255,.9);border-radius:13px 13px 13px 4px;box-shadow:0 1px 2px rgba(28,24,16,.05),0 10px 24px -22px rgba(28,24,16,.45);padding:14px 16px;width:100%}
+  .bubble.me{background:var(--accent);border-color:transparent;color:#fff;border-radius:13px 13px 4px 13px;max-width:560px;width:auto;margin-left:auto}
+  .bubble.me .t{color:#fff}
+  .msg-t{font-size:13.5px;line-height:1.85}
+  .msg-t .h{font-weight:600;display:block;margin:10px 0 2px}
+  .msg-t .h:first-child{margin-top:0}
+  .msg-t ul{margin:2px 0 8px;padding-left:18px}
+  .msg-t li{margin:1px 0}
+  .msg-t .num{font-variant-numeric:tabular-nums;color:var(--ink-2)}
+  .msg-t code{font-family:var(--mono);font-size:12px;background:var(--sunk);padding:1px 5px;border-radius:4px}
+  .msg-t .quote{border-left:2px solid var(--hair);padding-left:10px;color:var(--ink-2);margin:6px 0}
+  .msg-h{display:flex;align-items:center;gap:8px;margin-bottom:8px;padding-bottom:8px;border-bottom:.5px solid var(--hair)}
+  .msg-h .who{font-size:11.5px;color:var(--ink-2)}
+  .msg-h .meta{font-size:11px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .msg-h .sp{margin-left:auto}
+  .msg-h button{font:inherit;font-size:11px;color:var(--ink-2);border:.5px solid var(--hair);background:transparent;border-radius:6px;padding:3px 8px;cursor:pointer}
+  .chips{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .chip{font-size:10.5px;color:var(--ink-2);background:var(--sunk);border-radius:5px;padding:2px 7px;font-family:var(--mono)}
+
+  /* running strip */
+  .run{border-radius:13px;background:var(--card);border:.5px solid var(--hair);padding:14px 16px;box-shadow:0 10px 24px -22px rgba(28,24,16,.45)}
+  .run-h{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+  .pulse{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-wash)}
+  .run-h .time{margin-left:auto;font:11.5px/1 var(--mono);color:var(--ink-2);font-weight:400}
+  .bar{display:flex;gap:4px;margin:11px 0 12px}
+  .bar i{height:3px;border-radius:2px;flex:1;background:var(--hair)}
+  .bar i.done{background:var(--accent)}
+  .bar i.now{background:linear-gradient(90deg,var(--accent) 55%,var(--hair) 55%)}
+  .step{display:flex;align-items:center;gap:8px;font-size:12px;padding:3px 0;color:var(--ink-2)}
+  .step .st{width:14px;text-align:center;font-size:11px}
+  .step.done .st{color:var(--green)}
+  .step.now{color:var(--ink)}
+  .step.now .st{color:var(--accent)}
+  .step .nm{font-family:var(--mono);font-size:11.5px}
+  .step .dt{margin-left:auto;font:11px/1 var(--mono);color:var(--ink-2)}
+  .run-f{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:.5px solid var(--hair)}
+  .run-f .hint{font-size:11.5px;color:var(--ink-2)}
+  .ghost{margin-left:auto;font:inherit;font-size:11.5px;color:var(--ink-2);border:.5px solid var(--hair);background:transparent;border-radius:7px;padding:4px 10px;cursor:pointer}
+  .composer{border-radius:13px;background:var(--card);border:.5px solid var(--hair);padding:12px 14px}
+  .composer .in{font-size:13px;color:var(--ink-2);background:var(--sunk);border-radius:10px;padding:10px 12px}
+  .composer.off .in{opacity:.6}
+  .composer-f{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.5px;color:var(--ink-2)}
+  .primary{margin-left:auto;font:inherit;font-size:12px;color:#fff;background:var(--accent);border:0;border-radius:8px;padding:6px 14px;cursor:pointer}
+  .primary.off{background:var(--hair);color:var(--ink-2);cursor:default}
+  .card{background:rgba(255,255,255,.75);border:.5px solid rgba(255,255,255,.9);border-radius:13px;padding:16px 18px;box-shadow:0 1px 2px rgba(28,24,16,.04)}
+  .card-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;margin-bottom:8px}
+  .badge{font-size:10.5px;font-weight:500;color:var(--coral);background:var(--coral-wash);border-radius:5px;padding:2px 7px}
+  .card p{font-size:13px;line-height:1.8;margin:0 0 8px}
+  .card .opt{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;background:var(--sunk);border-radius:8px;padding:7px 10px;margin:0 8px 8px 0}
+  .card .opt b{font-size:10.5px;font-weight:500;color:#8A6D1F;background:#F3E7C6;border-radius:4px;padding:1px 6px}
+  /* annotations */
+  .note{display:flex;gap:8px;font-size:12px;color:var(--ink-2);line-height:1.7;margin-top:10px}
+  .note b{color:var(--ink);font-weight:600}
+  .num-badge{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#E0533D;color:#fff;font:600 10.5px/18px var(--mono);text-align:center}
+  table.spec{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px;background:var(--card);border-radius:12px;overflow:hidden}
+  table.spec th{background:#FBFAF7;text-align:left;font-size:11.5px;color:var(--ink-2);font-weight:500;padding:9px 12px;border-bottom:.5px solid var(--hair)}
+  table.spec td{padding:9px 12px;border-bottom:.5px solid var(--hair);vertical-align:top}
+  table.spec tr:last-child td{border-bottom:0}
+  .old{color:#C4573A;font-family:var(--mono);font-size:11.5px}
+  .new{color:var(--green);font-family:var(--mono);font-size:11.5px}
+  .yes{color:var(--green)}
+  h2{font-size:14px;margin:26px 0 10px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>右卡改版方案 · 编排中不干等 + 回复卡对齐</h1>
+  <div class="sub">示意图（非实现）· 待确认 · 对应 BP b84 现状</div>
+
+  <!-- ============ 图 1：编排中 ============ -->
+  <div class="frame">
+    <div class="frame-h"><span class="tag">State 1</span><b>编排中：不再是一个空转的按钮</b><span>点击「让 Agent 开工」之后</span></div>
+    <div class="body">
+      <div class="col guide"><span class="guide-label">760px 内容栏</span>
+        <div class="folds">
+          <div class="fold"><span class="t">✓</span>立案评估 · 需要补充后进入<button>展开</button></div>
+        </div>
+
+        <div class="msg me">
+          <div class="bubble me"><div class="msg-t">我想设计一台桌面级的贴标机</div></div>
+          <div class="ava">我</div>
+        </div>
+
+        <div class="run">
+          <div class="run-h"><span class="pulse"></span>Agent 正在编排<span class="time">00:42</span></div>
+          <div class="bar"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i></div>
+          <div class="step done"><span class="st">✓</span><span class="nm">plan_steps</span><span class="dt">0.3s</span></div>
+          <div class="step done"><span class="st">✓</span><span>读取案件 #24 状态</span><span class="nm" style="margin-left:6px">get_case_state</span><span class="dt">0.2s</span></div>
+          <div class="step now"><span class="st">◐</span><span>生成九点候选</span><span class="nm" style="margin-left:6px">suggest_form</span><span class="dt">8s</span></div>
+          <div class="step"><span class="st">·</span><span>落卡与校验</span><span class="nm" style="margin-left:6px">draft_disclosure</span><span class="dt">待执行</span></div>
+          <div class="run-f">
+            <span class="hint">可以关掉这个页面，回来后进度还在（服务端在跑）</span>
+            <button class="ghost">取消</button>
+          </div>
+        </div>
+
+        <div class="composer off">
+          <div class="in">编排中…完成后可以继续补充（Ctrl+Enter 再发）</div>
+          <div class="composer-f">
+            <span>快捷：拆解技术特征树 · 写交底书 + 检索计划</span>
+            <button class="primary off">编排中…</button>
+          </div>
+        </div>
+      </div>
+      <div class="note"><span class="num-badge">1</span><span><b>输入区变状态条</b>：不再禁用整个界面，只把当前会话的输入条替换成编排进度；进度按 SSE 的 tool 事件逐步点亮。</span></div>
+      <div class="note"><span class="num-badge">2</span><span><b>工具级进度</b>：每个 tool 名称 + 耗时，正在跑的那一行高亮；超过 20s 自动展开完整 trace。</span></div>
+      <div class="note"><span class="num-badge">3</span><span><b>取消</b>：需要后端中断支持（当前只有前端 abort，服务端仍会继续跑）。如果要做，预计半天；不做就隐藏这个按钮。</span></div>
+    </div>
+  </div>
+
+  <!-- ============ 图 2：完成后 ============ -->
+  <div class="frame">
+    <div class="frame-h"><span class="tag">State 2</span><b>完成后：回复卡与评估卡同宽、同字号</b><span>同一个 760px 内容栏</span></div>
+    <div class="body">
+      <div class="col guide"><span class="guide-label">左右边缘对齐</span>
+        <div class="folds">
+          <div class="fold"><span class="t">✓</span>立案评估 · 需要补充后进入<button>展开</button></div>
+          <div class="fold"><span class="t">✓</span>补九点 · 9 项<button>展开</button></div>
+        </div>
+
+        <div class="msg me">
+          <div class="bubble me"><div class="msg-t">我想设计一台桌面级的贴标机</div></div>
+          <div class="ava">我</div>
+        </div>
+
+        <div class="msg">
+          <div class="ava bot">✦</div>
+          <div class="bubble">
+            <div class="msg-h">
+              <span class="who">Agent</span>
+              <span class="meta">本轮完成 3 件事 · 8 个工具 · 42s</span>
+              <span class="sp"></span>
+              <button>收起</button>
+            </div>
+            <div class="msg-t">
+              <span class="h">1. 现状</span>
+              案件 #24 处于 IDEA 阶段，素材池只有 1 条（<span class="num">FR-0001</span>，来源「想法原文」），没有结构、参数、图纸类素材。
+              <span class="h">2. 想法评估（assess_idea）</span>
+              结论：<b>需要补充后再进流程</b>。现在只有整机概念，缺技术特征。
+              <ul>
+                <li>建议的三个保护方向：台式级贴标机的贴标头与基材输送结构（装置）、贴标间隙/走料速度/张力协同控制方法（方法）、贴标+压合一体化的桌面集成系统（系统）。</li>
+                <li>要追问你的三个问题：现有素材是什么形态？目标标签料体系与厚度/幅宽是多少？台式定位是实验室打样还是小批量？</li>
+              </ul>
+              <span class="h">3. 九点候选值（suggest_form）</span>
+              已生成发明名称、技术领域、现有缺点、技术问题、技术方案等候选值。
+              <div class="chips"><span class="chip">FR-0001</span><span class="chip">idea_assessment v1</span><span class="chip">form_suggestions v1</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-h">需要补充后进入 <span class="badge">待你勾选</span></div>
+          <p>仅有整机概念，缺技术特征。</p>
+          <div class="card-h" style="font-size:12.5px;margin-top:10px">发明名称</div>
+          <div><span class="opt"><span>☐</span>一种桌面级贴标机 <b>推荐</b></span><span class="opt"><span>☐</span>一种桌面级贴标机的贴标方法 <b>待确认</b></span></div>
+          <p style="color:var(--ink-2);margin-top:6px">卡片与上面的回复卡左右边缘完全对齐，字号一致（13.5 / 1.8）。</p>
+        </div>
+      </div>
+      <div class="note"><span class="num-badge">1</span><span><b>字号</b>：气泡正文从 13px 提到 <b>13.5px / 1.8</b>，与卡片正文一致；标题/加粗/列表按 markdown 渲染。</span></div>
+      <div class="note"><span class="num-badge">2</span><span><b>宽度</b>：助手气泡上限从 <span class="old">min(72%,640px)</span> 改为与卡片相同的 <span class="new">760px</span>；用户气泡右对齐、上限 560px。</span></div>
+      <div class="note"><span class="num-badge">3</span><span><b>长回复</b>：卡头显示「本轮完成 N 件事 · 工具数 · 耗时」，默认展开正文，可一键收起成一行。</span></div>
+    </div>
+  </div>
+
+  <!-- ============ 规格表 ============ -->
+  <h2>规格与改动清单</h2>
+  <table class="spec">
+    <tr><th style="width:150px">项</th><th style="width:270px">现在</th><th>改后</th><th style="width:130px">位置</th></tr>
+    <tr><td>气泡正文</td><td class="old">13px / 1.85，pre-wrap</td><td class="new">13.5px / 1.8，markdown 渲染（粗体/列表/代码/引用）</td><td>ChatBubbles</td></tr>
+    <tr><td>助手气泡宽度</td><td class="old">max-width:min(72%,640px)</td><td class="new">100%，与卡片同属 760 栏</td><td>blueprint + v3 patch</td></tr>
+    <tr><td>用户气泡</td><td class="new">右对齐，max 560px，13.5</td><td>不变</td><td>—</td></tr>
+    <tr><td>编排中</td><td class="old">按钮置灰，无反馈</td><td class="new">输入条→进度卡（工具名/耗时/当前步骤/取消）</td><td>ComposerBar + LauncherPane</td></tr>
+    <tr><td>完成后</td><td class="old">直接把长文本塞进气泡</td><td class="new">回复卡：头行摘要 + 正文 + 引用 chips，可收起</td><td>ChatBubbles</td></tr>
+    <tr><td>取消</td><td class="old">无</td><td class="new">需新增后端中断（约半天）；不做则隐藏按钮</td><td>index.js 路由</td></tr>
+  </table>
+
+  <div class="cols2">
+    <div>
+      <h2>交互流程（改后）</h2>
+      <div class="note"><span class="num-badge">A</span><span>点「开工」→ 输入条原地变成进度卡，页面其余部分可滚动、可切案件。</span></div>
+      <div class="note"><span class="num-badge">B</span><span>SSE 每个 tool 事件点亮一行，显示工具名与耗时；超时 20s 显示「仍在跑，可能是模型慢」。</span></div>
+      <div class="note"><span class="num-badge">C</span><span>完成 → 进度卡淡出，回复卡入场，进度折叠成一行 summary；输入条恢复。</span></div>
+      <div class="note"><span class="num-badge">D</span><span>失败 → 进度卡原地变红色错误条 + 「重试」按钮，保留最后一步工具名。</span></div>
+    </div>
+    <div>
+      <h2>需要你拍板</h2>
+      <div class="note"><span class="num-badge">1</span><span><b>取消按钮做不做？</b>做需要后端中断（约半天）；不做则进度卡只显示状态。</span></div>
+      <div class="note"><span class="num-badge">2</span><span><b>回复卡默认展开还是折叠？</b>建议默认展开前 3 段，超出折叠「展开全文」。</span></div>
+      <div class="note"><span class="num-badge">3</span><span><b>是否显示工具名？</b>给研发看有用；如果给 IPR/律师用，可换成中文描述（如「生成九点候选」）。</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

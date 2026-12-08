@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1480" height="2104" viewBox="0 0 1480 2104">
+<defs><marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#93A6B4"/></marker></defs>
+<rect width="1480" height="2104" fill="#F6F9FB"/>
+<text x="36" y="42" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#153A52" text-anchor="start">一次完整业务流：一句话 → 交底书发给律师 → 意见回流 → 改稿 → 答辩</text>
+<text x="36" y="64" font-family="ui-monospace,Consolas,monospace" font-size="11" font-weight="400" fill="#547086" text-anchor="start">18 步 · 每步都写进同一个 SQLite；红色为人工 Gate，绿色为对外出口</text>
+<line x1="36" y1="78" x2="1444" y2="78" stroke="#153A52" stroke-width="1.6"/>
+<text x="36" y="100" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" fill="#C8453A" text-anchor="start">STEP</text>
+<text x="96" y="100" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" fill="#93A6B4" text-anchor="start">做什么</text>
+<text x="470" y="100" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" fill="#93A6B4" text-anchor="start">用什么（工具 / 接口）</text>
+<text x="980" y="100" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" fill="#93A6B4" text-anchor="start">落到哪（表 / 产物）</text>
+<text x="1260" y="100" font-family="ui-monospace,Consolas,monospace" font-size="10" font-weight="700" fill="#93A6B4" text-anchor="start">产出</text>
+<rect x="28" y="118" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#B9CBD8" stroke-width="1.2"/>
+<text x="36" y="144" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">01</text>
+<text x="36" y="164" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">发明人</text>
+<text x="96" y="144" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">说一句话想法</text>
+<text x="96" y="164" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">「我做了个弱网退避对时方法，时钟漂移消失，续航稳定 19 个月，帮我拆特征树并写交底书」</text>
+<text x="96" y="182" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="144" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">Launcher.start(goal) → POST /kernel/api/orchestrate/stream</text>
+<text x="980" y="144" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">cases（新建）</text>
+<text x="1260" y="144" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">—</text>
+<path d="M 42 202 L 42 218" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="220" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="246" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">02</text>
+<text x="36" y="266" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="246" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">立案评估</text>
+<text x="96" y="266" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">给出结论、缺什么材料（每条带 2–4 个推荐选项）、建议方向、要追问的问题</text>
+<text x="96" y="284" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="246" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_assess_idea</text>
+<text x="980" y="246" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">artifacts · idea_assessment</text>
+<text x="1260" y="246" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">右侧评估卡</text>
+<path d="M 42 304 L 42 320" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="322" width="1424" height="84" rx="10" fill="#FFF6F5" stroke="#E3B4AE" stroke-width="1.2"/>
+<text x="36" y="348" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#C8453A" text-anchor="start">03</text>
+<text x="36" y="368" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">发明人</text>
+<text x="96" y="348" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#C8453A" text-anchor="start">人填补充 + 确认立项</text>
+<text x="96" y="368" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">勾推荐选项 / 写自定义 / 选方向 / 答三问 → 两个按钮：保存补充信息 ｜ 确认并开工</text>
+<text x="96" y="386" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="348" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">POST /fragments → POST /gates(IDEA_CONFIRM)</text>
+<text x="980" y="348" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">fragments · gate_log</text>
+<text x="1260" y="348" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#C8453A" text-anchor="start">门通过</text>
+<path d="M 42 406 L 42 422" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="1376" y="332" width="38" height="16" rx="8" fill="rgba(200,69,58,.10)" stroke="none"/>
+<text x="1383" y="344" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" fill="#C8453A" text-anchor="middle">Gate</text>
+<rect x="28" y="424" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="450" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">04</text>
+<text x="36" y="470" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="450" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">写执行计划</text>
+<text x="96" y="470" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">把这一轮要做的事排成 3–6 步，界面用这份计划驱动流水线动画</text>
+<text x="96" y="488" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="450" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_plan_steps</text>
+<text x="980" y="450" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">artifacts · plan</text>
+<text x="1260" y="450" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">流水线站点</text>
+<path d="M 42 508 L 42 524" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="526" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="552" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">05</text>
+<text x="36" y="572" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="552" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">拆技术特征树</text>
+<text x="96" y="572" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">必要 / 可选 / 实现细节三层，每层给上位表述与等效替代；节点绑定素材锚点</text>
+<text x="96" y="590" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="552" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_build_feature_tree</text>
+<text x="980" y="552" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">artifacts · feature_tree</text>
+<text x="1260" y="552" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">特征树</text>
+<path d="M 42 610 L 42 626" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="628" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="654" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">06</text>
+<text x="36" y="674" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="654" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">出检索策略</text>
+<text x="96" y="674" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">关键词组、IPC/CPC、非专利来源、特征映射模板（不编造公开号）</text>
+<text x="96" y="692" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="654" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_plan_search</text>
+<text x="980" y="654" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">artifacts · search_plan</text>
+<text x="1260" y="654" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">检索计划</text>
+<path d="M 42 712 L 42 728" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="730" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="756" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">07</text>
+<text x="36" y="776" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent / 人</text>
+<text x="96" y="756" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">检索召回</text>
+<text x="96" y="776" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">有 EPO 凭据就自动召回；否则人工检索后粘贴导入（当前国内主路径）</text>
+<text x="96" y="794" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="756" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_run_search ｜ patent_import_search</text>
+<text x="980" y="756" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">search_hits</text>
+<text x="1260" y="756" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">对比文件</text>
+<path d="M 42 814 L 42 830" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="832" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="858" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">08</text>
+<text x="36" y="878" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="858" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">出检索报告</text>
+<text x="96" y="878" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">特征 × 对比文件矩阵、风险提示、结论与补充检索式</text>
+<text x="96" y="896" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="858" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_build_search_report</text>
+<text x="980" y="858" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">artifacts · research_report</text>
+<text x="1260" y="858" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">检索报告</text>
+<path d="M 42 916 L 42 932" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="934" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="960" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">09</text>
+<text x="36" y="980" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="960" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">写交底书</text>
+<text x="96" y="980" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">九步成文 + 权利要求建议稿；每个数字要么有素材依据，要么标 ※ 推断</text>
+<text x="96" y="998" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="960" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_draft_disclosure</text>
+<text x="980" y="960" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">artifacts · disclosure（版本化）</text>
+<text x="1260" y="960" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">交底书 tab</text>
+<path d="M 42 1018 L 42 1034" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="1036" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="1062" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">10</text>
+<text x="36" y="1082" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="1062" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">审核与溯源</text>
+<text x="96" y="1082" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">双角色（审查员 / 竞争对手）挑错；特征节点反查素材与写入的权项</text>
+<text x="96" y="1100" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1062" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">review_draft ｜ audit_traceability</text>
+<text x="980" y="1062" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">review_report · tree_anchors</text>
+<text x="1260" y="1062" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">问题清单</text>
+<path d="M 42 1120 L 42 1136" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="1138" width="1424" height="84" rx="10" fill="#FFF6F5" stroke="#E3B4AE" stroke-width="1.2"/>
+<text x="36" y="1164" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#C8453A" text-anchor="start">11</text>
+<text x="36" y="1184" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">发明人 + IPR</text>
+<text x="96" y="1164" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#C8453A" text-anchor="start">签交底书</text>
+<text x="96" y="1184" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">编辑章节后签署；未签时状态推进返回 409</text>
+<text x="96" y="1202" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1164" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">POST /gates(DISCLOSURE_SIGN) → transition</text>
+<text x="980" y="1164" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">gate_log · cases.state=AGENCY</text>
+<text x="1260" y="1164" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#C8453A" text-anchor="start">锁定版本</text>
+<path d="M 42 1222 L 42 1238" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="1376" y="1148" width="38" height="16" rx="8" fill="rgba(200,69,58,.10)" stroke="none"/>
+<text x="1383" y="1160" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" fill="#C8453A" text-anchor="middle">Gate</text>
+<rect x="28" y="1240" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="1266" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">12</text>
+<text x="36" y="1286" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="1266" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">组交接包</text>
+<text x="96" y="1286" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">交底书 docx + 概览 md + 待确认清单；选代理所并登记送达</text>
+<text x="96" y="1304" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1266" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">POST /handoff → /handoff/:id/route</text>
+<text x="980" y="1266" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">handoff_packages · agency_routes</text>
+<text x="1260" y="1266" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">交接包</text>
+<path d="M 42 1324 L 42 1340" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="1342" width="1424" height="84" rx="10" fill="#F3F9F5" stroke="#B6D3C3" stroke-width="1.2"/>
+<text x="36" y="1368" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#2F7D5B" text-anchor="start">13</text>
+<text x="36" y="1388" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">系统</text>
+<text x="96" y="1368" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#2F7D5B" text-anchor="start">发邮件给律师</text>
+<text x="96" y="1388" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">SMTP 真投递（授权码存密码箱）；失败落 outbox/*.eml 可重发</text>
+<text x="96" y="1406" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1368" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">POST /handoff/:id/send</text>
+<text x="980" y="1368" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">mail_accounts（引用凭据）</text>
+<text x="1260" y="1368" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#2F7D5B" text-anchor="start">邮件 + 附件 docx</text>
+<path d="M 42 1426 L 42 1442" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="1388" y="1352" width="26" height="16" rx="8" fill="rgba(47,125,91,.10)" stroke="none"/>
+<text x="1395" y="1364" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" fill="#2F7D5B" text-anchor="middle">出口</text>
+<rect x="28" y="1444" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="1470" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">14</text>
+<text x="36" y="1490" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">代理人 → Agent</text>
+<text x="96" y="1470" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">律师意见回流</text>
+<text x="96" y="1490" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">邮件或批注原文拆成可追踪修改项：严重度 / 改哪里 / 要做什么 / 原话</text>
+<text x="96" y="1508" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1470" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_ingest_feedback</text>
+<text x="980" y="1470" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">artifacts · attorney_feedback</text>
+<text x="1260" y="1470" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">意见清单</text>
+<path d="M 42 1528 L 42 1544" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="1546" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="1572" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">15</text>
+<text x="36" y="1592" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="1572" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">提修改待办</text>
+<text x="96" y="1592" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">按严重度排序，给建议与依据；人逐条「采纳 / 我来改 / 忽略」</text>
+<text x="96" y="1610" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1572" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">patent_propose_revisions</text>
+<text x="980" y="1572" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">revision_plan · revision_decisions</text>
+<text x="1260" y="1572" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">待办卡</text>
+<path d="M 42 1630 L 42 1646" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="1648" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#B9CBD8" stroke-width="1.2"/>
+<text x="36" y="1674" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">16</text>
+<text x="36" y="1694" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">发明人</text>
+<text x="96" y="1674" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">改稿与复看</text>
+<text x="96" y="1694" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">采纳项落进交底书新版本，行级 diff 看清改了哪里</text>
+<text x="96" y="1712" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1674" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">POST /revisions/build → artifacts</text>
+<text x="980" y="1674" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">disclosure v+1</text>
+<text x="1260" y="1674" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">版本对比</text>
+<path d="M 42 1732 L 42 1748" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="1750" width="1424" height="84" rx="10" fill="#FFFFFF" stroke="#D8E2E9" stroke-width="1.2"/>
+<text x="36" y="1776" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#153A52" text-anchor="start">17</text>
+<text x="36" y="1796" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">Agent</text>
+<text x="96" y="1776" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#153A52" text-anchor="start">答辩阶段</text>
+<text x="96" y="1796" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">解读 OA（自动记答复期限）→ 起草答复意见书：修改对照表 + 意见陈述</text>
+<text x="96" y="1814" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1776" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">analyze_oa ｜ draft_response</text>
+<text x="980" y="1776" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">oa_report · deadlines · response_draft</text>
+<text x="1260" y="1776" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">答复稿 docx</text>
+<path d="M 42 1834 L 42 1850" stroke="#93A6B4" stroke-width="1.2" marker-end="url(#f)"/>
+<rect x="28" y="1852" width="1424" height="84" rx="10" fill="#FFF6F5" stroke="#E3B4AE" stroke-width="1.2"/>
+<text x="36" y="1878" font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" fill="#C8453A" text-anchor="start">18</text>
+<text x="36" y="1898" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="400" fill="#93A6B4" text-anchor="start">IPR / 代理人</text>
+<text x="96" y="1878" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="660" fill="#C8453A" text-anchor="start">终审签署与归档</text>
+<text x="96" y="1898" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start">RESPONSE_SIGN 通过后可提交；结案需 ARCHIVE_CONFIRM（署名与奖励确认）</text>
+<text x="96" y="1916" font-family="Arial,Helvetica,sans-serif" font-size="10.5" font-weight="400" fill="#547086" text-anchor="start"></text>
+<text x="470" y="1878" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#153A52" text-anchor="start">POST /gates(RESPONSE_SIGN / ARCHIVE_CONFIRM)</text>
+<text x="980" y="1878" font-family="ui-monospace,Consolas,monospace" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">gate_log · cases.state=CLOSED</text>
+<text x="1260" y="1878" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#C8453A" text-anchor="start">归档</text>
+<rect x="1376" y="1862" width="38" height="16" rx="8" fill="rgba(200,69,58,.10)" stroke="none"/>
+<text x="1383" y="1874" font-family="Arial,Helvetica,sans-serif" font-size="9.5" font-weight="700" fill="#C8453A" text-anchor="middle">Gate</text>
+<text x="36" y="1990" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#C8453A" text-anchor="start">关键约束</text>
+<text x="36" y="2010" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">① 只有一个人工签署能推进状态：db.transition 查 gate_log，未签返回 409 ② 产物每次保存都递增版本，可 diff</text>
+<text x="36" y="2028" font-family="Arial,Helvetica,sans-serif" font-size="10.8" font-weight="400" fill="#547086" text-anchor="start">③ 素材、检索命中、期限、门、会话全部同库；config.json 只放非敏感配置 ④ 邮件里的附件是生成时的 docx，发送后锁定版本</text>
+</svg>

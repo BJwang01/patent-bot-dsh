@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Patent Agent workbench",
+    "description": "P0 patent-agent demo: register your own LLM API, capture ideas as cards, build a feature tree, draft a disclosure, run the self-check, and export the handoff package.",
+    "detail": "docs/DETAIL.md"
+  }
+}

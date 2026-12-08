@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>Agent 优先 · 视觉方向 v2</title>
+<style>
+  :root{
+    --bg:#F4F6F9; --bg2:#EEF2F6;
+    --ink:#0F2438; --ink2:#4A6376; --ink3:#8CA0B0;
+    --line:#E1E8EF; --card:#FFFFFF;
+    --brand:#0F2C46; --brand2:#1C4A6E; --accent:#D4453A; --accent2:#E2705F;
+    --ok:#2C7A5B; --warn:#A87400;
+    --mono:ui-monospace,Consolas,monospace;
+    --sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+    --shadow:0 8px 24px rgba(15,36,56,.07), 0 1px 0 rgba(15,36,56,.04);
+    --shadow-lift:0 16px 40px rgba(15,36,56,.12);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:
+      radial-gradient(900px 500px at 12% -10%, #E7EEF6 0%, transparent 60%),
+      radial-gradient(700px 420px at 100% 0%, #F3E9E7 0%, transparent 55%),
+      var(--bg);
+    font-family:var(--sans);color:var(--ink);padding:34px 26px 46px}
+  .wrap{max-width:1080px;margin:0 auto}
+  .top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(140deg,var(--brand),var(--brand2));
+    display:grid;place-items:center;color:#fff;font-size:13px;font-weight:800;box-shadow:var(--shadow)}
+  .top h1{margin:0;font-size:19px;letter-spacing:.2px}
+  .top .sub{font-size:11.5px;color:var(--ink3);font-family:var(--mono);margin-left:auto}
+  .lead{font-size:12.5px;color:var(--ink2);margin:2px 0 18px;line-height:1.8}
+
+  /* 状态轨道 */
+  .rail{display:flex;align-items:center;gap:0;background:rgba(255,255,255,.72);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:18px}
+  .rail .step{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink3);white-space:nowrap}
+  .rail .dot{width:18px;height:18px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;
+    font-family:var(--mono);font-size:9.5px;background:#fff;color:var(--ink3)}
+  .rail .step.done .dot{background:rgba(44,122,91,.12);border-color:rgba(44,122,91,.4);color:var(--ok)}
+  .rail .step.now .dot{background:linear-gradient(140deg,var(--brand),var(--brand2));border-color:transparent;color:#fff;
+    box-shadow:0 4px 12px rgba(15,44,70,.28)}
+  .rail .step.now{color:var(--ink);font-weight:650}
+  .rail .bar{flex:1;height:1px;background:linear-gradient(90deg,var(--line),rgba(225,232,239,.4));margin:0 8px}
+
+  /* 会话 */
+  .chat{background:rgba(255,255,255,.66);backdrop-filter:blur(10px);border:1px solid var(--line);
+    border-radius:18px;padding:20px 20px 14px;box-shadow:var(--shadow)}
+  .msg{display:flex;gap:12px;margin-bottom:18px}
+  .msg.user{flex-direction:row-reverse}
+  .avatar{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:10px;
+    background:linear-gradient(140deg,#12324E,#1E5175);color:#fff;box-shadow:0 6px 16px rgba(15,44,70,.26)}
+  .avatar.me{background:linear-gradient(140deg,#E7EDF3,#DCE6EF);color:var(--ink2);box-shadow:none;border:1px solid var(--line)}
+  .bubble{max-width:76%;font-size:14px;line-height:1.85;color:var(--ink)}
+  .msg.user .bubble{background:linear-gradient(140deg,#13334F,#1D4E71);color:#F4F8FB;border-radius:16px 16px 6px 16px;
+    padding:12px 16px;box-shadow:0 10px 24px rgba(15,44,70,.18)}
+  .agent-line{background:#fff;border:1px solid var(--line);border-radius:16px 16px 16px 6px;padding:12px 16px;
+    box-shadow:var(--shadow)}
+
+  /* 卡片 */
+  .card{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--shadow);overflow:hidden;transition:none}
+  .card-h{display:flex;align-items:center;gap:9px;padding:13px 16px;border-bottom:1px solid var(--line);
+    background:linear-gradient(180deg,#FBFCFD,#F5F8FA)}
+  .card-h .icon{width:22px;height:22px;border-radius:7px;background:rgba(212,69,58,.1);color:var(--accent);
+    display:grid;place-items:center;font-size:11px;font-family:var(--mono)}
+  .card-t{font-size:13.5px;font-weight:700}
+  .card-sub{font-size:11px;color:var(--ink3);font-family:var(--mono)}
+  .pill{margin-left:auto;font-family:var(--mono);font-size:10.5px;border-radius:999px;padding:2px 10px;border:1px solid var(--line);color:var(--ink3)}
+  .pill.ok{color:var(--ok);border-color:rgba(44,122,91,.35);background:rgba(44,122,91,.07)}
+  .pill.warn{color:var(--warn);border-color:rgba(168,116,0,.35);background:rgba(168,116,0,.07)}
+  .card-b{padding:14px 16px}
+  .opt{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;
+    background:#F7FAFC;padding:8px 12px;font-size:13px;margin:0 8px 8px 0;color:var(--ink)}
+  .opt.on{border-color:rgba(15,44,70,.5);background:#fff;box-shadow:0 4px 14px rgba(15,44,70,.10)}
+  .opt .box{width:15px;height:15px;border:1px solid #C6D4E0;border-radius:4px;background:#fff}
+  .opt.on .box{background:linear-gradient(140deg,var(--brand),var(--brand2));border-color:transparent;
+    box-shadow:inset 0 0 0 3px #fff}
+  .badge{font-family:var(--mono);font-size:9.5px;border-radius:5px;padding:1px 6px;border:1px solid rgba(168,116,0,.4);
+    color:var(--warn);background:rgba(168,116,0,.07)}
+  .free{border:1px dashed #D2DEE8;border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--ink3);margin-top:2px;background:#FCFDFE}
+  .foot{display:flex;gap:9px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);background:#FBFCFD}
+  .btn{border:0;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:650;color:#fff;
+    background:linear-gradient(140deg,var(--brand),var(--brand2));box-shadow:0 8px 20px rgba(15,44,70,.22)}
+  .btn.accent{background:linear-gradient(140deg,#C93E33,#E2705F);box-shadow:0 8px 20px rgba(212,69,58,.26)}
+  .btn-ghost{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:10px;padding:9px 15px;font-size:12.5px}
+  .link{margin-left:auto;font-size:12px;color:var(--ink3)}
+
+  /* 文档卡 */
+  .doc{display:grid;grid-template-columns:132px 1fr;max-height:210px;overflow:hidden;background:#fff}
+  .doc-nav{border-right:1px solid var(--line);padding:10px 8px;font-size:11.5px;color:var(--ink3);line-height:2.2;background:#FAFCFD}
+  .doc-nav b{font-family:var(--mono);font-size:9.5px;color:var(--ink3);margin-right:6px}
+  .doc-nav .cur{color:var(--ink);font-weight:650}
+  .doc-nav .cur b{color:var(--accent)}
+  .doc-text{padding:14px 18px;font-size:13px;line-height:1.95}
+  .doc-text h4{margin:0 0 8px;font-size:13.5px;display:flex;gap:8px;align-items:center}
+  .doc-text p{margin:0 0 9px;color:var(--ink)}
+  .sup{font-size:9px;color:#8A8A8A;vertical-align:super;font-family:var(--mono)}
+
+  /* 邮件卡 */
+  .mail{display:grid;grid-template-columns:58px 1fr;gap:8px 12px;font-size:12.5px;align-items:center}
+  .mail .k{color:var(--ink3);font-family:var(--mono);font-size:10.5px;text-align:right}
+  .mail .v{border:1px solid var(--line);border-radius:9px;padding:8px 11px;background:#FAFCFD;font-size:12.5px}
+  .mail .v.edit{border-style:dashed}
+  .att{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--ink2);margin-top:10px;
+    border-top:1px dashed var(--line);padding-top:10px}
+  .note{font-size:11.5px;color:var(--ink3);margin-top:10px;line-height:1.7}
+  .typing{display:inline-flex;gap:4px;align-items:center;margin-left:8px}
+  .typing i{width:5px;height:5px;border-radius:50%;background:var(--ink3);display:block;opacity:.6}
+</style></head>
+<body><div class="wrap">
+
+  <div class="top">
+    <div class="logo">P</div>
+    <h1>专利智能体</h1>
+    <span class="sub">CASE No. 23 / 2026　·　AGENT MODE</span>
+  </div>
+  <p class="lead">视觉方向 v2 —— 用「状态轨道 + 对话气泡 + 卡片」表达"Agent 知道我在哪一步"。<br>
+    深蓝为主色（信任/专业），暖红只用于需要你决策的动作；卡片带轻阴影，页面留白加大。</p>
+
+  <!-- 轨道 -->
+  <div class="rail">
+    <div class="step done"><span class="dot">✓</span>想法</div><span class="bar"></span>
+    <div class="step done"><span class="dot">✓</span>评估</div><span class="bar"></span>
+    <div class="step now"><span class="dot">3</span>补充九点</div><span class="bar"></span>
+    <div class="step"><span class="dot">4</span>交底书</div><span class="bar"></span>
+    <div class="step"><span class="dot">5</span>发律师</div><span class="bar"></span>
+    <div class="step"><span class="dot">6</span>回信修改</div>
+  </div>
+
+  <div class="chat">
+    <!-- 用户 -->
+    <div class="msg user">
+      <div class="avatar me">我</div>
+      <div class="bubble">我想让低功耗传感节点在弱网下自动对时</div>
+    </div>
+
+    <!-- Agent -->
+    <div class="msg">
+      <div class="avatar">AI</div>
+      <div class="bubble">
+        <div class="agent-line">
+          方向成立：弱网下对时失败确实是续航短板。还差退避参数与恢复条件，我给了候选值，
+          你勾选就行；不确定的可以留空，我会标「待确认」。
+        </div>
+
+        <!-- 九点卡 -->
+        <div class="card">
+          <div class="card-h">
+            <span class="icon">9</span>
+            <span class="card-t">补充信息 · 九项</span>
+            <span class="card-sub">已填 2 / 9</span>
+            <span class="pill">自动保存</span>
+          </div>
+          <div class="card-b">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px">
+              <span style="font-size:12.5px;font-weight:650">发明名称</span>
+              <span class="card-sub">title</span>
+              <span class="badge">推荐</span>
+            </div>
+            <div>
+              <span class="opt on"><span class="box"></span>一种低功耗传感节点弱网对时方法</span>
+              <span class="opt"><span class="box"></span>退避对时装置</span>
+              <span class="opt"><span class="box"></span>弱网对时重试系统</span>
+            </div>
+            <div class="free">自己写一条（可留空）</div>
+
+            <div style="display:flex;align-items:center;gap:8px;margin:16px 0 9px">
+              <span style="font-size:12.5px;font-weight:650">技术领域</span>
+              <span class="card-sub">field</span>
+            </div>
+            <div>
+              <span class="opt"><span class="box"></span>物联网传感与时间同步技术</span>
+              <span class="opt on"><span class="box"></span>低功耗传感节点弱网对时技术 <span class="badge">推荐</span></span>
+            </div>
+          </div>
+          <div class="foot">
+            <button class="btn">继续填剩下 7 项</button>
+            <button class="btn-ghost">先跳过，直接起草</button>
+            <span class="link">也可以直接说「用推荐的」</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 文档卡 -->
+    <div class="msg">
+      <div class="avatar">AI</div>
+      <div class="bubble">
+        <div class="agent-line">交底书草案好了，v2 有 2 处推断已标 ※。你可以直接在这里改，改完定稿。</div>
+        <div class="card">
+          <div class="card-h">
+            <span class="icon">文</span>
+            <span class="card-t">一种低功耗传感节点弱网对时方法</span>
+            <span class="card-sub">v2 · 2 处推断</span>
+            <span class="pill ok">草稿</span>
+          </div>
+          <div class="doc">
+            <div class="doc-nav">
+              <div><b>01</b>技术领域</div>
+              <div><b>02</b>背景技术</div>
+              <div><b>03</b>现有缺点</div>
+              <div class="cur"><b>04</b>技术方案</div>
+              <div><b>05</b>优点</div>
+              <div><b>06</b>保护点</div>
+              <div><b>07</b>附图</div>
+            </div>
+            <div class="doc-text">
+              <h4>04 · 技术方案 <span class="pill" style="margin-left:0">可编辑</span></h4>
+              <p>步骤 1　判定失败：应答超时即判定对时失败，记录失败次数与漂移估计值。</p>
+              <p>步骤 2　退避重试：首次间隔 30 s，逐级加倍至 300 s 上限<span class="sup">※1</span>，覆盖侧壁与底部。</p>
+              <p>步骤 3　恢复默认周期：对时成功后校正时钟并清零失败计数，不增加固件任务。</p>
+            </div>
+          </div>
+          <div class="foot">
+            <button class="btn">定稿，进入发送</button>
+            <button class="btn-ghost">只重写这一章</button>
+            <button class="btn-ghost">导出 Word</button>
+            <span class="link">定稿会锁定 v2 并进入签署</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 邮件卡 -->
+    <div class="msg">
+      <div class="avatar">AI</div>
+      <div class="bubble">
+        <div class="agent-line">定稿已锁定。我按代理所模板写好了邮件，收件人可以临时改；发出前你确认一次。</div>
+        <div class="card">
+          <div class="card-h">
+            <span class="icon">✉</span>
+            <span class="card-t">发送给代理律师</span>
+            <span class="card-sub">附件 2 个</span>
+            <span class="pill warn">待确认</span>
+          </div>
+          <div class="card-b">
+            <div class="mail">
+              <span class="k">收件人</span><span class="v edit">ip@xxx-lawfirm.com　<span style="color:var(--ink3)">（可改）</span></span>
+              <span class="k">主题</span><span class="v">[新案] 低功耗传感节点弱网对时保护 · 交底书 v2</span>
+              <span class="k">正文</span><span class="v" style="line-height:1.8">张律师您好，附件是本案交底书与概览。技术方案为 时钟校准 + 低功耗对时，<br>有两个参数区间想请您判断是否写入权利要求。盼复。</span>
+            </div>
+            <div class="att">📎 交底书_v2.docx　📎 概览.md
+              <span style="margin-left:auto;color:var(--ink3)">预计回复 2 个工作日</span></div>
+            <div class="note">收件人改了？发送后会问你要不要存为常用代理所。</div>
+          </div>
+          <div class="foot">
+            <button class="btn accent">确认发送</button>
+            <button class="btn-ghost">改一下措辞</button>
+            <span class="link">发送会签署「交底书签署」门</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="lead" style="margin-top:18px;font-family:var(--mono);font-size:11px;color:var(--ink3)">
+    设计要点：① 轨道让你一眼知道在第几步 ② 深色气泡=你、白色卡=Agent 的交付物 ③ 暖红只出现在需要决策的按钮 ④ 所有卡都有"待确认/草稿/已定稿"状态标签
+  </p>
+</div></body></html>

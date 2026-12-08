@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<style>
+  :root{
+    --paper:#F6F5F2; --ink:#1C1B18; --ink-2:#6B6862; --hair:rgba(28,24,16,.12);
+    --accent:#0071E3; --mono:ui-monospace,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#EDEDE8;font-family:"Microsoft YaHei",system-ui,sans-serif;color:var(--ink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:26px 24px 40px}
+  h1{font-size:20px;font-weight:600;margin:0 0 4px}
+  .sub{color:var(--ink-2);font-size:12.5px;margin-bottom:20px}
+  .frame{background:var(--paper);border:.5px solid var(--hair);border-radius:16px;padding:26px;margin-bottom:20px}
+  .col{width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+  .card{border-radius:13px;padding:14px 16px;font-size:13.5px;line-height:1.8}
+  .card .hd{display:flex;align-items:center;gap:8px;font-size:11.5px;margin-bottom:8px;padding-bottom:8px;border-bottom:.5px solid rgba(28,24,16,.10)}
+  .card .hd .who{font-weight:600;font-size:12px}
+  .card .hd .meta{margin-left:auto;color:var(--ink-2);font-size:11px}
+  .card p{margin:0 0 8px}
+  .card p:last-child{margin-bottom:0}
+  .avatar{width:26px;height:26px;border-radius:8px;background:#fff;border:1px solid var(--hair);display:grid;place-items:center;font-size:12px;flex:0 0 auto}
+  .avatar img{width:100%;height:100%;object-fit:cover;border-radius:7px}
+  .row{display:flex;gap:10px;align-items:flex-start}
+  .row .body{flex:1;min-width:0}
+
+  /* 对话：用户（暖） */
+  .user{background:#FBF4EA;border:1px solid rgba(176,124,58,.24);border-left:3px solid #C08A3E}
+  .user .who{color:#A56B22}
+  /* 对话：Agent（冷） */
+  .agent{background:#F3F8FE;border:1px solid rgba(60,120,200,.22);border-left:3px solid #4C86D6}
+  .agent .who{color:#2C5F9E}
+  /* 工作区（纸白 + 类型色条） */
+  .work{background:#FFFFFF;border:1px solid #E4E1D8;border-left:3px solid #2F7D5B;box-shadow:0 1px 2px rgba(28,24,16,.03)}
+  .work.assess{border-left-color:#7A6BD6}
+  .work.send{border-left-color:#C4573A}
+  .work .hd{border-bottom:.5px solid #ECE9E1}
+  .work .tag{font-size:10.5px;color:var(--ink-2);background:#F3F1EA;border-radius:5px;padding:1px 7px}
+  .work .title{font-size:13.5px;font-weight:600}
+  .ghost{font-size:11.5px;border:.5px solid var(--hair);border-radius:7px;padding:3px 9px;background:#fff;color:var(--ink-2)}
+  .primary{font-size:11.5px;border:0;border-radius:7px;padding:5px 12px;background:var(--accent);color:#fff}
+  .fold{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--ink-2);padding:2px 4px}
+  .tick{color:#2F7D5B}
+  .note{display:flex;gap:8px;font-size:12px;color:var(--ink-2);line-height:1.7;margin-top:12px}
+  .num{flex:0 0 auto;width:18px;height:18px;border-radius:50%;background:#1C1B18;color:#fff;font:600 10.5px/18px var(--mono);text-align:center}
+  table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border-radius:12px;overflow:hidden}
+  th{background:#FBFAF7;text-align:left;font-size:11.5px;color:var(--ink-2);font-weight:500;padding:9px 12px;border-bottom:.5px solid var(--hair)}
+  td{padding:9px 12px;border-bottom:.5px solid var(--hair);vertical-align:top}
+  tr:last-child td{border-bottom:0}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+  .mono{font-family:var(--mono);font-size:11.5px;color:var(--ink-2)}
+  h2{font-size:14px;margin:22px 0 10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>三套配色：用户 / Agent / 工作卡</h1>
+  <div class="sub">示意图（未实现）· 目标：一眼分清「聊天」和「在干活的文档」</div>
+
+  <div class="frame">
+    <div class="col">
+      <!-- 用户 -->
+      <div class="row">
+        <div class="avatar">我</div>
+        <div class="body">
+          <div class="card user">
+            <div class="hd"><span class="who">我</span></div>
+            <p>我想设计一台桌面级的贴标机</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent -->
+      <div class="row">
+        <div class="avatar"><img src="mascot.png" alt=""></div>
+        <div class="body">
+          <div class="card agent">
+            <div class="hd"><span class="who">Agent</span><span class="meta">本轮完成 3 件事 · 42s</span></div>
+            <p><b>1. 现状</b></p>
+            <p>案件 #24 处于 IDEA 阶段，素材池只有 1 条（FR-0001），没有结构、参数类素材。</p>
+            <p style="color:#2C5F9E">展开全文（还有 7 段）</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fold"><span class="tick">✓</span> 立案评估 · 需要补充后进入 <span style="margin-left:6px;color:var(--accent)">展开</span></div>
+
+      <!-- 工作卡：文档 -->
+      <div class="card work">
+        <div class="hd"><span class="tag">工作区 · 文档</span><span class="title">一种桌面级贴标机</span><span class="ghost" style="margin-left:auto">待你定稿 v1</span></div>
+        <p><b>技术领域</b> 标签贴装设备</p>
+        <p>本发明属于标签贴装设备技术领域，涉及一种桌面级贴标机。</p>
+        <div style="display:flex;gap:8px;margin-top:10px"><button class="primary">定稿并签署</button><button class="ghost">只重写这一章</button><button class="ghost" style="margin-left:auto">导出 Word</button></div>
+      </div>
+
+      <!-- 工作卡：评估 -->
+      <div class="card work assess">
+        <div class="hd"><span class="tag">工作区 · 评估</span><span class="title">需要补充后进入</span><span class="ghost" style="margin-left:auto">重新评估</span></div>
+        <p>仅有整机概念，缺技术特征。</p>
+      </div>
+
+      <!-- 工作卡：发送 -->
+      <div class="card work send">
+        <div class="hd"><span class="tag">工作区 · 交接</span><span class="title">发送给代理律师</span><span class="ghost" style="margin-left:auto">组件 2/5</span></div>
+        <p style="font-size:12px;color:var(--ink-2)">✓ 技术交底书　✓ 技术特征树　○ 检索报告　○ 关键附图</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="note"><span class="num">1</span><span><b>用户：暖米色</b>（#FBF4EA + 3px 琥珀色左条）。和"我"绑定，暖色退后，不抢注意力。</span></div>
+  <div class="note"><span class="num">2</span><span><b>Agent：冷蓝色</b>（#F3F8FE + 3px 蓝色左条）。冷色代表"系统/助手"，和用户形成暖冷对比。</span></div>
+  <div class="note"><span class="num">3</span><span><b>工作卡：纸白 + 类型色左条</b>（文档绿 / 评估靛 / 交接珊瑚），加「工作区 · xxx」小标签。白底让它像"文件"而不是"对话"。</span></div>
+
+  <h2>色板与用途</h2>
+  <table>
+    <tr><th style="width:150px">用途</th><th style="width:120px">底色</th><th style="width:130px">描边 / 左条</th><th>说明</th></tr>
+    <tr><td><span class="sw" style="background:#FBF4EA"></span>用户消息</td><td class="mono">#FBF4EA</td><td class="mono">#E7DCC8 / #C08A3E</td><td>暖米色 wash，左条琥珀；卡头「我」用深棕 #A56B22</td></tr>
+    <tr><td><span class="sw" style="background:#F3F8FE"></span>Agent 消息</td><td class="mono">#F3F8FE</td><td class="mono">#D6E4F5 / #4C86D6</td><td>冷蓝 wash，左条蓝；卡头「Agent」用深蓝 #2C5F9E</td></tr>
+    <tr><td><span class="sw" style="background:#FFFFFF"></span>工作卡（通用）</td><td class="mono">#FFFFFF</td><td class="mono">#E4E1D8 / 按类型</td><td>纸白 + 类型左条，顶部加「工作区 · 文档/评估/交接」标签</td></tr>
+    <tr><td>· 文档</td><td class="mono">#FFFFFF</td><td class="mono">#2F7D5B 墨绿</td><td>交底书、产物阅读</td></tr>
+    <tr><td>· 评估</td><td class="mono">#FFFFFF</td><td class="mono">#7A6BD6 靛蓝</td><td>立案评估、九点候选</td></tr>
+    <tr><td>· 交接</td><td class="mono">#FFFFFF</td><td class="mono">#C4573A 珊瑚</td><td>发送确认、往外交付</td></tr>
+    <tr><td>完成折叠行</td><td class="mono">透明</td><td class="mono">虚线分隔</td><td>不填色，保持节奏轻</td></tr>
+  </table>
+
+  <div class="note"><span class="num">4</span><span><b>暗色主题</b>：三套同色相降明度——用户 <span class="mono">#2A241B</span>、Agent <span class="mono">#1B2430</span>、工作卡 <span class="mono">#23231F</span>，左条保持原色。</span></div>
+  <div class="note"><span class="num">5</span><span><b>不改交互</b>：只换背景/描边/左条/标签，卡片结构、按钮、折叠、字号都不动，风险低。</span></div>
+</div>
+</body>
+</html>

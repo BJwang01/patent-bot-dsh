@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>Agent 优先交互 · 线框</title>
+<style>
+  :root{
+    --paper:#F6F9FB; --ink:#153A52; --ink2:#547086; --ink3:#93A6B4;
+    --rule:#D8E2E9; --red:#C8453A; --green:#2F7D5B; --amber:#A87400;
+    --surface:#FFF; --sunk:#EDF3F7; --mono:ui-monospace,Consolas,monospace;
+    --sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);font-family:var(--sans);color:var(--ink);padding:28px 24px 40px}
+  .head{max-width:1180px;margin:0 auto 18px}
+  .head h1{margin:0 0 6px;font-size:22px}
+  .head p{margin:0;color:var(--ink2);font-size:12.5px;line-height:1.7}
+  .stage{max-width:1180px;margin:0 auto 26px;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:16px 18px}
+  .stage-h{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+  .no{font-family:var(--mono);font-size:11px;color:var(--red);border:1px solid rgba(200,69,58,.4);border-radius:5px;padding:1px 6px}
+  .title{font-size:15px;font-weight:700}
+  .hint{margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink3)}
+  .row{display:flex;gap:12px;align-items:flex-start}
+  .bot{flex:0 0 auto;width:46px;height:46px;border:1px solid var(--rule);border-radius:10px;background:var(--sunk);display:grid;place-items:center;font-size:10px;color:var(--ink3);text-align:center;line-height:1.2}
+  .bubble{flex:1 1 auto;min-width:0;background:var(--sunk);border:1px solid var(--rule);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.8}
+  .input{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:13.5px;color:var(--ink2)}
+  .btn{border:1px solid var(--red);background:var(--red);color:#fff;border-radius:8px;padding:9px 16px;font-size:12.5px;font-weight:600}
+  .btn-ghost{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:8px 14px;font-size:12.5px}
+  .btn.on{margin-left:auto}
+  .card{border:1px solid var(--rule);border-radius:10px;background:var(--surface);padding:12px 14px;margin-top:10px}
+  .card-h{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+  .card-t{font-size:13px;font-weight:650}
+  .tag{font-family:var(--mono);font-size:10px;border:1px solid var(--rule);border-radius:4px;padding:0 5px;color:var(--ink3)}
+  .tag.reco{color:var(--amber);border-color:rgba(168,116,0,.45);background:#FBF4E2}
+  .opt{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--rule);border-radius:8px;background:var(--sunk);padding:7px 10px;font-size:12.5px;margin:0 8px 8px 0}
+  .box{width:14px;height:14px;border:1px solid var(--rule);border-radius:3px;background:#fff}
+  .field-label{font-size:12.5px;font-weight:650;margin:10px 0 6px;display:flex;gap:8px;align-items:baseline}
+  .field-label .tag{font-weight:400}
+  .free{border:1px dashed var(--rule);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--ink3);margin-top:4px}
+  .doc{border:1px solid var(--rule);border-radius:10px;background:var(--surface);margin-top:10px;overflow:hidden}
+  .doc-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--rule);background:var(--sunk)}
+  .doc-body{display:grid;grid-template-columns:150px 1fr;max-height:260px;overflow:auto}
+  .doc-nav{border-right:1px solid var(--rule);padding:8px;font-size:11.5px;color:var(--ink2);line-height:2.1}
+  .doc-nav b{color:var(--red);font-family:var(--mono);font-size:10px;margin-right:6px}
+  .doc-text{padding:12px 16px;font-size:12.8px;line-height:1.95;color:var(--ink)}
+  .doc-text h4{margin:0 0 6px;font-size:13px}
+  .doc-text p{margin:0 0 10px}
+  .doc-foot{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--rule);background:var(--sunk)}
+  .mail{display:grid;grid-template-columns:64px 1fr;gap:6px 10px;font-size:12.5px;align-items:center}
+  .mail .k{color:var(--ink3);font-family:var(--mono);font-size:11px}
+  .mail .v{border:1px solid var(--rule);border-radius:6px;padding:6px 9px;background:var(--sunk);font-size:12.3px;color:var(--ink)}
+  .att{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--ink2);border-top:1px dashed var(--rule);padding-top:8px;margin-top:6px}
+  .alert{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(200,69,58,.35);background:#FDF3F2;border-radius:10px;padding:11px 13px;font-size:12.8px;line-height:1.75}
+  .alert b{color:var(--red)}
+  .foot{max-width:1180px;margin:0 auto;font-size:11.5px;color:var(--ink3);font-family:var(--mono)}
+  .note{font-size:12px;color:var(--ink2);line-height:1.8;margin-top:10px}
+  .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;border-radius:999px;padding:1px 9px;border:1px solid var(--rule);color:var(--ink3);margin-left:6px}
+  .pill.red{color:var(--red);border-color:rgba(200,69,58,.4)}
+  .pill.green{color:var(--green);border-color:rgba(47,125,91,.4)}
+</style></head>
+<body>
+
+<div class="head">
+  <h1>Agent 优先：一次会话走完全程</h1>
+  <p>所有动作在会话里完成；工作台/看板退为「台账」，只在主动复盘时打开。下面 6 个状态就是完整闭环。</p>
+</div>
+
+<!-- 01 -->
+<section class="stage">
+  <div class="stage-h"><span class="no">01</span><span class="title">用户输入灵感</span><span class="hint">唯一入口 · 不需要选案件</span></div>
+  <div class="row">
+    <div class="bot">像素<br>机器人</div>
+    <div class="bubble">
+      我在。说一句你想保护的东西，我来判断值不值得报、缺什么，然后一步步带你走完。
+      <div class="card" style="margin-top:10px">
+        <div class="input">例：我想让低功耗传感节点在弱网下自动对时<span class="btn on">开工 →</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="stage">
+  <div class="stage-h"><span class="no">02</span><span class="title">Agent 追问：缺什么、可以怎么填</span><span class="hint">九项候选值 · 点选为主</span></div>
+  <div class="row">
+    <div class="bot">像素<br>机器人</div>
+    <div class="bubble">
+      方向成立，但保护方案还缺细节。下面 9 项我给了候选值，你勾选或补一句就行。
+      <div class="card">
+        <div class="card-h"><span class="card-t">发明名称</span><span class="tag">title</span><span class="tag reco">推荐</span></div>
+        <div>
+          <span class="opt"><span class="box"></span>一种低功耗传感节点弱网对时方法</span>
+          <span class="opt"><span class="box"></span>…退避对时装置</span>
+          <span class="opt"><span class="box"></span>…弱网对时重试系统</span>
+        </div>
+        <div class="free">自己写一条（可留空）</div>
+        <div class="field-label">技术领域 <span class="tag">field</span></div>
+        <div>
+          <span class="opt"><span class="box"></span>物联网传感与时间同步技术</span>
+          <span class="opt"><span class="box"></span>低功耗传感节点弱网对时技术<span class="tag reco">推荐</span></span>
+        </div>
+      </div>
+      <div class="card" style="background:#F7FAFC">
+        <div style="font-size:12.5px;color:var(--ink2)">还有 7 项未填 · 都填完我就能起草交底书</div>
+        <div style="margin-top:8px;display:flex;gap:8px"><span class="btn-ghost">展开全部 9 项</span><span class="btn-ghost">先跳过，直接起草</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="stage">
+  <div class="stage-h"><span class="no">03</span><span class="title">生成交底书，就地编辑</span><span class="hint">文档卡在会话里 · 章节可改</span></div>
+  <div class="row">
+    <div class="bot">像素<br>机器人</div>
+    <div class="bubble">
+      交底书草案好了（v2，2 处推断已标 ※）。你直接在这里改，改完我锁版本。
+      <div class="doc">
+        <div class="doc-h"><b style="font-size:13px">一种低功耗传感节点弱网对时方法</b>
+          <span class="tag">v2</span><span class="tag">2 处推断</span><span class="pill green">草稿</span>
+          <span class="btn-ghost" style="margin-left:auto">导出 Word</span></div>
+        <div class="doc-body">
+          <div class="doc-nav">
+            <div><b>01</b>技术领域</div>
+            <div><b>02</b>背景技术</div>
+            <div><b>03</b>现有缺点</div>
+            <div style="color:var(--red)"><b>04</b>技术方案</div>
+            <div><b>05</b>优点</div>
+            <div><b>06</b>保护点</div>
+            <div><b>07</b>附图</div>
+          </div>
+          <div class="doc-text">
+            <h4>04 · 技术方案 <span class="tag" style="margin-left:6px">可编辑</span></h4>
+            <p>步骤 1　判定失败：应答超时即判定对时失败，记录失败次数与漂移估计值。</p>
+            <p>步骤 2　退避重试：首次间隔 30 s，加倍至 300 s 上限。<span class="pill red">※1</span></p>
+            <p>步骤 3　恢复默认周期：对时成功后校正时钟并清零失败计数，不增加固件任务。</p>
+          </div>
+        </div>
+        <div class="doc-foot">
+          <span class="btn-ghost">保存修改</span><span class="btn-ghost">只重写这一章</span>
+          <span class="btn on">定稿，进入下一步</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="stage">
+  <div class="stage-h"><span class="no">04</span><span class="title">发送前确认：整理好的邮件</span><span class="hint">人工确认后才发 · Gate 语义</span></div>
+  <div class="row">
+    <div class="bot">像素<br>机器人</div>
+    <div class="bubble">
+      定稿已锁定（v2）。我按代理所模板整理了邮件，你核对后我才发。
+      <div class="card">
+        <div class="card-h"><span class="card-t">发送给代理律师</span><span class="pill green">附件 2 个</span></div>
+        <div class="mail">
+          <span class="k">收件人</span><span class="v">ip@xxx-lawfirm.com</span>
+          <span class="k">抄送</span><span class="v">（可留空）</span>
+          <span class="k">主题</span><span class="v">[新案] 低功耗传感节点弱网对时保护 · 交底书 v2</span>
+          <span class="k">正文</span><span class="v" style="line-height:1.7">张律师您好，附件是本案交底书与概览。技术方案为 时钟校准 + 低功耗对时，<br>两个参数区间需要您判断是否写入权利要求。盼复。</span>
+        </div>
+        <div class="att">📎 交底书_v2.docx　📎 概览.md　<span style="margin-left:auto;color:var(--ink3)">预计 2 个工作日回复</span></div>
+        <div style="display:flex;gap:8px;margin-top:10px"><span class="btn-ghost">改一下措辞</span><span class="btn on">确认发送</span></div>
+      </div>
+      <div class="note">门状态：<span class="pill green">交底书已签署</span> 发送后会写入台账并开始计时。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="stage">
+  <div class="stage-h"><span class="no">05</span><span class="title">律师回复：主动弹提醒</span><span class="hint">回到会话即见 · 不用去收件箱</span></div>
+  <div class="row">
+    <div class="bot">像素<br>机器人</div>
+    <div class="bubble">
+      <div class="alert"><div style="font-size:18px">✉</div>
+        <div><b>张律师回复了</b>（今天 14:20）　—　提了 3 条修改意见，其中 1 条涉及技术方案。
+          <div style="margin-top:8px;display:flex;gap:8px"><span class="btn-ghost">看意见清单</span><span class="btn-ghost">先放着</span></div>
+        </div></div>
+      <div class="card">
+        <div class="card-h"><span class="card-t">意见清单</span><span class="tag">来自邮件</span><span class="pill red">1 条高优</span></div>
+        <div style="font-size:12.8px;line-height:1.9">
+          ① <b>高</b>　"失败计数何时清零？"　→ 建议补充一段状态切换说明<br>
+          ② <b>中</b>　"30–300 s 是否有实测支撑？"　→ 有 ※1 推断，需要发明人确认<br>
+          ③ <b>低</b>　"附图建议补一张俯视图"　→ 我可补
+        </div>
+        <div style="display:flex;gap:8px;margin-top:10px"><span class="btn-ghost">全部采纳并改稿</span><span class="btn-ghost">我来逐条选</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="stage">
+  <div class="stage-h"><span class="no">06</span><span class="title">改完再确认一轮</span><span class="hint">版本对比 · 改了什么一眼看到</span></div>
+  <div class="row">
+    <div class="bot">像素<br>机器人</div>
+    <div class="bubble">
+      按意见改了 v3（新增预处理段、补了附图说明）。和 v2 比只有 2 处变化：
+      <div class="card" style="font-family:var(--mono);font-size:12px;line-height:1.9">
+        <div style="color:var(--green)">+ 步骤 0　界面预处理：UV/O₃ 处理 5 min，去除有机残留</div>
+        <div style="color:var(--green)">+ 图 4　节点—网关链路俯视图（重试覆盖范围）</div>
+        <div style="color:var(--ink3)">  其余 24 段未变</div>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:10px"><span class="btn-ghost">看完整对比</span><span class="btn">回信给律师 →</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="foot">FIG · Agent-first flow ／ 台账（看板 / 收件箱 / 内核）收进侧栏，仅在主动复盘时打开</div>
+</body></html>

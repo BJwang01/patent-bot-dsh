@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><style>
+:root{--surface:#fff;--rule:rgba(28,24,16,.13);--accent:#0071E3;--ink:#1C1B19;--ink-3:#8A8580;
+--bp-fs:13.5px;--bp-sm:12.5px;--bp-xs:11px;--mono:ui-monospace,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;padding:26px;background:#F3F2EF;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+.pa-bp{width:660px}
+.pa-bp .pa-primary{font:inherit;font-size:12.5px;padding:7px 14px;border-radius:8px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+.pa-bp .pa-banner.err{border:1px solid rgba(220,38,38,.35);background:#FEF2F2;color:#B91C1C;padding:8px 10px;border-radius:8px;font-size:12px}
+.pa-bp .pa-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pa-bp .pa-quick button {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 0;
+  font-family: var(--sans); font-size: var(--bp-sm); color: var(--ink-2); padding: 6px 11px;
+}
+.pa-bp .pa-quick button:hover { border-color: var(--ink-2); color: var(--ink); }
+.pa-bp .pa-quick, .pa-bp .pa-stats { display: none; }
+.pa-bp .pa-qcard {
+  display: flex; flex-direction: column; gap: 12px;
+  border: 1px solid var(--rule); border-radius: 10px; padding: 14px 16px;
+  background: color-mix(in srgb, var(--accent) 4%, var(--surface));
+  transition: opacity .24s ease, transform .24s ease, max-height .24s ease, margin .24s ease, padding .24s ease;
+  max-height: 900px; overflow: hidden;
+}
+.pa-bp .pa-qcard.leaving {
+  opacity: 0; transform: translateY(-8px);
+  max-height: 0; padding-top: 0; padding-bottom: 0; margin-top: -12px;
+}
+.pa-bp .pa-qcard { transition: none; }
+.pa-bp .pa-qcard-h { display: flex; align-items: baseline; gap: 10px; }
+.pa-bp .pa-qcard-t { font-size: var(--bp-fs); font-weight: 700; color: var(--ink); }
+.pa-bp .pa-qcard-sub { margin-left: auto; font-family: var(--mono); font-size: var(--bp-xs); color: var(--ink-3); }
+.pa-bp .pa-qrow { display: flex; flex-direction: column; gap: 7px; }
+.pa-bp .pa-qlabel { font-size: var(--bp-fs); line-height: 1.7; color: var(--ink); }
+.pa-bp .pa-qopts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pa-bp .pa-qopt {
+  display: inline-flex; align-items: center; gap: 6px;
+  font: inherit; font-size: var(--bp-sm); line-height: 1.4;
+  padding: 5px 10px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+}
+.pa-bp .pa-qopt:hover { border-color: var(--accent); }
+.pa-bp .pa-qopt.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); font-weight: 600; }
+.pa-bp .pa-qreco { font-family: var(--mono); font-size: 10px; color: var(--accent); border: 1px solid currentColor; border-radius: 999px; padding: 0 5px; }
+.pa-bp .pa-qinput {
+  font: inherit; font-size: var(--bp-sm); padding: 7px 10px;
+  border: 1px solid var(--rule); border-radius: 8px; background: var(--surface); color: var(--ink);
+}
+.pa-bp .pa-qinput:focus { outline: none; border-color: var(--accent); }
+.pa-bp .pa-qfoot { display: flex; align-items: center; gap: 10px; }
+.pa-bp .pa-qhint { font-size: var(--bp-xs); color: var(--ink-3); }
+.pa-bp .pa-qfoot .pa-primary { margin-left: auto; }
+</style></head><body><div class="pa-bp"><div class="pa-qcard"><div class="pa-qcard-h"><span class="pa-qcard-t">先回答这 3 个问题</span><span class="pa-qcard-sub">已填 2/3</span></div><div class="pa-qrow" key="0"><div class="pa-qlabel">贴标头采用哪种贴标方式？</div><div class="pa-qopts"><button class="pa-qopt on" key="压辊式" type="button">压辊式<span class="pa-qreco">推荐</span></button><button class="pa-qopt" key="狭缝挤出式" type="button">狭缝挤出式</button><button class="pa-qopt" key="微凹版式" type="button">微凹版式</button></div><input class="pa-qinput" placeholder="也可以自己写（会覆盖勾选）" value="" /></div><div class="pa-qrow" key="1"><div class="pa-qlabel">重试调度方式与定时精度？</div><div class="pa-qopts"><button class="pa-qopt on" key="定时器 + 随机抖动" type="button">定时器 + 随机抖动<span class="pa-qreco">推荐</span></button><button class="pa-qopt" key="硬件看门狗 + 退避" type="button">硬件看门狗 + 退避</button><button class="pa-qopt" key="手动触发" type="button">手动触发</button></div><input class="pa-qinput" placeholder="也可以自己写（会覆盖勾选）" value="" /></div><div class="pa-qrow" key="2"><div class="pa-qlabel">重试触发方式？</div><div class="pa-qopts"><button class="pa-qopt" key="定时器" type="button">定时器</button><button class="pa-qopt" key="事件触发 + 定时器" type="button">事件触发 + 定时器</button><button class="pa-qopt" key="看门狗" type="button">看门狗</button></div><input class="pa-qinput" placeholder="也可以自己写（会覆盖勾选）" value="" /></div><div class="pa-qfoot"><span class="pa-qhint">回答会作为素材参与九点生成</span><button class="pa-primary">生成交底书评估（九点）</button></div></div></div></body></html>

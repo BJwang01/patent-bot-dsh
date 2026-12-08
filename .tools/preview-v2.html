@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<title>视觉 v2 预览</title>
+<link rel="stylesheet" href="C:/deepseekwork/专利智能体/plugin/lib/blueprint.css">
+<style>body{margin:0;background:#fff} .wrap{padding:24px 20px;max-width:1280px;margin:0 auto}</style>
+</head><body>
+<div class="pa-bp"><div class="wrap">
+
+  <div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px">
+    <span style="width:26px;height:26px;border:1.5px solid var(--ink);display:grid;place-items:center;font-weight:800">P</span>
+    <strong style="font-size:17px">专利智能体</strong>
+    <span class="mono" style="font-family:var(--mono);font-size:11px;color:var(--ink-3)">CASE No. 23 / 2026</span>
+    <span style="margin-left:auto;font-family:var(--mono);font-size:11px;color:var(--ink-3)">DWG. 01 — WORKSPACE　BP b49　■ ONLINE</span>
+  </div>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="callout" aria-hidden="true"><span class="callout-no">10</span><span class="callout-stem"></span><span class="callout-dot"></span></div>
+      <h1>说出你要做的专利工作，<em>Agent 自己开工</em></h1>
+    </div>
+  </section>
+
+  <div class="pa-index-wrap" style="margin:6px 0 10px">
+    <div class="pa-index-label">CASE INDEX<span class="pa-index-hint">点击切换案件</span></div>
+    <div class="pa-index">
+      <div class="pa-picker">
+        <button class="pa-picker-trigger">
+          <span class="pa-picker-no">#23</span>
+          <span class="pa-picker-title">我想让低功耗传感节点在弱网下自动对时</span>
+          <span class="pa-picker-meta">IDEA · 0</span>
+          <span class="pa-picker-caret"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa-rail">
+    <div class="pa-rail-step done"><span class="pa-rail-dot">✓</span><span>想法</span></div><span class="pa-rail-bar"></span>
+    <div class="pa-rail-step done"><span class="pa-rail-dot">✓</span><span>评估</span></div><span class="pa-rail-bar"></span>
+    <div class="pa-rail-step done"><span class="pa-rail-dot">✓</span><span>补充九点</span></div><span class="pa-rail-bar"></span>
+    <div class="pa-rail-step now"><span class="pa-rail-dot">4</span><span>交底书</span></div><span class="pa-rail-bar"></span>
+    <div class="pa-rail-step"><span class="pa-rail-dot">5</span><span>发律师</span></div><span class="pa-rail-bar"></span>
+    <div class="pa-rail-step"><span class="pa-rail-dot">6</span><span>回信修改</span></div>
+  </div>
+
+  <div class="fig-label">FIG. 01 / 机器小人输出</div>
+
+  <div class="pa-stage work" style="margin-top:10px">
+    <div class="pa-stage-main">
+      <div class="pa-console">
+        <div class="pa-sec-h"><span class="bar"></span>OUTPUT <span class="act">ONLINE 0/0 工具 0s</span></div>
+        <div style="font-family:var(--mono);font-size:12px;line-height:2;color:var(--ink-2)">
+          $ 我在。说一句专利工作，我就开工。<br>
+          · 拆特征树 · 写交底书 · 查案件缺什么 · 处理修改意见<br>
+          · 30 个领域工具已装载；5 个人工 Gate 不会代签。
+        </div>
+        <div class="pa-prompt-body" style="margin-top:14px">
+          <div class="case-name">我想让低功耗传感节点在弱网下自动对时</div>
+          <textarea class="pa-fld" rows="4" placeholder="例：我做了个弱网退避对时方法，时钟漂移消失了…"></textarea>
+        </div>
+        <div class="pa-toolbar" style="margin-top:12px">
+          <button class="pa-ghost">拆解技术特征树</button>
+          <button class="pa-ghost">写交底书 + 检索计划</button>
+          <span style="flex:1"></span>
+          <button class="pa-primary">让 Agent 开工 →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="pa-stage-side">
+      <div class="pa-flow">
+        <div class="pa-flow-h"><span class="pa-flow-dot"></span><span class="pa-flow-title">Agent 处理流</span><span class="pa-flow-step">第 4 步 / 6</span></div>
+
+        <div class="pa-assess">
+          <div class="pa-assess-top">
+            <div class="pa-assess-verdict">需要补充后进入</div>
+            <span class="pa-assess-done">已确认立项</span>
+          </div>
+          <p class="pa-assess-line">保护方案缺失，需补齐重试参数与流程再评估</p>
+        </div>
+
+        <div class="pa-nine">
+          <div class="pa-nine-head">
+            <span class="pa-nine-title">九点候选值</span>
+            <span class="pa-nine-ver">v11</span>
+            <button class="pa-ghost" style="margin-left:auto">重新建议</button>
+            <button class="pa-ghost">收起</button>
+          </div>
+          <div class="pa-nine-body">
+            <div class="pa-nine-field">
+              <div class="pa-nine-label">发明名称 <span class="pa-nine-key">title</span></div>
+              <div class="pa-nine-opts">
+                <label class="pa-nine-opt on"><span class="pa-nine-mark"></span><span class="pa-nine-value">一种低功耗传感节点弱网对时方法</span><span class="pa-nine-reco">推荐</span></label>
+                <label class="pa-nine-opt"><span class="pa-nine-mark"></span><span class="pa-nine-value">退避对时装置</span><span class="pa-nine-todo">待确认</span></label>
+              </div>
+              <input class="pa-nine-custom" placeholder="自己写一条（可留空）">
+            </div>
+          </div>
+        </div>
+
+        <div class="pa-doc-card">
+          <div class="pa-doc-card-h">
+            <span class="pa-doc-card-t">一种低功耗传感节点弱网对时方法</span>
+            <span class="pa-doc-card-v">v2</span>
+            <button class="pa-ghost" style="margin-left:auto">导出 Word</button>
+          </div>
+          <div class="pa-doc-card-body">
+            <div class="pa-doc-card-nav">
+              <button class="pa-doc-card-tab">技术领域</button>
+              <button class="pa-doc-card-tab">背景技术</button>
+              <button class="pa-doc-card-tab on">发明内容</button>
+              <button class="pa-doc-card-tab">具体实施方式</button>
+            </div>
+            <div class="pa-doc-card-text">
+              <div class="pa-doc-card-p">步骤 2　退避重试：首次间隔 30 s，逐级加倍至 300 s 上限，成功后恢复默认周期。</div>
+            </div>
+          </div>
+          <div class="pa-doc-card-foot">
+            <button class="pa-ghost">编辑这一章</button>
+            <span style="flex:1"></span>
+            <button class="pa-primary">定稿并签署</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div></div></body></html>

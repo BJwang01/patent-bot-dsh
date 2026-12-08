@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><title>preview</title>
+<link rel="stylesheet" href="C:/deepseekwork/专利智能体/plugin/lib/blueprint.css">
+<style>.pa-bp .pa-cols{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}</style>
+</head>
+<body><div class="pa-bp"><div class="sheet">
+
+  <header class="topbar">
+    <div class="mark"><span class="mark-box">P</span><span class="mark-name">专利智能体</span></div>
+    <span class="doc-no">CASE No. 06 / 2026</span>
+    <div class="top-right">
+      <span class="doc-no">DWG. 01 — WORKSPACE</span>
+      <span class="live">ONLINE</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="callout" aria-hidden="true">
+        <span class="callout-no">10</span>
+        <span class="callout-stem"></span>
+        <span class="callout-dot"></span>
+      </div>
+      <h1>说出你要做的专利工作，<em>Agent 自己开工</em></h1>
+      <p class="lead">输入一个目标，编排器自己判断该调用哪些能力、按什么顺序做。<br><b>每一步都留痕，完成后归档到对应案件。</b></p>
+      <div class="coord" aria-hidden="true">
+        <div class="cross"></div>
+        <span>X 96.24</span><br><span>Y 11.08</span><br><span>SCALE 1:12</span><br><span>REV. C</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="pipeline-wrap">
+    <div class="fig-label">FIG. 01 / 流水线状态</div>
+    <div class="figure">
+      <div class="pa-flow">
+        <div class="pa-flow-track run"></div>
+        <div class="pa-flow-row">
+          <div class="pa-flow-st done"><div class="pa-flow-dot">—</div><div class="pa-flow-label">捕获</div></div>
+          <div class="pa-flow-st done"><div class="pa-flow-dot">—</div><div class="pa-flow-label">检索</div></div>
+          <div class="pa-flow-st active"><div class="pa-flow-dot">3</div><div class="pa-flow-label">撰写</div></div>
+          <div class="pa-flow-st"><div class="pa-flow-dot">4</div><div class="pa-flow-label">审核</div></div>
+          <div class="pa-flow-st"><div class="pa-flow-dot">5</div><div class="pa-flow-label">答复</div></div>
+          <div class="pa-flow-st"><div class="pa-flow-dot">6</div><div class="pa-flow-label">防守</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="pa-cols">
+    <div class="pa-col-main">
+      <div class="case-row">
+        <span class="case-no">ID / 06</span>
+        <span class="mini">HUMAN REVIEW / ON</span>
+      </div>
+      <div class="case-name">弱网下节点对时的重试间隔均匀性</div>
+
+      <div class="pa-prompt" style="margin-top:14px">
+        <textarea rows="5">我做了个弱网退避对时方法，时钟漂移消失了，续航稳定在 19 个月。帮我拆出技术特征树，再写一份交底书草案。</textarea>
+        <div class="pa-prompt-foot">
+          <span>27 TOOLS LOADED · HUMAN REVIEW / ON</span>
+          <button class="pa-primary" style="margin-left:auto">▶ 让 Agent 开工</button>
+        </div>
+      </div>
+
+      <div class="pa-quick">
+        <button>拆解技术特征树</button><button>写交底书 + 检索计划</button>
+        <button>诊断案件还缺什么</button><button>解读一份审查意见</button>
+      </div>
+
+      <div class="pa-stats">
+        <div class="pa-stat"><div class="pa-stat-num">03<small>/06</small></div><div class="pa-stat-label">当前阶段</div></div>
+        <div class="pa-stat"><div class="pa-stat-num alert">06</div><div class="pa-stat-label">待裁决</div></div>
+        <div class="pa-stat"><div class="pa-stat-num">27</div><div class="pa-stat-label">领域工具</div></div>
+      </div>
+
+      <div class="pa-sec" style="margin-top:18px">
+        <div class="pa-sec-h"><span class="bar"></span>FIG. 02 / 执行轨迹</div>
+        <div class="pa-tl">
+          <div class="pa-tl-stage">STEP 1 · 规划</div>
+          <div class="pa-tl-node"><span class="pa-tl-dot"></span><div><div class="pa-tl-title">get_case_state <span class="pa-tl-hint">3 个产物 / 12 条素材</span></div></div></div>
+          <div class="pa-tl-node"><span class="pa-tl-dot"></span><div><div class="pa-tl-title">build_feature_tree <span class="pa-tl-name">patent_build_feature_tree</span></div><div class="pa-tl-text">拆出 4 条必要特征、2 条可选特征</div></div></div>
+          <div class="pa-tl-stage">STEP 2 · 撰写</div>
+          <div class="pa-tl-node run"><span class="pa-tl-dot run"></span><div><div class="pa-tl-title">draft_disclosure <span class="pa-tl-hint">生成中…</span></div></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pa-col-side">
+      <div class="pa-sec">
+        <div class="pa-sec-h"><span class="bar"></span>FIG. 03 / 立案评估<span class="act">可进入流程</span></div>
+        <div style="font-size:13px;font-weight:650;margin-bottom:8px">方向明确，缺对比实验数据</div>
+        <div style="font-family:ui-monospace,Consolas,monospace;font-size:10px;letter-spacing:.6px;color:#93A6B4;margin-bottom:5px">MISSING / 还缺这些材料</div>
+        <div style="font-size:12px;color:#547086;line-height:1.85">· 续航对比数据来源<br>· 漂移测量方法</div>
+        <div style="margin-top:12px"><button class="pa-primary">确认立项，开始工作</button></div>
+      </div>
+
+      <div class="pa-sec">
+        <div class="pa-sec-h"><span class="bar"></span>FIG. 04 / 修改意见裁决<span class="act">6 待裁决</span></div>
+        <div class="pa-rev high">
+          <div><span style="color:#C8453A;font-weight:700">高</span>　全部待核特征原文锚定 grounded = 0</div>
+          <div style="font-size:10px;color:#93A6B4;margin-top:4px;font-family:ui-monospace,Consolas,monospace">SOURCE / 特征树</div>
+          <div class="pa-toolbar" style="margin-top:8px">
+            <button class="pa-rev-btn on">采纳</button><button class="pa-rev-btn">我来改</button><button class="pa-rev-btn">忽略</button>
+          </div>
+        </div>
+        <div class="pa-rev mid">
+          <div><span style="color:#A87400;font-weight:700">中</span>　「均匀化结构」上位功能化，可能不清楚</div>
+          <div style="font-size:10px;color:#93A6B4;margin-top:4px;font-family:ui-monospace,Consolas,monospace">SOURCE / 代理稿</div>
+          <div class="pa-toolbar" style="margin-top:8px">
+            <button class="pa-rev-btn">采纳</button><button class="pa-rev-btn">我来改</button><button class="pa-rev-btn">忽略</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div></div></body></html>

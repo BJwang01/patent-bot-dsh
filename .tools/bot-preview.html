@@ -1,0 +1,22 @@
+<html><body style="margin:0;background:#fff"><div style="width:88px;height:88px;outline:1px dashed #ccc">oader__.load({
+  id: '@local/patent-agent',
+  factory(require) {
+    const React = require('react')
+    const h = React.createElement
+    const { useState, useEffect, useMemo, useCallback } = React
+
+    const PREFIX = '/api/patent-agent'
+
+    /** 接口返回 { artifact: { id, version, content } }，状态里统一摊平成 content + version。 */
+    function unwrapArtifact(artifact) {
+      if (!artifact || !artifact.content) return null
+      return { ...artifact.content, version: artifact.version }
+    }
+
+    /* 控制台与异常采集：白屏/报错自动落盘，不必再请用户打开 DevTools */
+    try {
+      if (typeof window !== 'undefined' && !window.__PA_ERROR_HOOK__) {
+        window.__PA_ERROR_HOOK__ = true
+        const seen = new Set()
+        const send = (where, message, stack) => {
+          const key = </div></body></html>
