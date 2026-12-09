@@ -1,0 +1,187 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  deterministic:
+    name: 确定性测试（不调用模型）
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+
+      # 说明：node:sqlite 在 Node 22 需要 --experimental-sqlite，Node 24 已内置稳定。
+
+      - name: 状态机与 Gate
+        run: node .tools/db-test.mjs
+
+      - name: 落地判定
+        run: node .tools/landing-test.mjs
+
+      - name: 交接包
+        run: node .tools/handoff-test.mjs
+
+      - name: 特征树锚定溯源
+        run: node .tools/review-test.mjs
+
+      - name: Ambient 与本地查重
+        run: node .tools/ambient-test.mjs
+
+      - name: 密码箱
+        run: node .tools/vault-test.mjs
+
+      - name: DSH 工具注册
+        run: node .tools/tools-test.mjs
+
+      - name: DSH 编排路径（映射与开关）
+        run: node .tools/dsh-test.mjs
+
+      - name: SMTP 客户端（假服务器）
+        run: node .tools/smtp-test.mjs
+
+      - name: 邮件账户与交接包投递
+        run: node .tools/mail-test.mjs
+
+      - name: 交底书导出 Word
+        run: node .tools/docx-test.mjs
+
+      - name: 立案评估与确认门
+        run: node .tools/assess-test.mjs
+
+      - name: 检索适配层与报告
+        run: node .tools/research-test.mjs
+
+      - name: EPO OPS 适配器
+        run: node .tools/epo-test.mjs
+
+      - name: 九点候选值归一化与校验
+        run: node .tools/form-test.mjs
+
+      - name: 组件级渲染测试（真实响应 fixture）
+        run: node .tools/ui-render-test.mjs
+
+      - name: 跨天记忆组装
+        run: node .tools/memory-test.mjs
+
+      - name: 交底书文档卡渲染
+        run: node .tools/doc-card-test.mjs
+
+      - name: 控制台与异常采集
+        run: node .tools/console-capture-test.mjs
+
+      - name: v3 页面渲染
+        run: node .tools/v3-pages-test.mjs
+
+      - name: 取消编排
+        run: node .tools/cancel-test.mjs
+
+      - name: MIME 与 IMAP 解析
+        run: node .tools/mime-test.mjs
+
+      - name: 来信入库
+        run: node .tools/inbox-test.mjs
+
+      - name: IMAP IDLE
+        run: node .tools/imap-idle-test.mjs
+
+      - name: docx 附件解析
+        run: node .tools/docx-read-test.mjs
+
+      - name: PDF 附件解析
+        run: node .tools/pdf-read-test.mjs
+
+      - name: TTF cmap 反查
+        run: node .tools/ttf-cmap-test.mjs
+
+      - name: CFF cmap 反查
+        run: node .tools/cff-cmap-test.mjs
+
+      - name: 律师意见 PDF 回归
+        run: node .tools/lawyer-pdf-test.mjs
+
+      - name: 律师意见回流
+        run: node .tools/feedback-test.mjs
+
+      - name: 离线语体审计
+        run: node .tools/style-test.mjs
+
+      - name: 数字申报（※n）
+        run: node .tools/inference-test.mjs
+
+      - name: 版本对比与答复草稿
+        run: node .tools/diff-test.mjs
+
+      - name: 期限提醒与答复稿导出
+        run: node .tools/deadline-test.mjs
+
+      - name: 编排计划工具
+        run: node .tools/plan-test.mjs
+
+      - name: 确认 client.js 已由 parts 组装且未过期
+        run: node .tools/assemble-client.mjs --check
+
+      - name: 客户端静态检查（hook 解构等）
+        run: node .tools/client-lint-test.mjs
+
+      - name: 客户端渲染冒烟（整棵组件树）
+        run: node .tools/render-smoke-test.mjs
+
+      - name: 原生 HTTP 面（进程内）
+        run: node .tools/harness-native.mjs
+
+      - name: 模型路径回放（录制响应，不联网）
+        run: node .tools/agents-replay-test.mjs
+
+      - name: 模型输出形状归一
+        run: node .tools/shape-test.mjs
+
+      - name: 本地国知局库检索
+        run: node .tools/local-search-test.mjs
+
+      - name: 分卷 zip（国知局日包）
+        run: node .tools/spanned-zip-test.mjs
+
+
+      - name: 素材编号全局唯一
+        run: node .tools/fr-ids-test.mjs
+
+      - name: 案件标题概括
+        run: node .tools/title-test.mjs
+
+      - name: Word 排版规则
+        run: node .tools/docx-typography-test.mjs
+
+      - name: P0 回归（状态机/Gate/公开风险）
+        run: node .tools/p0-regression-test.mjs
+
+      - name: 交接包组件
+        run: node .tools/handoff-components-test.mjs
+
+      - name: 来信分拣
+        run: node .tools/mail-triage-test.mjs
+
+      - name: P1 回归（外发/产物/OA 位置）
+        run: node .tools/p1-regression-test.mjs
+
+      - name: 评测脚手架（脱敏/锚定/OA 依据）
+        run: node .tools/eval-harness.mjs
+
+      - name: 第二轮回归（期限/对话错误/确认默认）
+        run: node .tools/r2-regression-test.mjs
+
+# 未纳入 CI 的套件：
+#   .tools/agents-test.mjs       需要真实模型 API（读 ~/.dsh/patent-agent/config.json）
+#   .tools/orchestrator-test.mjs 同上，且会跑完整 function calling 循环
+#   .tools/bulk-test.mjs         需要官方国知局日包 zip fixture（用户自行导入后本地跑）
+# 模型输出有随机性，且会产生费用，因此不作为合并门槛；需要时本地手动执行即可。
+# 解析/校验这一层已由 agents-replay-test 与 eval-harness 用离线断言覆盖（不联网）。
