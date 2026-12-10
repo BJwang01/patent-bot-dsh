@@ -3926,4 +3926,47 @@ html.dark .pa-banner .pa-banner-fb{background:rgba(40,40,45,.92)}
 html[data-theme="dark"] .v3-page .pa-vault-page > .pa-mail-card{box-shadow:0 2px 4px rgba(0,0,0,.3),0 16px 34px -12px rgba(0,0,0,.55)}
 .v3-page .pa-vault-page .pa-mail-card > .pa-sec-h.pa-mail-title{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.01em;padding-bottom:12px}
 .pa-vault-page .pa-mail-card > .pa-sec-h.pa-mail-title{font-size:17px;font-weight:700}
+
+/* === CNIPA_BULK_GUIDE === 数据页下方的国知局下载导入教程 */
+.pa-bulk-guide{margin-top:26px;padding-top:22px;border-top:1px solid var(--hair,rgba(28,24,16,.09));width:min(900px,100%);margin-left:auto;margin-right:auto;overflow:visible}
+.pa-bulk-guide .pa-help-content{padding-top:0}
+.pa-bulk-guide .pa-help-thumb{display:flex;flex-direction:column;gap:6px}
+.pa-bulk-guide .cn-folder{background:#fff;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:5px}
+.pa-bulk-guide .cn-fh{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--ink);padding-bottom:5px;border-bottom:1px solid var(--hair-2,rgba(28,24,16,.05));font-family:var(--mono)}
+.pa-bulk-guide .cn-folder-ic{width:14px;height:10px;border-radius:2px;background:#F2C14E;position:relative;flex:0 0 auto}
+.pa-bulk-guide .cn-folder-ic::before{content:'';position:absolute;left:0;top:-3px;width:6px;height:4px;border-radius:2px 2px 0 0;background:#F2C14E}
+.pa-bulk-guide .cn-file{display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--ink)}
+.pa-bulk-guide .cn-ic{font-size:8px;font-weight:700;color:#fff;background:#8A8790;border-radius:3px;padding:1px 4px;letter-spacing:.3px}
+.pa-bulk-guide .cn-ic.tail{background:var(--accent)}
+.pa-bulk-guide .cn-name{font-family:var(--mono);flex:1;min-width:0}
+.pa-bulk-guide .cn-kind{font-size:9.5px;color:var(--ink-2)}
+.pa-bulk-guide .cn-dots{font-size:11px;color:var(--ink-2);line-height:.6;padding-left:4px}
+.pa-bulk-guide .cn-ok,.pa-bulk-guide .cn-done{margin-top:auto;font-size:10.5px;white-space:nowrap;color:var(--green,#12805C);background:rgba(18,128,92,.08);border-radius:7px;padding:5px 8px}
+.pa-bulk-guide .cn-kicker{font-size:9px;letter-spacing:.08em;color:var(--ink-2)}
+.pa-bulk-guide .cn-title{font-size:13px;font-weight:600;color:var(--ink)}
+.pa-bulk-guide .cn-meta{font-size:10px;color:var(--ink-2);margin-bottom:4px}
+.pa-bulk-guide .cn-row{display:flex;align-items:center;gap:6px}
+.pa-bulk-guide .cn-input{flex:1;min-width:0;font-size:10.5px;color:var(--ink);background:#fff;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:7px;padding:5px 8px;font-family:var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-bulk-guide .cn-limit{width:26px;text-align:center;font-size:10.5px;color:var(--ink);background:#fff;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:7px;padding:5px 0}
+.pa-bulk-guide .cn-btn{font-size:10.5px;color:#fff;background:var(--accent);border-radius:7px;padding:5px 10px;white-space:nowrap}
+.pa-bulk-guide .cn-hint{display:flex;justify-content:space-between;font-size:9.5px;color:var(--accent);padding:0 2px}
+.pa-bulk-guide .cn-hint span:nth-child(2){margin-left:auto;margin-right:8px}
+.pa-bulk-guide .cn-hit{background:#fff;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:9px;padding:7px 9px}
+.pa-bulk-guide .cn-hit-h{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--ink)}
+.pa-bulk-guide .cn-hit-h b{font-family:var(--mono);font-size:10px;white-space:nowrap}
+.pa-bulk-guide .cn-hit-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-bulk-guide .cn-mini{font-size:9.5px;color:var(--ink);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:6px;padding:2px 7px;background:#fff;white-space:nowrap}
+.pa-bulk-guide .cn-lines{display:flex;flex-direction:column;gap:4px;margin-top:6px}
+.pa-bulk-guide .cn-lines i{display:block;height:4px;border-radius:2px;background:var(--sunk,#EFEDE7)}
+.pa-bulk-guide .cn-case{margin-top:auto}
+html[data-theme="dark"] .pa-bulk-guide .cn-folder,
+html.dark .pa-bulk-guide .cn-folder,
+html[data-theme="dark"] .pa-bulk-guide .cn-input,
+html.dark .pa-bulk-guide .cn-input,
+html[data-theme="dark"] .pa-bulk-guide .cn-limit,
+html.dark .pa-bulk-guide .cn-limit,
+html[data-theme="dark"] .pa-bulk-guide .cn-hit,
+html.dark .pa-bulk-guide .cn-hit,
+html[data-theme="dark"] .pa-bulk-guide .cn-mini,
+html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba(255,255,255,.1)}
 `

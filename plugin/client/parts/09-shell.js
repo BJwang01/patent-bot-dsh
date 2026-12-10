@@ -341,7 +341,7 @@
 
 
     /** 国知局批量数据：导入本地 zip/目录，检索并加入案件。 */
-    function BulkPane({ cases = [], selectedId = null, onOpenCase }) {
+    function BulkPane({ cases = [], selectedId = null, onOpenCase, onOpenContact }) {
       const [target, setTarget] = React.useState('')
       const [stats, setStats] = React.useState(null)
       const [query, setQuery] = React.useState('')
@@ -454,7 +454,8 @@
             ? h('div', { className: 'v3-bulk-errors' },
               ...importErrors.map((line, index) => h('div', { key: index }, '· ' + line)))
             : null,
-          resultNode))
+          resultNode),
+        h(BulkGuide, { onOpenContact }))
     }
 
 
@@ -962,7 +963,11 @@
                   : view === 'ambient'
                     ? h(AmbientPane, { onOpenCase: id => { if (id) { setSelectedId(id); setView('case') } } })
                   : view === 'bulk'
-                    ? h(BulkPane, { cases, selectedId })
+                    ? h(BulkPane, {
+                      cases,
+                      selectedId,
+                      onOpenContact: () => { setContactIntent('ask'); setContactErrorSummary(''); setView('contact') },
+                    })
                   : view === 'board'
                     ? h(BoardPane, { cases, detailById, reload: loadCases, onOpenCase: id => { if (id) { setSelectedId(id); setView('case') } } })
                   : h(KernelPane, {

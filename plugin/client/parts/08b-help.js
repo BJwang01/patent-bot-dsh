@@ -345,3 +345,138 @@
 
           h('div', { className: 'pa-help-disc' }, HELP_DISCLAIMER)))
     }
+
+    /* 数据页「国知局批量数据」卡片下方的下载导入教程，复用使用教程的 pa-help-* 样式。 */
+    function BulkThumbDownload() {
+      const row = (name, kind, tail) => h('div', { className: 'cn-file' },
+        h('span', { className: 'cn-ic' + (tail ? ' tail' : '') }, kind),
+        h('span', { className: 'cn-name' }, name),
+        h('span', { className: 'cn-kind' }, tail ? '最后一卷' : '分卷'))
+      return h('div', { className: 'pa-help-thumb cn-t1', 'aria-hidden': 'true' },
+        h('div', { className: 'cn-folder' },
+          h('div', { className: 'cn-fh' }, h('span', { className: 'cn-folder-ic' }), 'patent-data\\2026'),
+          row('20261201.z01', 'ZIP'),
+          row('20261201.z02', 'ZIP'),
+          h('div', { className: 'cn-dots' }, '⋮'),
+          row('20261201.z11', 'ZIP'),
+          row('20261201.zip', 'ZIP', true)),
+        h('div', { className: 'cn-ok' }, '✓ 分卷全部下齐，放在同一个文件夹'))
+    }
+
+    function BulkThumbImport() {
+      return h('div', { className: 'pa-help-thumb cn-t2', 'aria-hidden': 'true' },
+        h('div', { className: 'cn-kicker' }, 'CNIPA BULK'),
+        h('div', { className: 'cn-title' }, '国知局批量数据'),
+        h('div', { className: 'cn-meta' }, '尚未导入'),
+        h('div', { className: 'cn-row' },
+          h('span', { className: 'cn-input' }, 'D:\\patent-data\\2026'),
+          h('span', { className: 'cn-limit' }, '0'),
+          h('span', { className: 'cn-btn' }, '导入')),
+        h('div', { className: 'cn-done' }, '✓ 导入完成，「本地 N 篇」会更新'))
+    }
+
+    function BulkThumbSearch() {
+      const hit = (no, title) => h('div', { className: 'cn-hit' },
+        h('div', { className: 'cn-hit-h' },
+          h('b', null, no),
+          h('span', { className: 'cn-hit-t' }, title),
+          h('span', { className: 'cn-mini' }, '加入案件')),
+        h('div', { className: 'cn-lines' }, h('i', { style: { width: '88%' } }), h('i', { style: { width: '64%' } })))
+      return h('div', { className: 'pa-help-thumb cn-t3', 'aria-hidden': 'true' },
+        h('div', { className: 'cn-row' },
+          h('span', { className: 'cn-input' }, '退避 对时'),
+          h('span', { className: 'cn-btn' }, '检索')),
+        hit('CN 公开号', '一种弱网对时方法'),
+        hit('CN 公开号', '随机退避时钟同步装置'),
+        h('div', { className: 'cn-row cn-case' },
+          h('span', { className: 'cn-input' }, '选择要加入的案件 ⌄'),
+          h('span', { className: 'cn-mini' }, '全部加入（2）')))
+    }
+
+    function BulkGuide({ onOpenContact }) {
+      const [faqOpen, setFaqOpen] = useState(false)
+      return h('div', { className: 'pa-help pa-bulk-guide' },
+        h('div', { className: 'pa-help-content' },
+          h('div', { className: 'pa-help-hero' },
+            h('div', null,
+              h('h1', null, '国知局数据下载与导入'),
+              h('div', { className: 'sub' },
+                '记住三步：',
+                h('b', null, '下载日包'),
+                ' → ',
+                h('b', null, '填目录导入'),
+                ' → ',
+                h('b', null, '检索并加入案件'),
+                '。')),
+            h('div', { className: 'time' }, '预计阅读约 40 秒')),
+          h('div', { className: 'pa-help-steps' },
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '1'),
+                h('span', { className: 'step-t' }, '下载日包')),
+              h(BulkThumbDownload),
+              h('p', null,
+                '从国知局的专利数据下载处下载 ',
+                h('b', null, 'CN-PA-TXTS-10_A'),
+                '（发明申请公布全文文本）。一天的大包常拆成 ',
+                h('span', { className: 'nw' }, '.z01～.zN'),
+                ' 加最后一卷 ',
+                h('span', { className: 'nw' }, '.zip'),
+                '，',
+                h('b', null, '所有分卷都要下齐'),
+                '，放进同一个文件夹。')),
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '2'),
+                h('span', { className: 'step-t' }, '填目录导入')),
+              h(BulkThumbImport),
+              h('p', null,
+                '在上方导入框填这个文件夹的路径，例如 ',
+                h('span', { className: 'nw' }, 'D:\\patent-data\\2026'),
+                '，点 ',
+                h('b', null, '「导入」'),
+                '。右边的数字限制本次导入篇数，',
+                h('b', null, '0 = 全部'),
+                '。分卷不用先解压；也可以用 7-Zip 解开后，改填解压出来的 XML 目录。')),
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '3'),
+                h('span', { className: 'step-t' }, '检索并加入案件')),
+              h(BulkThumbSearch),
+              h('p', null,
+                '导入后，在检索框输入检索词（空格分词），点 ',
+                h('b', null, '「检索」'),
+                '。命中的文献可以逐条「加入案件」，也可以选好案件后 ',
+                h('b', null, '「全部加入」'),
+                '。也可以在对话里对 Agent 说「按检索计划检索这个案件」。'))),
+          h('div', { className: 'pa-help-fold' },
+            h('button', {
+              type: 'button',
+              className: 'fold-h',
+              'aria-expanded': faqOpen,
+              onClick: () => setFaqOpen(open => !open),
+            },
+              h('span', { className: 'chev' + (faqOpen ? ' open' : '') }, '›'),
+              h('span', null, '导入时常见提示'),
+              h('span', { className: 'mini-flow' }, 'ZIP 不完整 · 导入 0 篇 · 分卷怎么放'),
+              h('span', { className: 'rt' }, faqOpen ? '收起' : '展开')),
+            faqOpen
+              ? h('div', { className: 'flow-grid' },
+                h('div', null,
+                  h('b', null, '「ZIP 不完整」'),
+                  h('span', null, '分卷没下齐，缺了最后一卷 .zip，或者下载被截断。把同一天的 .z01～.zN 和 .zip 全部放进同一个文件夹再导入。')),
+                h('div', null,
+                  h('b', null, '导入后是 0 篇'),
+                  h('span', null, '文件夹里可能只有 INDEX、CRC 这类索引文件，没有专利全文。确认下载的是 CN-PA-TXTS-10_A 全文文本。')),
+                h('div', null,
+                  h('b', null, '文件夹里既有 zip 又有解压文件'),
+                  h('span', null, '有 zip 时只导入 zip；没有 zip 时才按解压后的 XML 目录导入。')))
+              : null),
+          onOpenContact
+            ? h('div', { className: 'pa-help-link' },
+              h('span', null, '还是不清楚，或者导入报错？'),
+              h('button', { type: 'button', className: 'lnk', onClick: onOpenContact },
+                h(NavIcon, { kind: 'chat' }),
+                '去「联系我」'))
+            : null))
+    }
