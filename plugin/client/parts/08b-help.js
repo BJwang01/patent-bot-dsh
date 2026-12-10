@@ -269,7 +269,7 @@
                 '这个插件是我做的。哪里不好用、哪里看不懂，或者你希望它多做点什么，都可以告诉我——每一条我都会看。'),
               h('div', { className: 'a-meta' },
                 h('span', { className: 'meta' }, '版本 ', h('b', null, PLUGIN_VERSION)),
-                h('span', { className: 'meta' }, '开源协议 ', h('b', null, 'Apache-2.0')),
+                h('span', { className: 'meta' }, '许可证 ', h('b', null, 'PolyForm NC 1.0.0（禁止商用）')),
                 h('span', { className: 'meta' }, '仓库 ', h('b', null, PLUGIN_REPO)))),
             h('div', { className: 'a-promise' },
               h('b', null, '反馈去哪儿了'),

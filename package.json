@@ -1,8 +1,8 @@
 {
   "name": "patent-bot-dsh",
   "private": true,
-  "description": "DeepSeek Harness patent disclosure plugin (Apache-2.0). Public repo; private development history lives elsewhere.",
-  "license": "Apache-2.0",
+  "description": "DeepSeek Harness patent disclosure plugin (PolyForm Noncommercial 1.0.0). Public release repo.",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "engines": {
     "node": ">=22"
   },
@@ -10,8 +10,6 @@
     "test": "node .tools/run-deterministic.mjs",
     "test:eval": "node .tools/eval-harness.mjs",
     "assemble:client": "node .tools/assemble-client.mjs",
-    "assemble:client:check": "node .tools/assemble-client.mjs --check",
-    "pack:plugin": "cd plugin && npm pack",
-    "publish:plugin": "cd plugin && npm publish"
+    "assemble:client:check": "node .tools/assemble-client.mjs --check"
   }
 }

@@ -2,7 +2,7 @@
 
 面向研发工程师的**专利工作 Agent** —— DeepSeek Harness（DSH）插件形态，单进程、单 SQLite 文件、零外部依赖。
 
-[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-PolyForm--Noncommercial--1.0.0-blue.svg)](LICENSE)
 
 > 一个案件 = 一份结构化数据，不是一段聊天记录。
 > 状态机、人工 Gate、溯源锚点、交接包全部落在一个 `patent_agent.db` 里，模型只负责它擅长的部分。
@@ -88,54 +88,52 @@ OA 答复（审查意见解读 → 修改对照表 + 意见陈述）
 
 ## 安装
 
-这是一个 **DeepSeek Harness（DSH）插件**，不是独立 Web 应用。包名 **`patent-bot-dsh`**。
+这是一个 **DeepSeek Harness（DSH）插件**，不是独立 Web 应用。包名 **`patent-bot-dsh`**，当前版本 **0.13.0**。
 
-要求：已安装 DSH 桌面版（当前适配 **0.2.x**，宿主 API 跨大版本可能不兼容）；Node **≥ 22**（Node 22 需 `--experimental-sqlite`，Node 24 已内置稳定）。
+要求：已安装 DSH 桌面版（适配 **0.2.x**）；Node **≥ 22**（Node 22 需 `--experimental-sqlite`，Node 24 已内置稳定）。
 
-按你能拿到的渠道选一种：
+### 方式 1：从 GitHub 仓库直接安装（推荐，不需要 npm）
 
-### 方式 1：从 npm 安装（公开发布后）
+在 DSH 的插件管理里执行：
 
 ```
-plugin_manager install_bundle → target: patent-bot-dsh
+plugin_manager install_bundle
+  → target: git+https://github.com/BJwang01/patent-bot-dsh.git#<commit>&path:/plugin
 ```
 
-### 方式 2：离线 tarball（推荐给同事）
+把 `<commit>` 换成仓库最新提交的 40 位哈希（GitHub 提交页复制）。这是 pnpm 的 git 安装规格：
+DSH 会把它装进当前 profile 并启用，依赖直接从仓库拉取。
+
+### 方式 2：克隆到本地再链接（网络不稳时用）
 
 ```bash
-cd plugin
-pnpm pack          # 生成 patent-bot-dsh-0.13.0.tgz（约 625 KB，含 LICENSE 与全部运行时代码）
+git clone git@github.com:BJwang01/patent-bot-dsh.git
 ```
 
-把 tgz 发给对方，然后：
+然后在 `~/.dsh/profiles/<profile>/package.json` 里加：
 
-```
-plugin_manager install_bundle → target: <路径>/patent-bot-dsh-0.13.0.tgz
-```
-
-### 方式 3：源码 link（开发者）
-
-```bash
-git clone https://github.com/BJwang01/patent-bot-dsh.git && cd patent-bot-dsh
-# 在 ~/.dsh/profiles/<profile>/package.json 里加：
-#   "patent-bot-dsh": "link:<repo>/plugin"
-# 并把 "patent-bot-dsh" 加入 dsh.profile.bundles，然后
-pnpm install
+```json
+"patent-bot-dsh": "link:<仓库路径>/plugin"
 ```
 
-改 `index.js` / `lib/*.js` 需**重启 DSH**；改 `plugin/client/parts/*.js` 后运行
-`node .tools/assemble-client.mjs`，刷新页面即可。构建号显示在页面右上（`BP bN`）。
+并把 `"patent-bot-dsh"` 加入 `dsh.profile.bundles`，再 `pnpm install`。
+
+### 安装之后
+
+改 `plugin/lib/*.js`、`plugin/index.js` 需**重启 DSH**；改 `plugin/client/parts/*.js` 后运行
+`node .tools/assemble-client.mjs`，刷新页面即可。界面右下角显示构建号（`BP bN`）。
 
 ### 首次使用
 
 1. **模型**：默认跟随 DSH 当前模型，**不需要另配 Key**（也可在设置里配自定义接口，按环节路由）。
 2. **检索**：数据 → 国知局批量数据 → 导入 CNIPA 日包；或配 EPO OPS；或手动粘贴公开号。
 3. **发信 / 收信**：密码箱页填 SMTP / IMAP（授权码存密码箱）。
-4. **数据**：每台机器独立 `~/.dsh/patent-agent/patent_agent.db`，不随包分发。
+4. **数据**：每台机器独立 `~/.dsh/patent-agent/patent_agent.db`，不随仓库分发。
 
 ### 许可证
 
-**Apache License 2.0** —— 允许商业与非商业使用、修改与再分发（须保留版权与许可声明）。商标与托管服务另议。
+**PolyForm Noncommercial License 1.0.0** —— 允许个人学习与非商业使用，**禁止商业使用**。
+商用需单独取得授权。完整条款见 [LICENSE](LICENSE)。
 
 ### 配置
 
@@ -314,7 +312,7 @@ gh release create vX.Y.Z --title "vX.Y.Z · <标题>" --notes-file docs/releases
 
 ## License
 
-采用 [Apache License 2.0](LICENSE)。Copyright 2026 BJwang01。
+采用 [PolyForm Noncommercial License 1.0.0](LICENSE) 授权，**禁止商业使用**。Copyright 2026 BJwang01。
 
 | | |
 | --- | --- |
