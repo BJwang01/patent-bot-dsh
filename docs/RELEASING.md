@@ -1,54 +1,55 @@
-# 发布与分发（patent-bot-dsh）
+# 发布与安装（patent-bot-dsh）
 
-包名：**`patent-bot-dsh`** ｜ 仓库：`BJwang01/patent-bot-dsh`（`plugin/` 目录）｜ 许可证：**Apache-2.0**
+- **仓库**：`BJwang01/patent-bot-dsh`（公开后即为安装源）
+- 包目录：`plugin/` ｜ 许可证：**PolyForm Noncommercial 1.0.0**（禁止商业使用）
 
+## 发布流程（不用 npm）
 
-## 一次性准备
+1. 跑检查：
 
-1. npm 账号 + 2FA，本机 `npm login`。
-2. 确认包名没被占用：`npm view patent-bot-dsh`（404 = 可用）。
-3. 许可证文件在 `plugin/LICENSE`（Apache-2.0；npm 会自动打包包根的同名文件）。
-4. 确认 `plugin/package.json` 里没有 `"private": true`，且 `"license": "Apache-2.0"`。
+   ```bash
+   node .tools/assemble-client.mjs --check
+   node .tools/run-deterministic.mjs
+   ```
 
-## 每次发布
+2. 改版本号：`plugin/package.json` 的 `version`（例如 0.13.0 → 0.13.1）。
+3. 提交并推送：
 
-```bash
-# 1) 全量确定性测试（不联网、不调付费模型）
-node .tools/run-deterministic.mjs
+   ```bash
+   git add -A
+   git commit -m "release: v0.13.1"
+   git tag v0.13.1
+   git push origin main --tags
+   ```
 
-# 2) 前端分片与产物一致
-node .tools/assemble-client.mjs --check
+4. 把最新提交的 40 位哈希告诉使用者（GitHub 提交页可复制）。
 
-# 3) 改版本：plugin/package.json 的 version
+## 别人怎么装
 
-# 4) 打包并检查内容（应含 index.js / client.js / client/parts / lib / locale / docs / icon.svg / cordis.patch.yml / LICENSE）
-cd plugin && pnpm pack
-tar -tzf patent-bot-dsh-<version>.tgz | head -30
+在 DSH 的插件管理里：
 
-# 5) 发布（会自动先跑 prepublishOnly：前端分片与产物一致性检查）
-npm publish          # publishConfig.access = public，无需再加 --access
-# 或在仓库根：npm run publish:plugin
-
-# 6) 打标签
-git tag v<version> && git push origin v<version>
+```
+plugin_manager install_bundle
+  → target: git+https://github.com/BJwang01/patent-bot-dsh.git#<commit>&path:/plugin
 ```
 
-## 发布后验证（务必在干净环境）
+`<commit>` 是上一步的提交哈希：钉死版本，避免拉到未发布的改动。
 
-1. 新建一个 DSH profile（或用另一台机器）；
-2. `plugin_manager install_bundle` → `patent-bot-dsh`；
-3. 重启 DSH → 侧栏出现「专利智能体」；
-4. 设置页模型一栏显示「跟随 DSH」（不需要单独配 Key）；
-5. 建一个案件 → 评估 → 问题卡 → 九点 → 交底书；
-6. 检索报告可读、可导出 Word；发信后邮件带三个附件。
+网络拉不动 GitHub 时，改用"克隆 + link"：
+
+```bash
+git clone git@github.com:BJwang01/patent-bot-dsh.git
+# profile package.json: "patent-bot-dsh": "link:<路径>/plugin"
+# 并加入 dsh.profile.bundles，然后 pnpm install
+```
 
 ## 兼容性
 
-- DSH **0.2.x**；Node **≥ 22**（Node 22 需 `--experimental-sqlite`）。
-- 数据是本机的：`~/.dsh/patent-agent/patent_agent.db`，不随包分发，也不支持多机共享同一文件。
-- 国知局批量数据需要用户自行导入，仓库不附带完整日包（`.tools/fixtures/cnipa/` 仅有解析回归用的公开样本）。
+- DSH **0.2.x**；Node **≥ 22**。
+- 数据在本机：`~/.dsh/patent-agent/patent_agent.db`，不随仓库分发。
+- 国知局批量数据需用户自行导入，仓库不附带完整日包。
 
 ## 许可证
 
-**Apache License 2.0**。允许商业与非商业使用、修改与再分发，须保留版权与许可声明；软件按「原样」提供，不附带保证。商标与托管服务另议。
-发布到 npm 时 `license` 字段为 SPDX 标识 `Apache-2.0`。
+**PolyForm Noncommercial License 1.0.0**：允许个人学习与非商业使用，**禁止商业使用**；商用需单独取得授权。
+完整条款见 `LICENSE`。`plugin/package.json` 的 `license` 字段为 SPDX 标识 `PolyForm-Noncommercial-1.0.0`。
