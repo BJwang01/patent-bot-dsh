@@ -3969,4 +3969,48 @@ html[data-theme="dark"] .pa-bulk-guide .cn-hit,
 html.dark .pa-bulk-guide .cn-hit,
 html[data-theme="dark"] .pa-bulk-guide .cn-mini,
 html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba(255,255,255,.1)}
+
+/* === VAULT_MAIL_GUIDE === 密码箱页：用发信账户 / IMAP 收信教程替换「快速添加」 */
+.pa-vault-page > .pa-vault-parts > .pa-mail-guide{order:2;width:100%;overflow:visible;margin:4px 0 18px}
+.pa-mail-guide .pa-help-content{width:100%;padding:14px 0 0}
+.pa-mail-guide .pa-help-thumb{display:flex;flex-direction:column;gap:8px;height:236px}
+.pa-mail-guide .ml-card{background:#fff;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:7px}
+.pa-mail-guide .ml-h{display:flex;align-items:center;font-size:12px;font-weight:700;color:var(--ink)}
+.pa-mail-guide .ml-badge{margin-left:auto;font-size:9.5px;font-weight:500;color:var(--green,#12805C);background:rgba(18,128,92,.1);border-radius:999px;padding:1px 7px}
+.pa-mail-guide .ml-count{margin-left:auto;font-size:9.5px;font-weight:400;color:var(--ink-2)}
+.pa-mail-guide .ml-grid3{display:grid;grid-template-columns:1.3fr .9fr 1.1fr;gap:6px}
+.pa-mail-guide .ml-grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
+.pa-mail-guide .ml-row{display:flex;gap:6px;align-items:center}
+.pa-mail-guide .ml-fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pa-mail-guide .ml-k{font-size:9px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-v{display:block;font-size:10px;color:var(--ink);background:var(--paper,#F6F5F2);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:6px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.pa-mail-guide .ml-v.muted{color:#9A978F}
+.pa-mail-guide .ml-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pa-mail-guide .ml-btn{font-size:9.5px;color:#fff;background:var(--accent);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.pa-mail-guide .ml-ghost{font-size:9.5px;color:var(--ink);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:6px;padding:3px 8px;background:#fff;white-space:nowrap}
+.pa-mail-guide .ml-chips{display:flex;gap:5px;flex-wrap:wrap}
+.pa-mail-guide .ml-chip{font-size:9.5px;color:var(--ink);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:999px;padding:2px 8px;background:var(--paper,#F6F5F2)}
+.pa-mail-guide .ml-ok{margin-top:auto;font-size:10.5px;color:var(--green,#12805C);background:rgba(18,128,92,.08);border-radius:7px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="dark"] .pa-mail-guide .ml-card,
+html.dark .pa-mail-guide .ml-card,
+html[data-theme="dark"] .pa-mail-guide .ml-ghost,
+html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgba(255,255,255,.1)}
+
+.pa-mail-guide .ml-line{display:flex;align-items:center;gap:8px}
+.pa-mail-guide .ml-lk{flex:0 0 64px;font-size:10px;color:var(--ink-2);white-space:nowrap}
+.pa-mail-guide .ml-lv{flex:1;min-width:0;font-size:10.5px;color:var(--ink);background:var(--paper,#F6F5F2);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:6px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-lv.muted{color:#9A978F}
+
+.pa-mail-guide .ml-flow{gap:3px;flex:1;justify-content:center}
+.pa-mail-guide .ml-node{display:flex;align-items:baseline;justify-content:space-between;gap:6px;background:var(--paper,#F6F5F2);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:7px;padding:5px 8px;min-width:0}
+.pa-mail-guide .ml-nt{font-size:10.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.pa-mail-guide .ml-ns{font-size:9.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-arrow{display:flex;align-items:center;gap:6px;padding:0 4px 0 10px;line-height:1.2}
+.pa-mail-guide .ml-arrow span{font-size:11px;color:var(--accent)}
+.pa-mail-guide .ml-arrow em{font-style:normal;font-size:9.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-gate{display:grid;grid-template-columns:16px 1fr;column-gap:6px;row-gap:1px;align-items:center;background:var(--paper,#F6F5F2);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:7px;padding:6px 8px}
+.pa-mail-guide .ml-gn{grid-row:1/3;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:9.5px;display:flex;align-items:center;justify-content:center}
+.pa-mail-guide .ml-gt{font-size:10.5px;font-weight:700;color:var(--ink)}
+.pa-mail-guide .ml-gs{font-size:9.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-drop{font-size:10px;color:#9A5B12;background:#FFF7E8;border:.5px solid rgba(180,120,20,.3);border-radius:7px;padding:5px 8px;text-align:center}
 `

@@ -957,7 +957,7 @@
                   onHandoffAssemble: handoffAssemble,
                 })
                 : view === 'vault'
-                  ? h('div', { className: 'pa-pane pa-vault-page' }, h(VaultPanel), h(MailPanel), h(ImapPanel))
+                  ? h('div', { className: 'pa-pane pa-vault-page' }, h(VaultPanel, { mailGuide: true }), h(MailPanel), h(ImapPanel))
                   : view === 'inbox'
                     ? h(MailInboxPane, { cases, onOpenCase: id => { if (id) { setSelectedId(id); setView('case') } } })
                   : view === 'ambient'

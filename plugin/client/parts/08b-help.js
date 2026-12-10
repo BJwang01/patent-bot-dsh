@@ -480,3 +480,81 @@
                 '去「联系我」'))
             : null))
     }
+
+    /* 密码箱页：替换「快速添加」卡片的发信账户 / IMAP 收信教程，复用使用教程的 pa-help-* 样式。 */
+    function MailThumbSend() {
+      const node = (t, sub) => h('div', { className: 'ml-node' },
+        h('span', { className: 'ml-nt' }, t),
+        sub ? h('span', { className: 'ml-ns' }, sub) : null)
+      const arrow = t => h('div', { className: 'ml-arrow' }, h('span', null, '↓'), h('em', null, t))
+      return h('div', { className: 'pa-help-thumb ml-t1', 'aria-hidden': 'true' },
+        h('div', { className: 'ml-card ml-flow' },
+          node('专利智能体', '交接包 + 附件'),
+          arrow('SMTP 登录：465 SSL 或 587 STARTTLS'),
+          node('你的邮箱服务器', '任意提供 SMTP 的邮箱'),
+          arrow('发出，并记下这封信的 Message-ID'),
+          node('代理所', '收件人')),
+        h('div', { className: 'ml-ok' }, '✓ 授权码只从密码箱取用，不进对话'))
+    }
+
+    function MailThumbImap() {
+      const node = (t, sub) => h('div', { className: 'ml-node' },
+        h('span', { className: 'ml-nt' }, t),
+        sub ? h('span', { className: 'ml-ns' }, sub) : null)
+      const arrow = t => h('div', { className: 'ml-arrow' }, h('span', null, '↓'), h('em', null, t))
+      return h('div', { className: 'pa-help-thumb ml-t2', 'aria-hidden': 'true' },
+        h('div', { className: 'ml-card ml-flow' },
+          node('你的邮箱收件箱', '任意提供 IMAP 的邮箱'),
+          arrow('有新信就通知，否则每 60 秒查一次'),
+          node('专利智能体', '只挑与案件相关的来信'),
+          arrow('归到对应案件'),
+          node('收件箱列表', '有新回信就提醒')),
+        h('div', { className: 'ml-ok' }, '✓ 取信不标已读，其他邮件不读取'))
+    }
+
+    function MailThumbAllow() {
+      const gate = (n, t, sub) => h('div', { className: 'ml-gate' },
+        h('span', { className: 'ml-gn' }, n),
+        h('span', { className: 'ml-gt' }, t),
+        h('span', { className: 'ml-gs' }, sub))
+      return h('div', { className: 'pa-help-thumb ml-t3', 'aria-hidden': 'true' },
+        h('div', { className: 'ml-card' },
+          h('div', { className: 'ml-h' }, '一封来信算不算相关'),
+          gate('1', '回复了我们发出的信', '回信头带着那封信的 Message-ID'),
+          gate('2', '发件人在白名单里', '代理所地址，或 @代理所域名'),
+          h('div', { className: 'ml-drop' }, '两条都不中 → 丢弃，不读正文')),
+        h('div', { className: 'ml-ok' }, '✓ 发过交接包的收件人会自动加入白名单'))
+    }
+
+    function MailImapGuide() {
+      return h('div', { className: 'pa-help pa-mail-guide' },
+        h('div', { className: 'pa-help-content' },
+          h('div', { className: 'pa-help-hero' },
+            h('div', null,
+              h('h1', null, 'Agent 怎么收发邮件'),
+              h('div', { className: 'sub' },
+                '三条线：',
+                h('b', null, '用 SMTP 发出'),
+                ' → ',
+                h('b', null, '用 IMAP 收回信'),
+                ' → ',
+                h('b', null, '只留下与案件相关的信'),
+                '。任何提供 SMTP / IMAP 的邮箱都可以。')),
+            h('div', { className: 'time' }, '预计阅读约 40 秒')),
+          h('div', { className: 'pa-help-steps' },
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '1'),
+                h('span', { className: 'step-t' }, '发信：插件通过 SMTP 发出')),
+              h(MailThumbSend)),
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '2'),
+                h('span', { className: 'step-t' }, '收信：插件通过 IMAP 收取')),
+              h(MailThumbImap)),
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '3'),
+                h('span', { className: 'step-t' }, '筛选：只留下与案件相关的信')),
+              h(MailThumbAllow)))))
+    }

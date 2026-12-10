@@ -4155,6 +4155,50 @@ html[data-theme="dark"] .pa-bulk-guide .cn-hit,
 html.dark .pa-bulk-guide .cn-hit,
 html[data-theme="dark"] .pa-bulk-guide .cn-mini,
 html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba(255,255,255,.1)}
+
+/* === VAULT_MAIL_GUIDE === 密码箱页：用发信账户 / IMAP 收信教程替换「快速添加」 */
+.pa-vault-page > .pa-vault-parts > .pa-mail-guide{order:2;width:100%;overflow:visible;margin:4px 0 18px}
+.pa-mail-guide .pa-help-content{width:100%;padding:14px 0 0}
+.pa-mail-guide .pa-help-thumb{display:flex;flex-direction:column;gap:8px;height:236px}
+.pa-mail-guide .ml-card{background:#fff;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:10px;padding:9px 10px;display:flex;flex-direction:column;gap:7px}
+.pa-mail-guide .ml-h{display:flex;align-items:center;font-size:12px;font-weight:700;color:var(--ink)}
+.pa-mail-guide .ml-badge{margin-left:auto;font-size:9.5px;font-weight:500;color:var(--green,#12805C);background:rgba(18,128,92,.1);border-radius:999px;padding:1px 7px}
+.pa-mail-guide .ml-count{margin-left:auto;font-size:9.5px;font-weight:400;color:var(--ink-2)}
+.pa-mail-guide .ml-grid3{display:grid;grid-template-columns:1.3fr .9fr 1.1fr;gap:6px}
+.pa-mail-guide .ml-grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:6px}
+.pa-mail-guide .ml-row{display:flex;gap:6px;align-items:center}
+.pa-mail-guide .ml-fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.pa-mail-guide .ml-k{font-size:9px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-v{display:block;font-size:10px;color:var(--ink);background:var(--paper,#F6F5F2);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:6px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.pa-mail-guide .ml-v.muted{color:#9A978F}
+.pa-mail-guide .ml-btns{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.pa-mail-guide .ml-btn{font-size:9.5px;color:#fff;background:var(--accent);border-radius:6px;padding:3px 8px;white-space:nowrap}
+.pa-mail-guide .ml-ghost{font-size:9.5px;color:var(--ink);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:6px;padding:3px 8px;background:#fff;white-space:nowrap}
+.pa-mail-guide .ml-chips{display:flex;gap:5px;flex-wrap:wrap}
+.pa-mail-guide .ml-chip{font-size:9.5px;color:var(--ink);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:999px;padding:2px 8px;background:var(--paper,#F6F5F2)}
+.pa-mail-guide .ml-ok{margin-top:auto;font-size:10.5px;color:var(--green,#12805C);background:rgba(18,128,92,.08);border-radius:7px;padding:5px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-theme="dark"] .pa-mail-guide .ml-card,
+html.dark .pa-mail-guide .ml-card,
+html[data-theme="dark"] .pa-mail-guide .ml-ghost,
+html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgba(255,255,255,.1)}
+
+.pa-mail-guide .ml-line{display:flex;align-items:center;gap:8px}
+.pa-mail-guide .ml-lk{flex:0 0 64px;font-size:10px;color:var(--ink-2);white-space:nowrap}
+.pa-mail-guide .ml-lv{flex:1;min-width:0;font-size:10.5px;color:var(--ink);background:var(--paper,#F6F5F2);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:6px;padding:3px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-lv.muted{color:#9A978F}
+
+.pa-mail-guide .ml-flow{gap:3px;flex:1;justify-content:center}
+.pa-mail-guide .ml-node{display:flex;align-items:baseline;justify-content:space-between;gap:6px;background:var(--paper,#F6F5F2);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:7px;padding:5px 8px;min-width:0}
+.pa-mail-guide .ml-nt{font-size:10.5px;font-weight:700;color:var(--ink);white-space:nowrap}
+.pa-mail-guide .ml-ns{font-size:9.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-arrow{display:flex;align-items:center;gap:6px;padding:0 4px 0 10px;line-height:1.2}
+.pa-mail-guide .ml-arrow span{font-size:11px;color:var(--accent)}
+.pa-mail-guide .ml-arrow em{font-style:normal;font-size:9.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-gate{display:grid;grid-template-columns:16px 1fr;column-gap:6px;row-gap:1px;align-items:center;background:var(--paper,#F6F5F2);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:7px;padding:6px 8px}
+.pa-mail-guide .ml-gn{grid-row:1/3;width:16px;height:16px;border-radius:50%;background:var(--accent);color:#fff;font-size:9.5px;display:flex;align-items:center;justify-content:center}
+.pa-mail-guide .ml-gt{font-size:10.5px;font-weight:700;color:var(--ink)}
+.pa-mail-guide .ml-gs{font-size:9.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pa-mail-guide .ml-drop{font-size:10px;color:#9A5B12;background:#FFF7E8;border:.5px solid rgba(180,120,20,.3);border-radius:7px;padding:5px 8px;text-align:center}
 `
 
     function NavIcon({ kind }) {
@@ -8504,7 +8548,7 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
     /** IMAP 收信配置：填服务器/账号/授权码，可测试连接并立即拉取。 */
     function ImapPanel() {
       const [state, setState] = React.useState(null)
-      const [form, setForm] = React.useState({ host: 'imap.qq.com', port: '993', user: '', secret: '' })
+      const [form, setForm] = React.useState({ host: '', port: '993', user: '', secret: '' })
       const [busy, setBusy] = React.useState('')
       const [notice, setNotice] = React.useState('')
       const [error, setError] = React.useState('')
@@ -8580,7 +8624,7 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
         h('div', { className: 'pa-sec-h pa-mail-title' }, h('span', { className: 'bar' }), 'IMAP 收信',
           h('span', { className: 'act' }, state?.configured ? '已配置' : '未配置')),
         h('div', { style: { fontSize: 11, color: T.sub, lineHeight: 1.8, marginBottom: 8 } },
-          '只接收与案件相关的来信：回复了我们发信线程的邮件，或来自下面白名单的邮件。',
+          '任何提供 IMAP 的邮箱都可以。只接收与案件相关的来信：回复了我们发信线程的邮件，或来自下面白名单的邮件。',
           '服务端用 SEARCH FROM / HEADER References 过滤，收件箱里的其他邮件不会被读取，也不会被保存。',
           h('br'),
           '取信一律 BODY.PEEK，不会把邮件标成已读。'),
@@ -8592,7 +8636,7 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
           '只用来和代理所往来。这样即使授权了收信，也碰不到你的私人邮件——隐私边界从"承诺"变成"账号隔离"。'),
         h('div', { className: 'pa-toolbar', style: { marginBottom: 8, flexWrap: 'wrap' } },
           h('input', {
-            className: 'pa-fld', style: { width: 160 }, placeholder: 'imap.qq.com',
+            className: 'pa-fld', style: { width: 160 }, placeholder: '邮箱服务商的 IMAP 地址',
             value: form.host, onChange: event => setForm(current => ({ ...current, host: event.target.value })),
           }),
           h('input', {
@@ -8648,7 +8692,7 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
 
     function MailPanel() {
       const [account, setAccount] = useState(null)
-      const [form, setForm] = useState({ host: 'smtp.qq.com', port: '465', secure: true, user: '', default_to: '', cc: '', password: '' })
+      const [form, setForm] = useState({ host: '', port: '465', secure: true, user: '', default_to: '', cc: '', password: '' })
       const [busy, setBusy] = useState('')
       const [notice, setNotice] = useState('')
       const [error, setError] = useState('')
@@ -8734,13 +8778,13 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
         h('div', { className: 'pa-sec-h pa-mail-title' }, h('span', { className: 'bar' }), '发信账户',
           h('span', { className: 'act' }, account?.configured ? '已配置' : '未配置')),
         h('div', { style: { fontSize: 11, color: T.sub, lineHeight: 1.8, marginBottom: 8 } },
-          'QQ 邮箱：服务器 smtp.qq.com，端口 465（SSL）。密码填 ',
+          '任何提供 SMTP 的邮箱都可以。填你邮箱服务商给的 SMTP 服务器，端口选 465（SSL）或 587（STARTTLS）。密码填邮箱的',
           h('strong', null, '授权码'),
-          '（16 位，在 QQ 邮箱设置里开启 SMTP 服务后获得），不是 QQ 登录密码。',
+          '（在邮箱设置里开启 SMTP 服务后获得），不是邮箱的登录密码。',
           h('br'),
           '授权码会存进密码箱，这里只显示"已保存"。'),
-        h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 90px 1fr', gap: 8 } },
-          field('host', 'SMTP 服务器', { placeholder: 'smtp.qq.com' }),
+        h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 112px 1fr', gap: 8 } },
+          field('host', 'SMTP 服务器', { placeholder: '邮箱服务商的 SMTP 地址' }),
           h('label', { style: { display: 'grid', gap: 3 } },
             h('span', { style: { fontSize: 10.5, color: T.sub } }, '端口'),
             h('select', {
@@ -8754,13 +8798,13 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
             },
               h('option', { value: '465' }, '465 · SSL'),
               h('option', { value: '587' }, '587 · STARTTLS'))),
-          field('user', '邮箱账号', { placeholder: 'you@qq.com' })),
+          field('user', '邮箱账号', { placeholder: 'you@example.com' })),
         h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 } },
           field('default_to', '默认收件人（代理所/律师）', { placeholder: 'attorney@example.com' }),
           field('cc', '抄送（可选）', { placeholder: 'ipr@example.com' })),
         h('div', { style: { display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, marginTop: 8, alignItems: 'end' } },
           field('password', account?.hasPassword ? '授权码（留空则沿用密码箱里已存的）' : '授权码', {
-            type: 'password', placeholder: '16 位授权码',
+            type: 'password', placeholder: '邮箱授权码',
           }),
           h('button', {
             className: 'pa-primary', disabled: Boolean(busy) || !form.host.trim() || !form.user.trim(),
@@ -8784,7 +8828,7 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
     /* ---------------------------------------------------------------- vault */
 
     /** 密码箱：值存 DSH 凭据服务，这里只管元数据、掩码与审计。 */
-    function VaultPanel() {
+    function VaultPanel({ mailGuide = false } = {}) {
       const [state, setState] = useState(null)
       const [access, setAccess] = useState([])
       const [form, setForm] = useState({ label: '', kind: 'account', purpose: '', value: '' })
@@ -8835,7 +8879,7 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
       const kindLabel = { api: 'API', mail: '邮箱', account: '账号', other: '其它' }
       const entries = state.entries ?? []
 
-      return h('div', { className: 'pa-vault-parts' },
+      return h('div', { className: 'pa-vault-parts' + (mailGuide ? ' pa-vault-parts-guide' : '') },
         h('div', {
           className: 'pa-banner ok pa-vault-intro',
           style: { alignItems: 'flex-start', lineHeight: 1.8 },
@@ -8847,7 +8891,10 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
               h('br'),
               '· 模型只能「使用」它，读不到内容；本插件的 Agent 也没有读写文件的工具',
               h('br'),
-              '· 每次取用都会留痕，访问记录在本页底部'))),
+              '· 每次取用都会留痕' + (mailGuide ? '' : '，访问记录在本页底部')))),
+        mailGuide
+          ? h(MailImapGuide)
+          : h(React.Fragment, null,
         h('div', { className: 'pa-sec pa-vault-quick' },
           h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), '快速添加',
             h('span', { className: 'act' }, '选一个类型，自动填好名称和用途')),
@@ -8964,7 +9011,8 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
         error ? h('div', { className: 'pa-banner err', role: 'alert', style: { marginTop: 8 } }, error) : null,
         notice ? h('div', { style: { marginTop: 8, fontSize: 12, color: '#10b981' } }, notice) : null),
         ),
-        h('div', { className: 'pa-vault-audit' },
+        ),
+        mailGuide ? null : h('div', { className: 'pa-vault-audit' },
           access.length
             ? h('div', { className: 'pa-sec' },
               h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), '最近访问（不含值）'),
@@ -9578,6 +9626,84 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
                 h(NavIcon, { kind: 'chat' }),
                 '去「联系我」'))
             : null))
+    }
+
+    /* 密码箱页：替换「快速添加」卡片的发信账户 / IMAP 收信教程，复用使用教程的 pa-help-* 样式。 */
+    function MailThumbSend() {
+      const node = (t, sub) => h('div', { className: 'ml-node' },
+        h('span', { className: 'ml-nt' }, t),
+        sub ? h('span', { className: 'ml-ns' }, sub) : null)
+      const arrow = t => h('div', { className: 'ml-arrow' }, h('span', null, '↓'), h('em', null, t))
+      return h('div', { className: 'pa-help-thumb ml-t1', 'aria-hidden': 'true' },
+        h('div', { className: 'ml-card ml-flow' },
+          node('专利智能体', '交接包 + 附件'),
+          arrow('SMTP 登录：465 SSL 或 587 STARTTLS'),
+          node('你的邮箱服务器', '任意提供 SMTP 的邮箱'),
+          arrow('发出，并记下这封信的 Message-ID'),
+          node('代理所', '收件人')),
+        h('div', { className: 'ml-ok' }, '✓ 授权码只从密码箱取用，不进对话'))
+    }
+
+    function MailThumbImap() {
+      const node = (t, sub) => h('div', { className: 'ml-node' },
+        h('span', { className: 'ml-nt' }, t),
+        sub ? h('span', { className: 'ml-ns' }, sub) : null)
+      const arrow = t => h('div', { className: 'ml-arrow' }, h('span', null, '↓'), h('em', null, t))
+      return h('div', { className: 'pa-help-thumb ml-t2', 'aria-hidden': 'true' },
+        h('div', { className: 'ml-card ml-flow' },
+          node('你的邮箱收件箱', '任意提供 IMAP 的邮箱'),
+          arrow('有新信就通知，否则每 60 秒查一次'),
+          node('专利智能体', '只挑与案件相关的来信'),
+          arrow('归到对应案件'),
+          node('收件箱列表', '有新回信就提醒')),
+        h('div', { className: 'ml-ok' }, '✓ 取信不标已读，其他邮件不读取'))
+    }
+
+    function MailThumbAllow() {
+      const gate = (n, t, sub) => h('div', { className: 'ml-gate' },
+        h('span', { className: 'ml-gn' }, n),
+        h('span', { className: 'ml-gt' }, t),
+        h('span', { className: 'ml-gs' }, sub))
+      return h('div', { className: 'pa-help-thumb ml-t3', 'aria-hidden': 'true' },
+        h('div', { className: 'ml-card' },
+          h('div', { className: 'ml-h' }, '一封来信算不算相关'),
+          gate('1', '回复了我们发出的信', '回信头带着那封信的 Message-ID'),
+          gate('2', '发件人在白名单里', '代理所地址，或 @代理所域名'),
+          h('div', { className: 'ml-drop' }, '两条都不中 → 丢弃，不读正文')),
+        h('div', { className: 'ml-ok' }, '✓ 发过交接包的收件人会自动加入白名单'))
+    }
+
+    function MailImapGuide() {
+      return h('div', { className: 'pa-help pa-mail-guide' },
+        h('div', { className: 'pa-help-content' },
+          h('div', { className: 'pa-help-hero' },
+            h('div', null,
+              h('h1', null, 'Agent 怎么收发邮件'),
+              h('div', { className: 'sub' },
+                '三条线：',
+                h('b', null, '用 SMTP 发出'),
+                ' → ',
+                h('b', null, '用 IMAP 收回信'),
+                ' → ',
+                h('b', null, '只留下与案件相关的信'),
+                '。任何提供 SMTP / IMAP 的邮箱都可以。')),
+            h('div', { className: 'time' }, '预计阅读约 40 秒')),
+          h('div', { className: 'pa-help-steps' },
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '1'),
+                h('span', { className: 'step-t' }, '发信：插件通过 SMTP 发出')),
+              h(MailThumbSend)),
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '2'),
+                h('span', { className: 'step-t' }, '收信：插件通过 IMAP 收取')),
+              h(MailThumbImap)),
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '3'),
+                h('span', { className: 'step-t' }, '筛选：只留下与案件相关的信')),
+              h(MailThumbAllow)))))
     }
 
     function Section() {
@@ -10539,7 +10665,7 @@ html.dark .pa-bulk-guide .cn-mini{background:rgba(56,56,63,.6);border-color:rgba
                   onHandoffAssemble: handoffAssemble,
                 })
                 : view === 'vault'
-                  ? h('div', { className: 'pa-pane pa-vault-page' }, h(VaultPanel), h(MailPanel), h(ImapPanel))
+                  ? h('div', { className: 'pa-pane pa-vault-page' }, h(VaultPanel, { mailGuide: true }), h(MailPanel), h(ImapPanel))
                   : view === 'inbox'
                     ? h(MailInboxPane, { cases, onOpenCase: id => { if (id) { setSelectedId(id); setView('case') } } })
                   : view === 'ambient'

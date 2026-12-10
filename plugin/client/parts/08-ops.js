@@ -272,7 +272,7 @@
     /** IMAP 收信配置：填服务器/账号/授权码，可测试连接并立即拉取。 */
     function ImapPanel() {
       const [state, setState] = React.useState(null)
-      const [form, setForm] = React.useState({ host: 'imap.qq.com', port: '993', user: '', secret: '' })
+      const [form, setForm] = React.useState({ host: '', port: '993', user: '', secret: '' })
       const [busy, setBusy] = React.useState('')
       const [notice, setNotice] = React.useState('')
       const [error, setError] = React.useState('')
@@ -348,7 +348,7 @@
         h('div', { className: 'pa-sec-h pa-mail-title' }, h('span', { className: 'bar' }), 'IMAP 收信',
           h('span', { className: 'act' }, state?.configured ? '已配置' : '未配置')),
         h('div', { style: { fontSize: 11, color: T.sub, lineHeight: 1.8, marginBottom: 8 } },
-          '只接收与案件相关的来信：回复了我们发信线程的邮件，或来自下面白名单的邮件。',
+          '任何提供 IMAP 的邮箱都可以。只接收与案件相关的来信：回复了我们发信线程的邮件，或来自下面白名单的邮件。',
           '服务端用 SEARCH FROM / HEADER References 过滤，收件箱里的其他邮件不会被读取，也不会被保存。',
           h('br'),
           '取信一律 BODY.PEEK，不会把邮件标成已读。'),
@@ -360,7 +360,7 @@
           '只用来和代理所往来。这样即使授权了收信，也碰不到你的私人邮件——隐私边界从"承诺"变成"账号隔离"。'),
         h('div', { className: 'pa-toolbar', style: { marginBottom: 8, flexWrap: 'wrap' } },
           h('input', {
-            className: 'pa-fld', style: { width: 160 }, placeholder: 'imap.qq.com',
+            className: 'pa-fld', style: { width: 160 }, placeholder: '邮箱服务商的 IMAP 地址',
             value: form.host, onChange: event => setForm(current => ({ ...current, host: event.target.value })),
           }),
           h('input', {
@@ -416,7 +416,7 @@
 
     function MailPanel() {
       const [account, setAccount] = useState(null)
-      const [form, setForm] = useState({ host: 'smtp.qq.com', port: '465', secure: true, user: '', default_to: '', cc: '', password: '' })
+      const [form, setForm] = useState({ host: '', port: '465', secure: true, user: '', default_to: '', cc: '', password: '' })
       const [busy, setBusy] = useState('')
       const [notice, setNotice] = useState('')
       const [error, setError] = useState('')
@@ -502,13 +502,13 @@
         h('div', { className: 'pa-sec-h pa-mail-title' }, h('span', { className: 'bar' }), '发信账户',
           h('span', { className: 'act' }, account?.configured ? '已配置' : '未配置')),
         h('div', { style: { fontSize: 11, color: T.sub, lineHeight: 1.8, marginBottom: 8 } },
-          'QQ 邮箱：服务器 smtp.qq.com，端口 465（SSL）。密码填 ',
+          '任何提供 SMTP 的邮箱都可以。填你邮箱服务商给的 SMTP 服务器，端口选 465（SSL）或 587（STARTTLS）。密码填邮箱的',
           h('strong', null, '授权码'),
-          '（16 位，在 QQ 邮箱设置里开启 SMTP 服务后获得），不是 QQ 登录密码。',
+          '（在邮箱设置里开启 SMTP 服务后获得），不是邮箱的登录密码。',
           h('br'),
           '授权码会存进密码箱，这里只显示"已保存"。'),
-        h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 90px 1fr', gap: 8 } },
-          field('host', 'SMTP 服务器', { placeholder: 'smtp.qq.com' }),
+        h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 112px 1fr', gap: 8 } },
+          field('host', 'SMTP 服务器', { placeholder: '邮箱服务商的 SMTP 地址' }),
           h('label', { style: { display: 'grid', gap: 3 } },
             h('span', { style: { fontSize: 10.5, color: T.sub } }, '端口'),
             h('select', {
@@ -522,13 +522,13 @@
             },
               h('option', { value: '465' }, '465 · SSL'),
               h('option', { value: '587' }, '587 · STARTTLS'))),
-          field('user', '邮箱账号', { placeholder: 'you@qq.com' })),
+          field('user', '邮箱账号', { placeholder: 'you@example.com' })),
         h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 } },
           field('default_to', '默认收件人（代理所/律师）', { placeholder: 'attorney@example.com' }),
           field('cc', '抄送（可选）', { placeholder: 'ipr@example.com' })),
         h('div', { style: { display: 'grid', gridTemplateColumns: '1fr auto', gap: 8, marginTop: 8, alignItems: 'end' } },
           field('password', account?.hasPassword ? '授权码（留空则沿用密码箱里已存的）' : '授权码', {
-            type: 'password', placeholder: '16 位授权码',
+            type: 'password', placeholder: '邮箱授权码',
           }),
           h('button', {
             className: 'pa-primary', disabled: Boolean(busy) || !form.host.trim() || !form.user.trim(),
@@ -552,7 +552,7 @@
     /* ---------------------------------------------------------------- vault */
 
     /** 密码箱：值存 DSH 凭据服务，这里只管元数据、掩码与审计。 */
-    function VaultPanel() {
+    function VaultPanel({ mailGuide = false } = {}) {
       const [state, setState] = useState(null)
       const [access, setAccess] = useState([])
       const [form, setForm] = useState({ label: '', kind: 'account', purpose: '', value: '' })
@@ -603,7 +603,7 @@
       const kindLabel = { api: 'API', mail: '邮箱', account: '账号', other: '其它' }
       const entries = state.entries ?? []
 
-      return h('div', { className: 'pa-vault-parts' },
+      return h('div', { className: 'pa-vault-parts' + (mailGuide ? ' pa-vault-parts-guide' : '') },
         h('div', {
           className: 'pa-banner ok pa-vault-intro',
           style: { alignItems: 'flex-start', lineHeight: 1.8 },
@@ -615,7 +615,10 @@
               h('br'),
               '· 模型只能「使用」它，读不到内容；本插件的 Agent 也没有读写文件的工具',
               h('br'),
-              '· 每次取用都会留痕，访问记录在本页底部'))),
+              '· 每次取用都会留痕' + (mailGuide ? '' : '，访问记录在本页底部')))),
+        mailGuide
+          ? h(MailImapGuide)
+          : h(React.Fragment, null,
         h('div', { className: 'pa-sec pa-vault-quick' },
           h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), '快速添加',
             h('span', { className: 'act' }, '选一个类型，自动填好名称和用途')),
@@ -732,7 +735,8 @@
         error ? h('div', { className: 'pa-banner err', role: 'alert', style: { marginTop: 8 } }, error) : null,
         notice ? h('div', { style: { marginTop: 8, fontSize: 12, color: '#10b981' } }, notice) : null),
         ),
-        h('div', { className: 'pa-vault-audit' },
+        ),
+        mailGuide ? null : h('div', { className: 'pa-vault-audit' },
           access.length
             ? h('div', { className: 'pa-sec' },
               h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), '最近访问（不含值）'),
