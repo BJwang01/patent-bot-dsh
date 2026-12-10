@@ -3907,4 +3907,22 @@ html[data-theme="dark"] .pa-help-cols .send-note,
 html.dark .pa-help-cols .send-note{background:rgba(30,30,34,.7);border-color:rgba(255,255,255,.08);color:var(--ink)}
 html[data-theme="dark"] .pa-banner .pa-banner-fb,
 html.dark .pa-banner .pa-banner-fb{background:rgba(40,40,45,.92)}
+
+/* === VAULT_PAGE_LAYOUT === */
+.pa-vault-parts{display:contents}
+.v3-page .pa-pane.pa-vault-page{display:flex;flex-direction:column;gap:0}
+.pa-vault-page > .pa-vault-parts > .pa-vault-intro{order:1}
+.pa-vault-page > .pa-vault-parts > .pa-vault-quick{order:2}
+.pa-vault-page > .pa-mail-card{order:3}
+.pa-vault-page > .pa-vault-parts > .pa-vault-audit{order:4}
+/* 卡片底色原本是半透明白，外阴影会透进卡片里；改成不透明白，阴影才落在卡片外面，有悬浮感 */
+.v3-page .pa-vault-page > .pa-mail-card,
+.pa-vault-page > .pa-mail-card{
+  background:#FFFFFF;
+  box-shadow:0 1px 2px rgba(28,24,16,.06),0 10px 22px -8px rgba(28,24,16,.16),0 26px 50px -16px rgba(28,24,16,.22);
+  border-color:rgba(28,24,16,.06);
+}
+html[data-theme="dark"] .v3-page .pa-vault-page > .pa-mail-card{box-shadow:0 2px 4px rgba(0,0,0,.3),0 16px 34px -12px rgba(0,0,0,.55)}
+.v3-page .pa-vault-page .pa-mail-card > .pa-sec-h.pa-mail-title{font-size:17px;font-weight:700;color:var(--ink);letter-spacing:.01em;padding-bottom:12px}
+.pa-vault-page .pa-mail-card > .pa-sec-h.pa-mail-title{font-size:17px;font-weight:700}
 `
