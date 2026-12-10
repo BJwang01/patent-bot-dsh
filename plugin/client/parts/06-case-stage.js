@@ -522,7 +522,7 @@
         message ? h('div', { className: 'pa-banner ok', style: { marginTop: 8 } }, message) : null)
     }
 
-    function CasePane({ detail, busy, onReload, onAgent, onGate, onTransition, onFragment, onHandoffCheck, onHandoffAssemble, notice, error, onError, onNotice }) {
+    function CasePane({ detail, busy, onReload, onAgent, onGate, onTransition, onFragment, onHandoffCheck, onHandoffAssemble, notice, error, onError, onNotice, onFeedback}) {
       const [tab, setTab] = useState('overview')
       const [agentId, setAgentId] = useState('capture')
       const [payloadText, setPayloadText] = useState('')
@@ -1014,6 +1014,11 @@
             style: { margin: '8px 12px 0', display: 'flex', gap: 8, alignItems: 'flex-start', flexShrink: 0 },
           },
             h('span', { style: { flex: 1, wordBreak: 'break-word' } }, humanError(error)),
+            h('button', {
+              type: 'button',
+              className: 'pa-banner-fb',
+              onClick: () => onFeedback?.(humanError(error)),
+            }, '反馈这个问题'),
             h('button', {
               className: 'pa-ghost', style: { padding: '4px 10px', flex: '0 0 auto' },
               onClick: () => onError?.(''),

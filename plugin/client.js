@@ -3928,6 +3928,171 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
 .pa-bp .pa-report-table td.part { color: var(--amber); font-weight: 600; }
 .pa-bp .pa-report-table td.miss { color: var(--ink-3); }
 .pa-bp .pa-report-note { font-size: var(--bp-xs); color: var(--ink-2); line-height: 1.7; }
+
+/* === HELP: tutorial + contact === */
+.v3-side .pa-help-tip{margin:8px 4px 4px;padding:10px 12px;border-radius:12px;background:var(--card,#fff);border:1px solid rgba(0,113,227,.30);box-shadow:0 6px 18px -10px rgba(28,24,16,.25)}
+.v3-side .pa-help-tip .tip-h{font-size:12.5px;font-weight:600;display:flex;align-items:center;gap:6px;color:var(--ink)}
+.v3-side .pa-help-tip .tip-badge{font-size:10px;color:#fff;background:var(--accent);border-radius:5px;padding:0 5px;line-height:16px}
+.v3-side .pa-help-tip .tip-b{font-size:11.5px;color:var(--ink-2);line-height:1.55;margin-top:3px}
+.v3-side .pa-help-tip .tip-a{display:flex;align-items:center;gap:12px;margin-top:8px}
+.v3-side .pa-help-tip .tip-btn{font:inherit;font-size:11.5px;color:#fff;background:var(--accent);border:0;border-radius:7px;padding:3px 10px;cursor:pointer}
+.v3-side .pa-help-tip .tip-skip{font:inherit;font-size:11.5px;color:var(--ink-2);background:transparent;border:0;padding:0;cursor:pointer}
+.v3-side .pa-help-tip .tip-skip:hover{color:var(--ink)}
+.v3-top .v3-stage-note{margin-left:6px;font-size:10.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3-top.help-top .v3-prog{display:none}
+.pa-banner .pa-banner-fb{flex:0 0 auto;font:inherit;font-size:12px;font-weight:500;color:var(--coral,#B94E26);background:var(--card,#fff);border:1px solid rgba(185,78,38,.35);border-radius:7px;padding:3px 10px;cursor:pointer}
+.pa-banner .pa-banner-fb:hover{background:var(--coral-wash,#FBECE4)}
+.pa-help{overflow-y:auto}
+.pa-help .pa-primary{background:var(--accent,#0071E3);background-image:none;color:#fff;border:0}
+.pa-help .pa-primary:hover:not(:disabled){background:#0077ED;background-image:none}
+.pa-help-content{width:min(900px,100%);margin:0 auto;padding:22px 4px 28px}
+.pa-help-content.contact{width:min(920px,100%)}
+.pa-help-hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.pa-help-hero h1{font-size:24px;font-weight:700;line-height:1.3;letter-spacing:.2px;margin:0;color:var(--ink)}
+.pa-help-hero .sub{font-size:14px;color:var(--ink-2);margin-top:6px}
+.pa-help-hero .sub b{color:var(--ink);font-weight:600}
+.pa-help-hero .time{flex:0 0 auto;display:flex;align-items:center;gap:6px;font-size:12px;color:var(--accent);background:var(--accent-wash);border-radius:70px;padding:4px 12px}
+.pa-help-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.pa-help-step{background:var(--card,#fff);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:12px;padding:14px 14px 16px;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(28,24,16,.04);min-width:0}
+.pa-help-step .step-h{display:flex;align-items:center;gap:8px}
+.pa-help-step .step-n{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.pa-help-step .step-t{font-size:15px;font-weight:600;color:var(--ink)}
+.pa-help-step p{font-size:12.5px;color:var(--ink-2);line-height:1.65;margin:12px 0 0}
+.pa-help-step p b{color:var(--ink);font-weight:500}
+.pa-help-step .nw{white-space:nowrap}
+.pa-help-thumb{margin-top:12px;height:236px;border-radius:10px;background:var(--paper,#F6F5F2);border:1px solid var(--hair-2,rgba(28,24,16,.05));position:relative;overflow:hidden;padding:10px}
+.pa-help-thumb.t1{display:flex;flex-direction:column}
+.pa-help-thumb .side-mini{display:flex;align-items:center;gap:8px;margin-bottom:8px;background:rgba(255,255,255,.8);border:1px solid var(--hair-2,rgba(28,24,16,.05));border-radius:8px;padding:5px 8px}
+.pa-help-thumb .nb{font-size:10.5px;color:#fff;background:var(--accent);border-radius:6px;padding:2px 8px;white-space:nowrap}
+.pa-help-thumb .ln{height:5px;width:60px;border-radius:3px;background:var(--sunk,#EFEDE7)}
+.pa-help-thumb .ln.s{width:36px}
+.pa-help-thumb.t1 .box{flex:1;display:flex;flex-direction:column;background:#fff;border:1.5px solid #B8D7F7;border-radius:10px;padding:9px 11px;font-size:11.5px;color:var(--ink);line-height:1.6;box-shadow:0 0 0 3px rgba(232,241,253,.8);min-height:0}
+.pa-help-thumb.t1 .typed{flex:1;overflow:hidden}
+.pa-help-thumb.t1 .bx-foot{display:flex;align-items:center;margin-top:6px;font-size:9.5px;color:var(--ink-2)}
+.pa-help-thumb.t1 .send{margin-left:auto;width:18px;height:18px;border-radius:50%;background:var(--accent);color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center}
+.pa-help-thumb.t2 .card{background:#fff;border:1px solid rgba(0,113,227,.16);border-radius:10px;padding:9px 10px}
+.pa-help-thumb.t2 .ch{display:flex;font-size:11px;font-weight:600;color:var(--ink)}
+.pa-help-thumb.t2 .ch span{margin-left:auto;font-weight:400;color:var(--ink-2);font-size:10px}
+.pa-help-thumb.t2 .q{font-size:10.5px;margin-top:7px;color:var(--ink)}
+.pa-help-thumb .chips{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap}
+.pa-help-thumb .chip{font-size:10px;padding:2px 7px;border-radius:7px;border:1px solid var(--hair,rgba(28,24,16,.09));background:#fff;color:var(--ink)}
+.pa-help-thumb .chip.on{border:1.5px solid var(--accent);background:var(--accent-wash);color:var(--accent);font-weight:500}
+.pa-help-thumb .chip .rec{font-size:9px;margin-left:3px;border:1px solid rgba(0,113,227,.4);border-radius:4px;padding:0 3px}
+.pa-help-thumb.t2 .inp{margin-top:6px;font-size:9.5px;color:#9A978F;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:6px;padding:3px 7px;background:#fff}
+.pa-help-thumb.t3{display:flex;flex-direction:column}
+.pa-help-thumb.t3 .done{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--ink-2);padding:3px 2px}
+.pa-help-thumb.t3 .done .v3-ic{width:11px;height:11px;color:var(--green,#12805C)}
+.pa-help-thumb.t3 .card{margin-top:6px;flex:1;background:#fff;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:10px;padding:8px 10px}
+.pa-help-thumb.t3 .ct{display:flex;align-items:center;font-size:11px;font-weight:600;color:var(--ink)}
+.pa-help-thumb.t3 .tag{font-size:9px;color:var(--coral,#B94E26);background:var(--coral-wash,#FBECE4);border-radius:5px;padding:0 5px;margin-left:6px;font-weight:400}
+.pa-help-thumb.t3 .lines{margin-top:5px;display:grid;gap:3px}
+.pa-help-thumb.t3 .lines i{display:block;height:4px;border-radius:2px;background:var(--sunk,#EFEDE7)}
+.pa-help-thumb.t3 .sign{display:flex;align-items:center;gap:6px;margin-top:8px}
+.pa-help-thumb.t3 .sb{font-size:10.5px;color:#fff;background:var(--accent);border-radius:6px;padding:4px 10px;white-space:nowrap}
+.pa-help-thumb.t3 .btn-ghost-mini{font-size:10.5px;color:var(--accent);white-space:nowrap}
+.pa-help-thumb.t3 .gate-note{margin-top:8px;font-size:10px;color:var(--ink-2);display:flex;align-items:center;gap:5px}
+.pa-help-thumb.t3 .gate-note .v3-ic{width:11px;height:11px}
+.pa-help-cta{display:flex;align-items:center;gap:12px;margin-top:20px;flex-wrap:wrap}
+.pa-help-cta .pa-primary,.pa-help-cta .pa-ghost{font-size:13px;padding:7px 16px;border-radius:9px}
+.pa-help-cta .note{font-size:12px;color:var(--ink-2)}
+.pa-help-fold{margin-top:18px;border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:12px;background:rgba(255,255,255,.7)}
+.pa-help-fold .fold-h{display:flex;align-items:center;gap:8px;padding:11px 16px;font:inherit;font-size:13px;color:var(--ink);width:100%;background:transparent;border:0;cursor:pointer;text-align:left}
+.pa-help-fold .chev{display:inline-flex;width:14px;color:var(--ink-2);transition:transform .15s ease}
+.pa-help-fold .chev.open{transform:rotate(90deg)}
+.pa-help-fold .mini-flow{margin-left:8px;font-size:12px;color:var(--ink-2);flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-help-fold .rt{margin-left:auto;font-size:11.5px;color:var(--ink-2);flex:0 0 auto}
+.pa-help-fold .flow-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;padding:2px 16px 14px;font-size:12px;color:var(--ink-2)}
+.pa-help-fold .flow-grid b{color:var(--ink);font-weight:600;margin-right:8px}
+.pa-help-link{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink-2);flex-wrap:wrap}
+.pa-help-link .lnk{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:500;font:inherit;font-size:12.5px;background:transparent;border:0;padding:0;cursor:pointer}
+.pa-help-link .lnk .v3-ic{color:var(--accent);width:14px;height:14px}
+.pa-help-disc{margin-top:14px;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+.pa-help-author{display:flex;gap:18px;align-items:flex-start;background:var(--card,#fff);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:16px;padding:18px 20px;box-shadow:0 1px 2px rgba(28,24,16,.04)}
+.pa-help-author .avatar{width:64px;height:64px;border-radius:15px;flex:0 0 auto;object-fit:cover;background:#111}
+.pa-help-author .main{flex:1;min-width:0}
+.pa-help-author .a-name{display:flex;align-items:center;gap:10px}
+.pa-help-author .a-name b{font-size:18px;font-weight:700;color:var(--ink)}
+.pa-help-author .a-role{font-size:11.5px;color:var(--accent);background:var(--accent-wash);border-radius:6px;padding:1px 8px}
+.pa-help-author .a-quote{font-size:13.5px;line-height:1.7;margin-top:6px;color:var(--ink)}
+.pa-help-author .a-meta{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pa-help-author .meta{font-size:11.5px;color:var(--ink-2);background:var(--sunk,#EFEDE7);border-radius:6px;padding:2px 8px}
+.pa-help-author .meta b{color:var(--ink);font-weight:500;font-family:var(--mono)}
+.pa-help-author .a-promise{margin-left:auto;flex:0 0 auto;width:250px;border-left:1px solid var(--hair,rgba(28,24,16,.09));padding-left:18px;font-size:12px;color:var(--ink-2);line-height:1.65}
+.pa-help-author .a-promise b{display:block;color:var(--ink);font-weight:600;font-size:12.5px;margin-bottom:2px}
+.pa-help-sec{display:flex;align-items:baseline;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pa-help-sec h2{font-size:15px;font-weight:600;margin:0;color:var(--ink)}
+.pa-help-sec span{font-size:12px;color:var(--ink-2)}
+.pa-help-intents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.pa-help-intents .intent{display:flex;gap:10px;align-items:flex-start;background:var(--card,#fff);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:12px;padding:12px 14px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
+.pa-help-intents .intent.on{border:1.5px solid var(--accent);background:var(--accent-wash);padding:11.5px 13.5px}
+.pa-help-intents .ii{width:30px;height:30px;border-radius:9px;background:var(--sunk,#EFEDE7);display:flex;align-items:center;justify-content:center;flex:0 0 auto;color:var(--ink-2)}
+.pa-help-intents .intent.on .ii{background:#fff;color:var(--accent)}
+.pa-help-intents .ii .v3-ic{width:16px;height:16px}
+.pa-help-intents b{font-size:13.5px;font-weight:600;display:block;line-height:1.4;color:var(--ink)}
+.pa-help-intents p{font-size:11.5px;color:var(--ink-2);line-height:1.5;margin:1px 0 0}
+.pa-help-intents .tick{margin-left:auto;color:var(--accent);font-size:11px;font-weight:600;flex:0 0 auto}
+.pa-help-cols{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;margin-top:14px}
+.pa-help-cols .panel{background:var(--card,#fff);border:1px solid var(--hair,rgba(28,24,16,.09));border-radius:12px;padding:14px 16px;min-width:0}
+.pa-help-cols .panel-h{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;color:var(--ink)}
+.pa-help-cols .panel-h .rt{margin-left:auto;font-size:11.5px;color:var(--ink-2);font-weight:400}
+.pa-help-cols .tmpl{margin-top:10px;width:100%;box-sizing:border-box;background:var(--paper,#F6F5F2);border:1px solid var(--hair-2,rgba(28,24,16,.05));border-radius:8px;padding:10px 12px;font:inherit;font-size:12.5px;line-height:1.85;color:var(--ink);resize:vertical;min-height:140px}
+.pa-help-cols .tmpl.fallback{min-height:160px;font-family:var(--mono);font-size:11.5px}
+.pa-help-cols .send{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pa-help-cols .send .pa-primary,.pa-help-cols .send .pa-ghost{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:7px 14px;border-radius:9px}
+.pa-help-cols .send .v3-ic{width:14px;height:14px}
+.pa-help-cols .send .pa-primary .v3-ic{color:#fff}
+.pa-help-cols .send-note{margin-top:10px;font-size:12px;color:var(--ink-2);line-height:1.65;background:var(--paper,#F6F5F2);border-radius:8px;padding:8px 12px}
+.pa-help-cols .send-note b{color:var(--ink);font-weight:500}
+.pa-help-cols .copy-note{margin-top:8px;font-size:12px;color:var(--green,#12805C)}
+.pa-help-cols .diag-btn{margin-top:10px;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:500;color:var(--accent);border:1px solid rgba(0,113,227,.35);background:var(--accent-wash);border-radius:8px;padding:5px 12px;cursor:pointer}
+.pa-help-cols .diag-btn .v3-ic{color:var(--accent);width:14px;height:14px}
+.pa-help-cols .diag{margin-top:10px;border:1px dashed var(--hair,rgba(28,24,16,.09));border-radius:8px;padding:8px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.8;color:var(--ink);white-space:pre-wrap;margin-bottom:0}
+.pa-help-cols .diag.empty{color:var(--ink-2);font-family:inherit}
+.pa-help-cols .priv{margin-top:10px;display:grid;gap:4px;font-size:11.5px;line-height:1.6;color:var(--ink)}
+.pa-help-cols .priv div{display:flex;gap:6px;align-items:flex-start}
+.pa-help-cols .priv .ok{color:var(--green,#12805C);flex:0 0 auto}
+.pa-help-cols .priv .no{color:var(--coral,#B94E26);flex:0 0 auto}
+@media (max-width:980px){
+  .pa-help-steps,.pa-help-intents,.pa-help-cols,.pa-help-fold .flow-grid{grid-template-columns:1fr}
+  .pa-help-author{flex-direction:column}
+  .pa-help-author .a-promise{width:auto;margin-left:0;border-left:0;padding-left:0;border-top:1px solid var(--hair,rgba(28,24,16,.09));padding-top:12px}
+  .pa-help-thumb{height:auto;min-height:180px}
+  .v3-top .v3-stage-note{display:none}
+}
+html[data-theme="dark"] .pa-help-step,
+html.dark .pa-help-step,
+html[data-theme="dark"] .pa-help-author,
+html.dark .pa-help-author,
+html[data-theme="dark"] .pa-help-cols .panel,
+html.dark .pa-help-cols .panel,
+html[data-theme="dark"] .pa-help-intents .intent,
+html.dark .pa-help-intents .intent,
+html[data-theme="dark"] .v3-side .pa-help-tip,
+html.dark .v3-side .pa-help-tip{background:rgba(56,56,63,.45);border-color:rgba(255,255,255,.09)}
+html[data-theme="dark"] .pa-help-fold,
+html.dark .pa-help-fold{background:rgba(40,40,45,.55)}
+html[data-theme="dark"] .pa-help-thumb,
+html.dark .pa-help-thumb{background:rgba(30,30,34,.7);border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .pa-help-thumb.t1 .box,
+html.dark .pa-help-thumb.t1 .box,
+html[data-theme="dark"] .pa-help-thumb.t2 .card,
+html.dark .pa-help-thumb.t2 .card,
+html[data-theme="dark"] .pa-help-thumb.t3 .card,
+html.dark .pa-help-thumb.t3 .card,
+html[data-theme="dark"] .pa-help-thumb .side-mini,
+html.dark .pa-help-thumb .side-mini,
+html[data-theme="dark"] .pa-help-thumb .chip,
+html.dark .pa-help-thumb .chip,
+html[data-theme="dark"] .pa-help-thumb.t2 .inp,
+html.dark .pa-help-thumb.t2 .inp,
+html[data-theme="dark"] .pa-help-intents .intent.on .ii,
+html.dark .pa-help-intents .intent.on .ii{background:rgba(40,40,45,.92);border-color:rgba(255,255,255,.12);color:var(--ink)}
+html[data-theme="dark"] .pa-help-cols .tmpl,
+html.dark .pa-help-cols .tmpl,
+html[data-theme="dark"] .pa-help-cols .send-note,
+html.dark .pa-help-cols .send-note{background:rgba(30,30,34,.7);border-color:rgba(255,255,255,.08);color:var(--ink)}
+html[data-theme="dark"] .pa-banner .pa-banner-fb,
+html.dark .pa-banner .pa-banner-fb{background:rgba(40,40,45,.92)}
 `
 
     function NavIcon({ kind }) {
@@ -3940,6 +4105,14 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
         chip: 'M4.6 4.6h6.8v6.8H4.6zM8 1.8v2.4M8 11.8v2.4M1.8 8h2.4M11.8 8h2.4',
         radar: 'M8 2.4a5.6 5.6 0 1 0 5.6 5.6M8 5.6a2.4 2.4 0 1 0 2.4 2.4M8 8l4.6-4.6',
         db: 'M3 4c0-1 2.2-1.6 5-1.6S13 3 13 4v8c0 1-2.2 1.6-5 1.6S3 13 3 12zM3 4c0 1 2.2 1.6 5 1.6S13 5 13 4M3 8c0 1 2.2 1.6 5 1.6S13 9 13 8',
+        book: 'M8 4.2C6.8 3.2 5 3 2.6 3.2v9.2C5 12.2 6.8 12.4 8 13.4c1.2-1 3-1.2 5.4-1V3.2C11 3 9.2 3.2 8 4.2zM8 4.2v9.2',
+        chat: 'M3 3.4h10v7.2H7.2L4.4 13v-2.4H3z',
+        check: 'M3.5 8.3 6.5 11l6-6.5',
+        bug: 'M5 6.5a3 3 0 0 1 6 0V10a3 3 0 0 1-6 0zM8 6.5V13M2.6 8h2.4M11 8h2.4M3.2 4.6l1.9 1.6M12.8 4.6 10.9 6.2M3.4 12.4l1.8-1.4M12.6 12.4l-1.8-1.4',
+        bulb: 'M8 2.2a4 4 0 0 0-2.3 7.3c.5.4.8.9.8 1.5h3c0-.6.3-1.1.8-1.5A4 4 0 0 0 8 2.2zM6.6 13.4h2.8',
+        copy: 'M5.5 5.5h7.5v7.5H5.5zM3 10.5V3h7.5',
+        external: 'M9 3h4v4M13 3 7.5 8.5M11.5 9.5V13h-8.5V4.5H6.5',
+        shield: 'M8 2.2 3.2 4v3.8c0 3 2 5.2 4.8 6 2.8-.8 4.8-3 4.8-6V4zM5.9 8l1.5 1.5 2.8-3',
       }
       return h('svg', { className: 'v3-ic', viewBox: '0 0 16 16', 'aria-hidden': 'true' },
         h('path', { d: d[kind] || d.list, fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinecap: 'round', strokeLinejoin: 'round' }))
@@ -6102,7 +6275,7 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
         message ? h('div', { className: 'pa-banner ok', style: { marginTop: 8 } }, message) : null)
     }
 
-    function CasePane({ detail, busy, onReload, onAgent, onGate, onTransition, onFragment, onHandoffCheck, onHandoffAssemble, notice, error, onError, onNotice }) {
+    function CasePane({ detail, busy, onReload, onAgent, onGate, onTransition, onFragment, onHandoffCheck, onHandoffAssemble, notice, error, onError, onNotice, onFeedback}) {
       const [tab, setTab] = useState('overview')
       const [agentId, setAgentId] = useState('capture')
       const [payloadText, setPayloadText] = useState('')
@@ -6594,6 +6767,11 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
             style: { margin: '8px 12px 0', display: 'flex', gap: 8, alignItems: 'flex-start', flexShrink: 0 },
           },
             h('span', { style: { flex: 1, wordBreak: 'break-word' } }, humanError(error)),
+            h('button', {
+              type: 'button',
+              className: 'pa-banner-fb',
+              onClick: () => onFeedback?.(humanError(error)),
+            }, '反馈这个问题'),
             h('button', {
               className: 'pa-ghost', style: { padding: '4px 10px', flex: '0 0 auto' },
               onClick: () => onError?.(''),
@@ -8857,6 +9035,354 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
       )
     }
 
+    /* ============================================================ help panes
+       「使用教程」与「联系我」。仓库公开前默认隐藏「去 GitHub 提 Issue」。
+       把 SHOW_GITHUB_ISSUE_BUTTON 改成 true 即可放出（见 contact 页底部注释）。 */
+
+    const PLUGIN_VERSION = '0.13.0'
+    const PLUGIN_BUILD = 'BP b153'
+    const PLUGIN_REPO = 'BJwang01/patent-bot-dsh'
+    const HELP_TUTORIAL_SEEN_KEY = 'pa-help-tutorial-seen'
+    /** 仓库仍是 private 时保持 false；bj 手动改成 public 后再改 true。 */
+    const SHOW_GITHUB_ISSUE_BUTTON = false
+    const EXAMPLE_IDEA = '我做了个弱网退避对时方法，时钟漂移消失了，续航稳定在 19 个月。帮我从这段描述拆出技术特征树，再写一份交底书草案。'
+    const HELP_DISCLAIMER = '本工具协助整理技术交底与流程材料，不代为申请专利，不保证授权；法律与撰写结论须由你或代理人自行确认。'
+
+    const INTENT_TEMPLATES = {
+      bug: {
+        key: 'bug',
+        title: '报告异常',
+        sub: '出错了、卡住了、结果不对',
+        body: '【报告异常】\n发生了什么：\n我刚才在做什么：\n我期望的结果：（可选）\n',
+      },
+      idea: {
+        key: 'idea',
+        title: '提个建议',
+        sub: '想要的功能、想改的地方',
+        body: '【提个建议】\n我希望插件能：\n现在的做法是：（可选）\n这样会更好，因为：（可选）\n',
+      },
+      ask: {
+        key: 'ask',
+        title: '聊聊用法',
+        sub: '不知道下一步怎么走',
+        body: '【聊聊用法】\n我想完成的事：\n我卡在哪一步：（想法 / 评估 / 补充九点 / 交底书 / 发律师 / 回信修改）\n',
+      },
+    }
+
+    const FLOW_STAGES = [
+      { name: '想法', note: '用一句话说清做了什么、有什么效果。' },
+      { name: '评估', note: 'Agent 给出立项建议；你签字（Gate）后才继续。', gate: true },
+      { name: '补充九点', note: '在卡片上勾选或补写关键信息。', gate: true },
+      { name: '交底书', note: '生成交底书草案；你定稿并签署后才算完成。', gate: true },
+      { name: '发律师', note: '组装交接包，确认后发给代理所。', gate: true },
+      { name: '回信修改', note: '代理所回信进来后，勾选意见再改一版。' },
+    ]
+
+    function readTutorialSeen() {
+      try {
+        if (typeof localStorage === 'undefined') return false
+        return localStorage['getItem'](HELP_TUTORIAL_SEEN_KEY) === '1'
+      } catch {
+        return false
+      }
+    }
+
+    function markTutorialSeen() {
+      try {
+        if (typeof localStorage !== 'undefined') localStorage['setItem'](HELP_TUTORIAL_SEEN_KEY, '1')
+      } catch { /* 隐私模式下忽略 */ }
+    }
+
+    function ThumbIdea() {
+      return h('div', { className: 'pa-help-thumb t1', 'aria-hidden': 'true' },
+        h('div', { className: 'side-mini' },
+          h('span', { className: 'nb' }, '+ 新想法'),
+          h('span', { className: 'ln' }),
+          h('span', { className: 'ln s' })),
+        h('div', { className: 'box' },
+          h('div', { className: 'typed' }, EXAMPLE_IDEA),
+          h('div', { className: 'bx-foot' },
+            h('span', null, 'Ctrl+Enter 发送'),
+            h('span', { className: 'send' }, '↑'))))
+    }
+
+    function ThumbCard() {
+      return h('div', { className: 'pa-help-thumb t2', 'aria-hidden': 'true' },
+        h('div', { className: 'card' },
+          h('div', { className: 'ch' }, '先回答这 3 个问题', h('span', null, '已填 2/3')),
+          h('div', { className: 'q' }, '贴标头采用哪种贴标方式？'),
+          h('div', { className: 'chips' },
+            h('span', { className: 'chip on' }, '压辊式', h('span', { className: 'rec' }, '推荐')),
+            h('span', { className: 'chip' }, '狭缝挤出式'),
+            h('span', { className: 'chip' }, '微凹版式')),
+          h('div', { className: 'inp' }, '也可以自己写（会覆盖勾选）'),
+          h('div', { className: 'q' }, '重试调度方式与定时精度？'),
+          h('div', { className: 'chips' },
+            h('span', { className: 'chip on' }, '定时器 + 随机抖动', h('span', { className: 'rec' }, '推荐')),
+            h('span', { className: 'chip' }, '硬件看门狗 + 退坡'),
+            h('span', { className: 'chip' }, '手动触发'))))
+    }
+
+    function ThumbGate() {
+      return h('div', { className: 'pa-help-thumb t3', 'aria-hidden': 'true' },
+        h('div', { className: 'done' },
+          h(NavIcon, { kind: 'check' }),
+          ' 立案评估 · 可以申请 ',
+          h('span', { style: { color: 'var(--accent)', marginLeft: 4 } }, '展开')),
+        h('div', { className: 'done' },
+          h(NavIcon, { kind: 'check' }),
+          ' 补九点 · 9 项 ',
+          h('span', { style: { color: 'var(--accent)', marginLeft: 4 } }, '展开')),
+        h('div', { className: 'card' },
+          h('div', { className: 'ct' }, '技术交底书 v3', h('span', { className: 'tag' }, '待你定稿')),
+          h('div', { className: 'lines' },
+            h('i', { style: { width: '92%' } }),
+            h('i', { style: { width: '80%' } }),
+            h('i', { style: { width: '86%' } })),
+          h('div', { className: 'lines', style: { marginTop: 7 } },
+            h('i', { style: { width: '70%' } }),
+            h('i', { style: { width: '60%' } })),
+          h('div', { className: 'sign' },
+            h('span', { className: 'sb' }, '定稿并签署'),
+            h('span', { className: 'btn-ghost-mini' }, '只重写这一章')),
+          h('div', { className: 'gate-note' },
+            h(NavIcon, { kind: 'lock' }),
+            h('span', null, '人工 Gate：你签字后，才进入下一步'))))
+    }
+
+    function TutorialPane({ onTryExample, onStartBlank, onOpenContact }) {
+      const [flowOpen, setFlowOpen] = useState(false)
+      return h('div', { className: 'pa-pane pa-help' },
+        h('div', { className: 'pa-help-content' },
+          h('div', { className: 'pa-help-hero' },
+            h('div', null,
+              h('h1', null, '1 分钟上手'),
+              h('div', { className: 'sub' },
+                '记住三步：',
+                h('b', null, '说一句想法'),
+                ' → ',
+                h('b', null, '在卡片上勾选、确认'),
+                ' → ',
+                h('b', null, '你签字，它才往下走'),
+                '。')),
+            h('div', { className: 'time' }, '预计阅读约 40 秒')),
+          h('div', { className: 'pa-help-steps' },
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '1'),
+                h('span', { className: 'step-t' }, '说一句想法')),
+              h(ThumbIdea),
+              h('p', null,
+                '点左栏 ',
+                h('b', null, '「+ 新想法」'),
+                '，像跟同事说话一样写：做了什么、有什么效果。不用整理格式。')),
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '2'),
+                h('span', { className: 'step-t' }, '在卡片上勾选、确认')),
+              h(ThumbCard),
+              h('p', null,
+                '每一步只出现一张卡，其余折叠成',
+                h('span', { className: 'nw' }, '「已完成」'),
+                '。勾选推荐项，或者自己写一句。')),
+            h('div', { className: 'pa-help-step' },
+              h('div', { className: 'step-h' },
+                h('span', { className: 'step-n' }, '3'),
+                h('span', { className: 'step-t' }, '你签字，它才往下走')),
+              h(ThumbGate),
+              h('p', null,
+                '关键节点是人工 Gate。',
+                h('b', null, '你不签字，流程不会自己往前推'),
+                '，模型也替你签不了。'))),
+          h('div', { className: 'pa-help-cta' },
+            h('button', { type: 'button', className: 'pa-primary', onClick: onTryExample }, '用示例试一次'),
+            h('button', { type: 'button', className: 'pa-ghost', onClick: onStartBlank }, '我有想法，直接开始'),
+            h('span', { className: 'note' }, '「用示例试一次」会把上面的示例句填进新想法，发送前都能改。')),
+          h('div', { className: 'pa-help-fold' },
+            h('button', {
+              type: 'button',
+              className: 'fold-h',
+              'aria-expanded': flowOpen,
+              onClick: () => setFlowOpen(open => !open),
+            },
+              h('span', { className: 'chev' + (flowOpen ? ' open' : '') }, '›'),
+              h('span', null, '完整流程 · 6 个阶段'),
+              h('span', { className: 'mini-flow' }, '想法 → 评估 → 补充九点 → 交底书 → 发律师 → 回信修改'),
+              h('span', { className: 'rt' }, flowOpen ? '收起' : '展开')),
+            flowOpen
+              ? h('div', { className: 'flow-grid' },
+                ...FLOW_STAGES.map(stage => h('div', { key: stage.name },
+                  h('b', null, stage.name + (stage.gate ? ' · Gate' : '')),
+                  h('span', null, stage.note))))
+              : null),
+          h('div', { className: 'pa-help-link' },
+            h('span', null, '还是不清楚，或者遇到异常？'),
+            h('button', { type: 'button', className: 'lnk', onClick: onOpenContact },
+              h(NavIcon, { kind: 'chat' }),
+              '去「联系我」')),
+          h('div', { className: 'pa-help-disc' }, HELP_DISCLAIMER)))
+    }
+
+    function ContactPane({
+      initialIntent = 'bug',
+      errorSummary = '',
+      caseLabel = '新想法',
+      stageLabel = '第 1 / 6 步',
+      avatarSrc = '',
+      onCopied,
+    }) {
+      const [intent, setIntent] = useState(initialIntent in INTENT_TEMPLATES ? initialIntent : 'bug')
+      const [body, setBody] = useState(() => INTENT_TEMPLATES[initialIntent in INTENT_TEMPLATES ? initialIntent : 'bug'].body)
+      const [diag, setDiag] = useState('')
+      const [copyNote, setCopyNote] = useState('')
+      const [fallback, setFallback] = useState('')
+
+      useEffect(() => {
+        const next = initialIntent in INTENT_TEMPLATES ? initialIntent : 'bug'
+        setIntent(next)
+        setBody(INTENT_TEMPLATES[next].body)
+      }, [initialIntent])
+
+      const pickIntent = key => {
+        setIntent(key)
+        setBody(INTENT_TEMPLATES[key].body)
+        setCopyNote('')
+        setFallback('')
+      }
+
+      const buildDiag = () => {
+        const lines = [
+          `插件版本　${PLUGIN_VERSION}（${PLUGIN_BUILD}）`,
+          `当前页面　${caseLabel} · ${stageLabel}`,
+          `报错摘要　${errorSummary ? String(errorSummary).slice(0, 240) : '（无）'}`,
+          `运行环境　DSH 宿主 · ${typeof navigator !== 'undefined' ? (navigator.platform || navigator.userAgentData?.platform || '未知系统') : '未知系统'}`,
+        ]
+        setDiag(lines.join('\n'))
+      }
+
+      const composePayload = () => {
+        const parts = [String(body || '').trim()]
+        if (diag) {
+          parts.push('')
+          parts.push('—— 诊断信息 ——')
+          parts.push(diag)
+        }
+        return parts.join('\n').trim() + '\n'
+      }
+
+      const copyFeedback = async () => {
+        const text = composePayload()
+        setFallback('')
+        try {
+          if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text)
+            setCopyNote('已复制到剪贴板。你可以粘贴到任何地方发给作者。')
+            onCopied?.()
+            return
+          }
+          throw new Error('no clipboard')
+        } catch {
+          setFallback(text)
+          setCopyNote('当前环境不能直接写剪贴板。请手动选中下方文本复制。')
+        }
+      }
+
+      const openIssue = () => {
+        const title = encodeURIComponent(`[${INTENT_TEMPLATES[intent].title}] `)
+        const issueBody = encodeURIComponent(composePayload())
+        const url = `https://github.com/${PLUGIN_REPO}/issues/new?title=${title}&body=${issueBody}`
+        if (typeof window !== 'undefined') window.open(url, '_blank', 'noopener,noreferrer')
+      }
+
+      return h('div', { className: 'pa-pane pa-help' },
+        h('div', { className: 'pa-help-content contact' },
+          h('div', { className: 'pa-help-author' },
+            h('img', { className: 'avatar', src: avatarSrc, alt: '' }),
+            h('div', { className: 'main' },
+              h('div', { className: 'a-name' },
+                h('b', null, 'BJwang01'),
+                h('span', { className: 'a-role' }, '插件作者')),
+              h('div', { className: 'a-quote' },
+                '这个插件是我做的。哪里不好用、哪里看不懂，或者你希望它多做点什么，都可以告诉我——每一条我都会看。'),
+              h('div', { className: 'a-meta' },
+                h('span', { className: 'meta' }, '版本 ', h('b', null, PLUGIN_VERSION)),
+                h('span', { className: 'meta' }, '开源协议 ', h('b', null, 'Apache-2.0')),
+                h('span', { className: 'meta' }, '仓库 ', h('b', null, PLUGIN_REPO)))),
+            h('div', { className: 'a-promise' },
+              h('b', null, '反馈去哪儿了'),
+              '每条我都会看。被采纳的建议，我打算写进之后的更新说明。')),
+
+          h('div', { className: 'pa-help-sec' },
+            h('h2', null, '你想跟我说什么？'),
+            h('span', null, '选一个，下面会自动换成对应的反馈模板')),
+          h('div', { className: 'pa-help-intents', role: 'radiogroup', 'aria-label': '反馈来意' },
+            ...Object.values(INTENT_TEMPLATES).map(item => h('button', {
+              key: item.key,
+              type: 'button',
+              role: 'radio',
+              'aria-checked': intent === item.key,
+              className: 'intent' + (intent === item.key ? ' on' : ''),
+              onClick: () => pickIntent(item.key),
+            },
+              h('span', { className: 'ii' }, h(NavIcon, { kind: item.key === 'bug' ? 'bug' : (item.key === 'idea' ? 'bulb' : 'chat') })),
+              h('div', null,
+                h('b', null, item.title),
+                h('p', null, item.sub)),
+              intent === item.key ? h('span', { className: 'tick' }, '已选') : null))),
+
+          h('div', { className: 'pa-help-cols' },
+            h('div', { className: 'panel' },
+              h('div', { className: 'panel-h' },
+                '反馈内容',
+                h('span', { className: 'rt' }, `模板已按「${INTENT_TEMPLATES[intent].title}」预填，可随意改`)),
+              h('textarea', {
+                className: 'tmpl',
+                rows: 8,
+                value: body,
+                onChange: event => setBody(event.target.value),
+                'aria-label': '反馈内容',
+              }),
+              h('div', { className: 'send' },
+                h('button', { type: 'button', className: 'pa-primary', onClick: copyFeedback },
+                  h(NavIcon, { kind: 'copy' }),
+                  '复制反馈内容'),
+                SHOW_GITHUB_ISSUE_BUTTON
+                  ? h('button', { type: 'button', className: 'pa-ghost', onClick: openIssue },
+                    h(NavIcon, { kind: 'external' }),
+                    '去 GitHub 提 Issue')
+                  : null),
+              SHOW_GITHUB_ISSUE_BUTTON
+                ? h('div', { className: 'send-note' },
+                  h('b', null, '两种方式都会带上你写的内容和诊断信息。'),
+                  ' 复制是随时可用的兜底；Issue 会打开 GitHub 并预填标题和正文。')
+                : null,
+              copyNote ? h('div', { className: 'copy-note' }, copyNote) : null,
+              fallback
+                ? h('textarea', {
+                  className: 'tmpl fallback',
+                  rows: 10,
+                  readOnly: true,
+                  value: fallback,
+                  onFocus: event => event.target.select(),
+                  'aria-label': '可手动复制的反馈内容',
+                })
+                : null),
+            h('div', { className: 'panel' },
+              h('div', { className: 'panel-h' }, '诊断信息', h('span', { className: 'rt' }, '可选')),
+              h('button', { type: 'button', className: 'diag-btn', onClick: buildDiag },
+                h(NavIcon, { kind: 'shield' }),
+                '一键生成诊断信息'),
+              diag
+                ? h('pre', { className: 'diag' }, diag)
+                : h('div', { className: 'diag empty' }, '点上面的按钮后，这里会显示版本、页面和报错摘要。'),
+              h('div', { className: 'priv' },
+                h('div', null, h('span', { className: 'ok' }, '✓ 会附上'), h('span', null, '插件版本、当前页面、报错摘要')),
+                h('div', null, h('span', { className: 'no' }, '✕ 不会附上'), h('span', null, '案件正文、密码、邮箱授权码')),
+                h('div', null, h('span', { className: 'ok' }, '✓ 发送前'), h('span', null, '你可以先看一遍，删掉不想给的行'))))),
+
+          h('div', { className: 'pa-help-disc' }, HELP_DISCLAIMER)))
+    }
+
     function Section() {
       return h('div', { className: 'pa-pane', style: { padding: 0, gap: 12 } },
         h('style', null, CLIENT_CSS),
@@ -9347,6 +9873,9 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
       const [busy, setBusy] = useState('')
       const [error, setError] = useState('')
       const [notice, setNotice] = useState('')
+      const [tutorialSeen, setTutorialSeen] = useState(() => readTutorialSeen())
+      const [contactIntent, setContactIntent] = useState('bug')
+      const [contactErrorSummary, setContactErrorSummary] = useState('')
 
       useEffect(() => { setError(''); setNotice('') }, [view])
       useEffect(() => { setError(''); setNotice('') }, [selectedId])
@@ -9542,16 +10071,45 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
 
       const detailById = useMemo(() => detail, [detail])
 
+      const openTutorial = () => {
+        markTutorialSeen()
+        setTutorialSeen(true)
+        setView('tutorial')
+      }
+      const dismissTutorialTip = () => {
+        markTutorialSeen()
+        setTutorialSeen(true)
+      }
+      const openContactFeedback = (summary = '') => {
+        setContactIntent('bug')
+        setContactErrorSummary(String(summary || error || ''))
+        setView('contact')
+      }
+      const startWithExample = (fillExample) => {
+        try { uiCache.drafts.set('launcher:goal', fillExample ? EXAMPLE_IDEA : '') } catch { /* ignore */ }
+        setDraft(true)
+        setSelectedId(null)
+        setView('home')
+      }
+
       const stageNow = computeStage(draft ? null : detail)
       const currentCase = cases.find(item => String(item.id) === String(selectedId)) || null
-      const headTitle = draft ? '新想法' : ((detail && detail.title) || (currentCase && currentCase.title) || '新想法')
+      const isHelp = view === 'tutorial' || view === 'contact'
+      const headTitle = isHelp
+        ? (view === 'tutorial' ? '使用教程' : '联系我')
+        : (draft ? '新想法' : ((detail && detail.title) || (currentCase && currentCase.title) || '新想法'))
       // 编辑式顶部栏：编号做眉标（等宽小字），阶段沉到进度条上方
-      const headCrumb = draft || !selectedId
-        ? 'CASE · NEW'
-        : 'CASE ' + String(selectedId).padStart(2, '0') + ' · ' + new Date().getFullYear()
+      const headCrumb = isHelp
+        ? 'HELP · 帮助'
+        : (draft || !selectedId
+          ? 'CASE · NEW'
+          : 'CASE ' + String(selectedId).padStart(2, '0') + ' · ' + new Date().getFullYear())
       const stageIndex = stageNow ? stageNow.index : 0
       const stageTotal = stageNow ? stageNow.total : 6
       const stageLabel = stageNow ? stageNow.label : '想法'
+      const helpCaseChip = draft || !selectedId
+        ? 'CASE · NEW · 新想法'
+        : ('CASE ' + String(selectedId).padStart(2, '0') + ' · ' + (currentCase && currentCase.title ? String(currentCase.title).slice(0, 18) : '案件'))
       const STAGE_PILL = [
         ['run', '等你开口'], ['wait', '等你确认'], ['wait', '等你勾选'],
         ['wait', '等你定稿'], ['wait', '等你确认'], ['wait', '等你回信'],
@@ -9560,8 +10118,12 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
         board: ['', '状态分布'], inbox: ['', '收件箱'], vault: ['', '本机保管'],
         ambient: ['', '被动捕获'],
         kernel: kernel && kernel.connected ? ['done', '在线'] : ['', '离线'],
+        tutorial: ['run', '约 1 分钟'],
+        contact: ['', '作者 BJwang01'],
       }
-      const pill = draft ? ['run', '等你开口'] : (PILLS[view] || STAGE_PILL[Math.min(stageIndex, STAGE_PILL.length - 1)])
+      const pill = isHelp
+        ? (PILLS[view] || ['', '帮助'])
+        : (draft ? ['run', '等你开口'] : (PILLS[view] || STAGE_PILL[Math.min(stageIndex, STAGE_PILL.length - 1)]))
       const NAV = [
         ['home', 'Agent', 'spark'],
         ['case', '案件台账', 'list'],
@@ -9597,6 +10159,10 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
           ['vault', '密码箱', 'lock', vaultCount, false],
           ['ambient', 'Ambient', 'radar', 0, false],
           ['kernel', '内核', 'chip', 0, false],
+        ] },
+        { title: '帮助', items: [
+          ['tutorial', '使用教程', 'book', 0, false],
+          ['contact', '联系我', 'chat', 0, false],
         ] },
       ]
 
@@ -9637,18 +10203,36 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
                 onCreate: createCase,
                 onArchive: archiveCase,
               })),
-              ...NAV_GROUPS.flatMap(group => [
-                h('div', { key: 'g-' + group.title, className: 'v3-nav-h' }, group.title),
-                ...group.items.map(([key, label, icon, count, hot]) => h('button', {
-                  key,
-                  className: 'v3-nav-i',
-                  'aria-current': view === key ? 'true' : 'false',
-                  onClick: () => setView(key),
-                },
-                  h(NavIcon, { kind: icon }),
-                  h('span', null, label),
-                  count ? h('span', { className: 'cnt' + (hot ? ' hot' : '') }, String(count)) : null)),
-              ])),
+              ...NAV_GROUPS.flatMap(group => {
+                const nodes = []
+                if (group.title === '帮助' && !tutorialSeen) {
+                  nodes.push(h('div', { key: 'help-tip', className: 'pa-help-tip', role: 'status' },
+                    h('div', { className: 'tip-h' },
+                      h('span', { className: 'tip-badge' }, '新'),
+                      '第一次用？'),
+                    h('div', { className: 'tip-b' }, '1 分钟看懂怎么用：三步，从一句话想法到交底书。'),
+                    h('div', { className: 'tip-a' },
+                      h('button', { type: 'button', className: 'tip-btn', onClick: openTutorial }, '看教程'),
+                      h('button', { type: 'button', className: 'tip-skip', onClick: dismissTutorialTip }, '知道了'))))
+                }
+                nodes.push(h('div', { key: 'g-' + group.title, className: 'v3-nav-h' }, group.title))
+                for (const [key, label, icon, count, hot] of group.items) {
+                  nodes.push(h('button', {
+                    key,
+                    className: 'v3-nav-i',
+                    'aria-current': view === key ? 'true' : 'false',
+                    onClick: () => {
+                      if (key === 'tutorial') openTutorial()
+                      else if (key === 'contact') { setContactIntent('bug'); setContactErrorSummary(''); setView('contact') }
+                      else setView(key)
+                    },
+                  },
+                    h(NavIcon, { kind: icon }),
+                    h('span', null, label),
+                    count ? h('span', { className: 'cnt' + (hot ? ' hot' : '') }, String(count)) : null))
+                }
+                return nodes
+              })),
             h('div', { className: 'v3-side-f' },
               h('div', { className: 'v3-side-stats' },
                 h('div', null, '本周新建', h('b', null, String(newThisWeek))),
@@ -9660,7 +10244,7 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
                 h('span', { style: { fontSize: 11, color: 'var(--ink-2)' } }, kernel && kernel.connected ? '内核在线' : '内核离线'),
                 h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b153')))),
           h('section', { className: 'v3-main' },
-            h('header', { className: 'v3-top' },
+            h('header', { className: 'v3-top' + (isHelp ? ' help-top' : '') },
               h('img', { className: 'v3-mark', src: HEADER_MARK_SVG, alt: '', 'aria-hidden': 'true' }),
               h('div', { className: 'v3-top-body' },
                 h('div', { className: 'v3-top-in' },
@@ -9670,9 +10254,14 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
                   h('div', { className: 'v3-pill', 'data-kind': pill[0] },
                     h('span', { className: 'dot' }), pill[1])),
                 h('div', { className: 'v3-stage' },
-                  h('span', { className: 'v3-crumb' }, '阶段'),
-                  h('span', { className: 'v3-chip-now' }, '第 ' + (stageIndex + 1) + ' / ' + stageTotal + ' · ' + stageLabel))),
-              h('div', {
+                  h('span', { className: 'v3-crumb' }, isHelp ? '当前案件' : '阶段'),
+                  h('span', { className: 'v3-chip-now' }, isHelp
+                    ? helpCaseChip
+                    : ('第 ' + (stageIndex + 1) + ' / ' + stageTotal + ' · ' + stageLabel)),
+                  isHelp
+                    ? h('span', { className: 'v3-stage-note' }, '打开帮助不会改变它的进度，关掉就回到原处')
+                    : null)),
+              isHelp ? null : h('div', {
                 className: 'v3-prog', role: 'progressbar',
                 'aria-valuemin': 1, 'aria-valuemax': stageTotal, 'aria-valuenow': stageIndex + 1,
                 'aria-label': '案件进度',
@@ -9686,6 +10275,11 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
           style: { margin: '8px 14px 0', display: 'flex', gap: 8, alignItems: 'flex-start' },
         },
           h('span', { style: { flex: 1, wordBreak: 'break-word' } }, humanError(error)),
+          h('button', {
+            type: 'button',
+            className: 'pa-banner-fb',
+            onClick: () => openContactFeedback(humanError(error)),
+          }, '反馈这个问题'),
           h('button', {
             className: 'pa-ghost', style: { padding: '4px 10px', flex: '0 0 auto' },
             onClick: () => setError(''),
@@ -9711,6 +10305,24 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
                 },
                 onNewIdea: () => setSelectedId(null),
               })
+              : view === 'tutorial'
+                ? h(TutorialPane, {
+                  onTryExample: () => startWithExample(true),
+                  onStartBlank: () => startWithExample(false),
+                  onOpenContact: () => { setContactIntent('ask'); setContactErrorSummary(''); setView('contact') },
+                })
+              : view === 'contact'
+                ? h(ContactPane, {
+                  initialIntent: contactIntent,
+                  errorSummary: contactErrorSummary,
+                  // 诊断信息只带案件编号，不带案件标题（可能含技术方案）
+                  caseLabel: draft || !selectedId
+                    ? '新想法'
+                    : 'CASE ' + String(selectedId).padStart(2, '0'),
+                  stageLabel: '第 ' + (stageIndex + 1) + ' / ' + stageTotal + ' · ' + stageLabel,
+                  avatarSrc: HEADER_MARK_SVG,
+                  onCopied: () => setNotice('反馈内容已复制'),
+                })
               : view === 'case'
                 ? h(CasePane, {
                   detail: detailById,
@@ -9719,6 +10331,7 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
                   notice,
                   onError: setError,
                   onNotice: setNotice,
+                  onFeedback: openContactFeedback,
                   onReload: () => loadDetail(selectedId),
                   onAgent: runAgent,
                   onGate: decideGate,
@@ -9757,7 +10370,7 @@ html[data-theme="dark"] .pa-bp .pa-botc-screen::after { opacity: .35; }
     }
 
     if (typeof window !== 'undefined' && window.__PA_TEST__) {
-      window.__PA_COMPONENTS__ = { NineFormCard, QuestionsCard, AssessmentCard, DisclosurePane, DocumentCard, SendCard, SearchCard, StageRail, BulkPane, computeStage, cardsForStage, unwrapArtifact, LauncherPane, WorkbenchPage, Section, InboxCard, ComposerBar, ChatBubbles, AgentReply, RunProgress, MailInboxPane, CasePane, BoardPane, KernelPane, AmbientPane, VaultPanel, MailPanel, ImapPanel, Section }
+      window.__PA_COMPONENTS__ = { NineFormCard, QuestionsCard, AssessmentCard, DisclosurePane, DocumentCard, SendCard, SearchCard, StageRail, BulkPane, computeStage, cardsForStage, unwrapArtifact, LauncherPane, WorkbenchPage, Section, InboxCard, ComposerBar, ChatBubbles, AgentReply, RunProgress, MailInboxPane, CasePane, BoardPane, KernelPane, AmbientPane, VaultPanel, MailPanel, ImapPanel, TutorialPane, ContactPane, Section }
     }
 
     return {

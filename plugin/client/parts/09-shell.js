@@ -488,6 +488,9 @@
       const [busy, setBusy] = useState('')
       const [error, setError] = useState('')
       const [notice, setNotice] = useState('')
+      const [tutorialSeen, setTutorialSeen] = useState(() => readTutorialSeen())
+      const [contactIntent, setContactIntent] = useState('bug')
+      const [contactErrorSummary, setContactErrorSummary] = useState('')
 
       useEffect(() => { setError(''); setNotice('') }, [view])
       useEffect(() => { setError(''); setNotice('') }, [selectedId])
@@ -683,16 +686,45 @@
 
       const detailById = useMemo(() => detail, [detail])
 
+      const openTutorial = () => {
+        markTutorialSeen()
+        setTutorialSeen(true)
+        setView('tutorial')
+      }
+      const dismissTutorialTip = () => {
+        markTutorialSeen()
+        setTutorialSeen(true)
+      }
+      const openContactFeedback = (summary = '') => {
+        setContactIntent('bug')
+        setContactErrorSummary(String(summary || error || ''))
+        setView('contact')
+      }
+      const startWithExample = (fillExample) => {
+        try { uiCache.drafts.set('launcher:goal', fillExample ? EXAMPLE_IDEA : '') } catch { /* ignore */ }
+        setDraft(true)
+        setSelectedId(null)
+        setView('home')
+      }
+
       const stageNow = computeStage(draft ? null : detail)
       const currentCase = cases.find(item => String(item.id) === String(selectedId)) || null
-      const headTitle = draft ? '新想法' : ((detail && detail.title) || (currentCase && currentCase.title) || '新想法')
+      const isHelp = view === 'tutorial' || view === 'contact'
+      const headTitle = isHelp
+        ? (view === 'tutorial' ? '使用教程' : '联系我')
+        : (draft ? '新想法' : ((detail && detail.title) || (currentCase && currentCase.title) || '新想法'))
       // 编辑式顶部栏：编号做眉标（等宽小字），阶段沉到进度条上方
-      const headCrumb = draft || !selectedId
-        ? 'CASE · NEW'
-        : 'CASE ' + String(selectedId).padStart(2, '0') + ' · ' + new Date().getFullYear()
+      const headCrumb = isHelp
+        ? 'HELP · 帮助'
+        : (draft || !selectedId
+          ? 'CASE · NEW'
+          : 'CASE ' + String(selectedId).padStart(2, '0') + ' · ' + new Date().getFullYear())
       const stageIndex = stageNow ? stageNow.index : 0
       const stageTotal = stageNow ? stageNow.total : 6
       const stageLabel = stageNow ? stageNow.label : '想法'
+      const helpCaseChip = draft || !selectedId
+        ? 'CASE · NEW · 新想法'
+        : ('CASE ' + String(selectedId).padStart(2, '0') + ' · ' + (currentCase && currentCase.title ? String(currentCase.title).slice(0, 18) : '案件'))
       const STAGE_PILL = [
         ['run', '等你开口'], ['wait', '等你确认'], ['wait', '等你勾选'],
         ['wait', '等你定稿'], ['wait', '等你确认'], ['wait', '等你回信'],
@@ -701,8 +733,12 @@
         board: ['', '状态分布'], inbox: ['', '收件箱'], vault: ['', '本机保管'],
         ambient: ['', '被动捕获'],
         kernel: kernel && kernel.connected ? ['done', '在线'] : ['', '离线'],
+        tutorial: ['run', '约 1 分钟'],
+        contact: ['', '作者 BJwang01'],
       }
-      const pill = draft ? ['run', '等你开口'] : (PILLS[view] || STAGE_PILL[Math.min(stageIndex, STAGE_PILL.length - 1)])
+      const pill = isHelp
+        ? (PILLS[view] || ['', '帮助'])
+        : (draft ? ['run', '等你开口'] : (PILLS[view] || STAGE_PILL[Math.min(stageIndex, STAGE_PILL.length - 1)]))
       const NAV = [
         ['home', 'Agent', 'spark'],
         ['case', '案件台账', 'list'],
@@ -738,6 +774,10 @@
           ['vault', '密码箱', 'lock', vaultCount, false],
           ['ambient', 'Ambient', 'radar', 0, false],
           ['kernel', '内核', 'chip', 0, false],
+        ] },
+        { title: '帮助', items: [
+          ['tutorial', '使用教程', 'book', 0, false],
+          ['contact', '联系我', 'chat', 0, false],
         ] },
       ]
 
@@ -778,18 +818,36 @@
                 onCreate: createCase,
                 onArchive: archiveCase,
               })),
-              ...NAV_GROUPS.flatMap(group => [
-                h('div', { key: 'g-' + group.title, className: 'v3-nav-h' }, group.title),
-                ...group.items.map(([key, label, icon, count, hot]) => h('button', {
-                  key,
-                  className: 'v3-nav-i',
-                  'aria-current': view === key ? 'true' : 'false',
-                  onClick: () => setView(key),
-                },
-                  h(NavIcon, { kind: icon }),
-                  h('span', null, label),
-                  count ? h('span', { className: 'cnt' + (hot ? ' hot' : '') }, String(count)) : null)),
-              ])),
+              ...NAV_GROUPS.flatMap(group => {
+                const nodes = []
+                if (group.title === '帮助' && !tutorialSeen) {
+                  nodes.push(h('div', { key: 'help-tip', className: 'pa-help-tip', role: 'status' },
+                    h('div', { className: 'tip-h' },
+                      h('span', { className: 'tip-badge' }, '新'),
+                      '第一次用？'),
+                    h('div', { className: 'tip-b' }, '1 分钟看懂怎么用：三步，从一句话想法到交底书。'),
+                    h('div', { className: 'tip-a' },
+                      h('button', { type: 'button', className: 'tip-btn', onClick: openTutorial }, '看教程'),
+                      h('button', { type: 'button', className: 'tip-skip', onClick: dismissTutorialTip }, '知道了'))))
+                }
+                nodes.push(h('div', { key: 'g-' + group.title, className: 'v3-nav-h' }, group.title))
+                for (const [key, label, icon, count, hot] of group.items) {
+                  nodes.push(h('button', {
+                    key,
+                    className: 'v3-nav-i',
+                    'aria-current': view === key ? 'true' : 'false',
+                    onClick: () => {
+                      if (key === 'tutorial') openTutorial()
+                      else if (key === 'contact') { setContactIntent('bug'); setContactErrorSummary(''); setView('contact') }
+                      else setView(key)
+                    },
+                  },
+                    h(NavIcon, { kind: icon }),
+                    h('span', null, label),
+                    count ? h('span', { className: 'cnt' + (hot ? ' hot' : '') }, String(count)) : null))
+                }
+                return nodes
+              })),
             h('div', { className: 'v3-side-f' },
               h('div', { className: 'v3-side-stats' },
                 h('div', null, '本周新建', h('b', null, String(newThisWeek))),
@@ -801,7 +859,7 @@
                 h('span', { style: { fontSize: 11, color: 'var(--ink-2)' } }, kernel && kernel.connected ? '内核在线' : '内核离线'),
                 h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b153')))),
           h('section', { className: 'v3-main' },
-            h('header', { className: 'v3-top' },
+            h('header', { className: 'v3-top' + (isHelp ? ' help-top' : '') },
               h('img', { className: 'v3-mark', src: HEADER_MARK_SVG, alt: '', 'aria-hidden': 'true' }),
               h('div', { className: 'v3-top-body' },
                 h('div', { className: 'v3-top-in' },
@@ -811,9 +869,14 @@
                   h('div', { className: 'v3-pill', 'data-kind': pill[0] },
                     h('span', { className: 'dot' }), pill[1])),
                 h('div', { className: 'v3-stage' },
-                  h('span', { className: 'v3-crumb' }, '阶段'),
-                  h('span', { className: 'v3-chip-now' }, '第 ' + (stageIndex + 1) + ' / ' + stageTotal + ' · ' + stageLabel))),
-              h('div', {
+                  h('span', { className: 'v3-crumb' }, isHelp ? '当前案件' : '阶段'),
+                  h('span', { className: 'v3-chip-now' }, isHelp
+                    ? helpCaseChip
+                    : ('第 ' + (stageIndex + 1) + ' / ' + stageTotal + ' · ' + stageLabel)),
+                  isHelp
+                    ? h('span', { className: 'v3-stage-note' }, '打开帮助不会改变它的进度，关掉就回到原处')
+                    : null)),
+              isHelp ? null : h('div', {
                 className: 'v3-prog', role: 'progressbar',
                 'aria-valuemin': 1, 'aria-valuemax': stageTotal, 'aria-valuenow': stageIndex + 1,
                 'aria-label': '案件进度',
@@ -827,6 +890,11 @@
           style: { margin: '8px 14px 0', display: 'flex', gap: 8, alignItems: 'flex-start' },
         },
           h('span', { style: { flex: 1, wordBreak: 'break-word' } }, humanError(error)),
+          h('button', {
+            type: 'button',
+            className: 'pa-banner-fb',
+            onClick: () => openContactFeedback(humanError(error)),
+          }, '反馈这个问题'),
           h('button', {
             className: 'pa-ghost', style: { padding: '4px 10px', flex: '0 0 auto' },
             onClick: () => setError(''),
@@ -852,6 +920,24 @@
                 },
                 onNewIdea: () => setSelectedId(null),
               })
+              : view === 'tutorial'
+                ? h(TutorialPane, {
+                  onTryExample: () => startWithExample(true),
+                  onStartBlank: () => startWithExample(false),
+                  onOpenContact: () => { setContactIntent('ask'); setContactErrorSummary(''); setView('contact') },
+                })
+              : view === 'contact'
+                ? h(ContactPane, {
+                  initialIntent: contactIntent,
+                  errorSummary: contactErrorSummary,
+                  // 诊断信息只带案件编号，不带案件标题（可能含技术方案）
+                  caseLabel: draft || !selectedId
+                    ? '新想法'
+                    : 'CASE ' + String(selectedId).padStart(2, '0'),
+                  stageLabel: '第 ' + (stageIndex + 1) + ' / ' + stageTotal + ' · ' + stageLabel,
+                  avatarSrc: HEADER_MARK_SVG,
+                  onCopied: () => setNotice('反馈内容已复制'),
+                })
               : view === 'case'
                 ? h(CasePane, {
                   detail: detailById,
@@ -860,6 +946,7 @@
                   notice,
                   onError: setError,
                   onNotice: setNotice,
+                  onFeedback: openContactFeedback,
                   onReload: () => loadDetail(selectedId),
                   onAgent: runAgent,
                   onGate: decideGate,
