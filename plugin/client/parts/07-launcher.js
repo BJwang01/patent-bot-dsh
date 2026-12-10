@@ -1158,7 +1158,7 @@
               target === 'new' ? 'CASE No. NEW' : `CASE No. ${String(target).padStart(2, '0')} / ${new Date().getFullYear()}`),
             h('div', { className: 'top-right' },
               h('span', { className: 'doc-no' }, 'DWG. 01 — WORKSPACE'),
-            h('span', { className: 'pa-bp-badge' }, 'BP b153'),
+            h('span', { className: 'pa-bp-badge' }, 'BP b154'),
               h('span', { className: 'live' }, running ? 'RUNNING' : 'ONLINE'))),
           h('section', { className: 'hero' },
             h('div', { className: 'hero-grid' },
