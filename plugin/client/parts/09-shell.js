@@ -857,7 +857,7 @@
               h('div', { className: 'v3-demo' },
                 h('span', { className: kernel && kernel.connected ? 'v3-dot on' : 'v3-dot' }),
                 h('span', { style: { fontSize: 11, color: 'var(--ink-2)' } }, kernel && kernel.connected ? '内核在线' : '内核离线'),
-                h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b153')))),
+                h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b154')))),
           h('section', { className: 'v3-main' },
             h('header', { className: 'v3-top' + (isHelp ? ' help-top' : '') },
               h('img', { className: 'v3-mark', src: HEADER_MARK_SVG, alt: '', 'aria-hidden': 'true' }),
