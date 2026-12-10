@@ -24,6 +24,7 @@ const order = [
   '06-case-stage.js',
   '07-launcher.js',
   '08-ops.js',
+  '08b-help.js',
   '09-shell.js',
   '10-register.js',
 ]

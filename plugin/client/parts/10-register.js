@@ -1,5 +1,5 @@
     if (typeof window !== 'undefined' && window.__PA_TEST__) {
-      window.__PA_COMPONENTS__ = { NineFormCard, QuestionsCard, AssessmentCard, DisclosurePane, DocumentCard, SendCard, SearchCard, StageRail, BulkPane, computeStage, cardsForStage, unwrapArtifact, LauncherPane, WorkbenchPage, Section, InboxCard, ComposerBar, ChatBubbles, AgentReply, RunProgress, MailInboxPane, CasePane, BoardPane, KernelPane, AmbientPane, VaultPanel, MailPanel, ImapPanel, Section }
+      window.__PA_COMPONENTS__ = { NineFormCard, QuestionsCard, AssessmentCard, DisclosurePane, DocumentCard, SendCard, SearchCard, StageRail, BulkPane, computeStage, cardsForStage, unwrapArtifact, LauncherPane, WorkbenchPage, Section, InboxCard, ComposerBar, ChatBubbles, AgentReply, RunProgress, MailInboxPane, CasePane, BoardPane, KernelPane, AmbientPane, VaultPanel, MailPanel, ImapPanel, TutorialPane, ContactPane, Section }
     }
 
     return {
