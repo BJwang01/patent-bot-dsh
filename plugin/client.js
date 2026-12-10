@@ -4101,6 +4101,7 @@ html.dark .pa-banner .pa-banner-fb{background:rgba(40,40,45,.92)}
 .pa-vault-page > .pa-vault-parts > .pa-vault-quick{order:2}
 .pa-vault-page > .pa-mail-card{order:3}
 .pa-vault-page > .pa-vault-parts > .pa-vault-audit{order:4}
+.v3-main .pa-pane.pa-vault-page{height:100%!important;max-height:100%!important;min-height:0!important;overflow-y:auto!important;box-sizing:border-box!important}
 /* 卡片底色原本是半透明白，外阴影会透进卡片里；改成不透明白，阴影才落在卡片外面，有悬浮感 */
 .v3-page .pa-vault-page > .pa-mail-card,
 .pa-vault-page > .pa-mail-card{
@@ -7992,7 +7993,7 @@ html[data-theme="dark"] .v3-page .pa-vault-page > .pa-mail-card{box-shadow:0 2px
               target === 'new' ? 'CASE No. NEW' : `CASE No. ${String(target).padStart(2, '0')} / ${new Date().getFullYear()}`),
             h('div', { className: 'top-right' },
               h('span', { className: 'doc-no' }, 'DWG. 01 — WORKSPACE'),
-            h('span', { className: 'pa-bp-badge' }, 'BP b154'),
+            h('span', { className: 'pa-bp-badge' }, 'BP b155'),
               h('span', { className: 'live' }, running ? 'RUNNING' : 'ONLINE'))),
           h('section', { className: 'hero' },
             h('div', { className: 'hero-grid' },
@@ -10260,7 +10261,7 @@ html[data-theme="dark"] .v3-page .pa-vault-page > .pa-mail-card{box-shadow:0 2px
               h('div', { className: 'v3-demo' },
                 h('span', { className: kernel && kernel.connected ? 'v3-dot on' : 'v3-dot' }),
                 h('span', { style: { fontSize: 11, color: 'var(--ink-2)' } }, kernel && kernel.connected ? '内核在线' : '内核离线'),
-                h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b154')))),
+                h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b155')))),
           h('section', { className: 'v3-main' },
             h('header', { className: 'v3-top' + (isHelp ? ' help-top' : '') },
               h('img', { className: 'v3-mark', src: HEADER_MARK_SVG, alt: '', 'aria-hidden': 'true' }),

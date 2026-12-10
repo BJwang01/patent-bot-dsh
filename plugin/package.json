@@ -1,6 +1,6 @@
 {
   "name": "patent-bot-dsh",
-  "version": "0.13.1",
+  "version": "0.13.2",
   "description": "专利工作 Agent · DeepSeek Harness 插件：立项评估、九点交底书、检索报告、交接包与 OA 答复",
   "license": "PolyForm-Noncommercial-1.0.0",
   "repository": {

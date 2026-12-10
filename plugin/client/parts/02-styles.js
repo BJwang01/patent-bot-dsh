@@ -3915,6 +3915,7 @@ html.dark .pa-banner .pa-banner-fb{background:rgba(40,40,45,.92)}
 .pa-vault-page > .pa-vault-parts > .pa-vault-quick{order:2}
 .pa-vault-page > .pa-mail-card{order:3}
 .pa-vault-page > .pa-vault-parts > .pa-vault-audit{order:4}
+.v3-main .pa-pane.pa-vault-page{height:100%!important;max-height:100%!important;min-height:0!important;overflow-y:auto!important;box-sizing:border-box!important}
 /* 卡片底色原本是半透明白，外阴影会透进卡片里；改成不透明白，阴影才落在卡片外面，有悬浮感 */
 .v3-page .pa-vault-page > .pa-mail-card,
 .pa-vault-page > .pa-mail-card{

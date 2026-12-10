@@ -153,6 +153,14 @@ check('九点候选读取的是产物内容', /function unwrapArtifact\(/.test(s
   check('机器小人仍用 BOT_SVG', (source.match(/\$\{BOT_SVG\}/g) || []).length === 2, source.match(/\$\{BOT_SVG\}/g))
 }
 
+/* 17) 密码箱页滚动：.pa-main 默认 height:100%+overflow:hidden 会把超高内容裁掉 */
+{
+  check('密码箱页自己成为滚动容器（不被 .pa-main 裁切）',
+    source.includes('.v3-main .pa-pane.pa-vault-page{height:100%!important')
+    && source.includes('overflow-y:auto!important;box-sizing:border-box!important'), '')
+  check('密码箱页仍保留 .pa-vault-page 类', source.includes("className: 'pa-pane pa-vault-page'"), '')
+}
+
 const failed = results.filter(ok => !ok).length
 console.log(`\n${results.length - failed}/${results.length} passed`)
 process.exit(failed ? 1 : 0)
