@@ -344,8 +344,8 @@
         setNotice(`已清除本地邮件记录 ${data?.removed ?? 0} 条`)
       })
 
-      return h('div', { className: 'pa-sec' },
-        h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), 'IMAP 收信',
+      return h('div', { className: 'pa-sec pa-mail-card' },
+        h('div', { className: 'pa-sec-h pa-mail-title' }, h('span', { className: 'bar' }), 'IMAP 收信',
           h('span', { className: 'act' }, state?.configured ? '已配置' : '未配置')),
         h('div', { style: { fontSize: 11, color: T.sub, lineHeight: 1.8, marginBottom: 8 } },
           '只接收与案件相关的来信：回复了我们发信线程的邮件，或来自下面白名单的邮件。',
@@ -498,8 +498,8 @@
           ...extra,
         }))
 
-      return h('div', { className: 'pa-sec' },
-        h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), '发信账户',
+      return h('div', { className: 'pa-sec pa-mail-card' },
+        h('div', { className: 'pa-sec-h pa-mail-title' }, h('span', { className: 'bar' }), '发信账户',
           h('span', { className: 'act' }, account?.configured ? '已配置' : '未配置')),
         h('div', { style: { fontSize: 11, color: T.sub, lineHeight: 1.8, marginBottom: 8 } },
           'QQ 邮箱：服务器 smtp.qq.com，端口 465（SSL）。密码填 ',
@@ -603,9 +603,9 @@
       const kindLabel = { api: 'API', mail: '邮箱', account: '账号', other: '其它' }
       const entries = state.entries ?? []
 
-      return h('div', { style: { display: 'grid', gap: 10 } },
+      return h('div', { className: 'pa-vault-parts' },
         h('div', {
-          className: 'pa-banner ok',
+          className: 'pa-banner ok pa-vault-intro',
           style: { alignItems: 'flex-start', lineHeight: 1.8 },
         },
           h('div', { style: { flex: 1 } },
@@ -616,7 +616,7 @@
               '· 模型只能「使用」它，读不到内容；本插件的 Agent 也没有读写文件的工具',
               h('br'),
               '· 每次取用都会留痕，访问记录在本页底部'))),
-        h('div', { className: 'pa-sec' },
+        h('div', { className: 'pa-sec pa-vault-quick' },
           h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), '快速添加',
             h('span', { className: 'act' }, '选一个类型，自动填好名称和用途')),
           h('div', { style: { display: 'flex', gap: 6, flexWrap: 'wrap' } },
@@ -630,10 +630,8 @@
                 setForm(current => ({ ...current, label, kind, purpose }))
                 setNotice('已填入「' + label + '」，在下面粘贴具体的值即可')
               },
-            }, label)))),
-        h('div', { className: 'pa-sec' },
-        h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), '密码箱',
-          h('span', { className: 'act' }, '值不进模型上下文，工具只按别名取用')),
+            }, label))),
+        h('div', { style: { marginTop: 14, paddingTop: 14, borderTop: '.5px solid var(--hair, rgba(28,24,16,.1))' } },
         !available
           ? h('div', { className: 'pa-banner err', role: 'alert' },
             h('div', null, '当前运行时未提供凭据服务（ctx.credentials），密码箱不可用；模型 API Key 仍会以明文保存在 config.json。'))
@@ -730,18 +728,20 @@
                     ? `已把 ${result.moved.length} 个模型 API Key 迁进密码箱，config.json 里不再有明文`
                     : '没有需要迁移的明文 Key')
                 }),
-              }, busy === 'migrate' ? '迁移中…' : '把现有明文 Key 迁进密码箱')),
-            access.length
-              ? h('div', { style: { marginTop: 10 } },
-                h('div', { style: { fontSize: 10.5, color: T.sub, marginBottom: 4 } }, '最近访问（不含值）'),
-                ...access.slice(0, 6).map(row => h('div', {
-                  key: row.id,
-                  style: { fontSize: 10, color: T.sub, fontFamily: 'ui-monospace, monospace', padding: '2px 0' },
-                }, `${row.created_at} · ${row.action} · ${row.tool || 'host'} · ${row.outcome}`)))
-              : null),
+              }, busy === 'migrate' ? '迁移中…' : '把现有明文 Key 迁进密码箱'))),
         error ? h('div', { className: 'pa-banner err', role: 'alert', style: { marginTop: 8 } }, error) : null,
-        notice ? h('div', { style: { marginTop: 8, fontSize: 12, color: '#10b981' } }, notice) : null,
-      ))
+        notice ? h('div', { style: { marginTop: 8, fontSize: 12, color: '#10b981' } }, notice) : null),
+        ),
+        h('div', { className: 'pa-vault-audit' },
+          access.length
+            ? h('div', { className: 'pa-sec' },
+              h('div', { className: 'pa-sec-h' }, h('span', { className: 'bar' }), '最近访问（不含值）'),
+              ...access.slice(0, 6).map(row => h('div', {
+                key: row.id,
+                style: { fontSize: 10, color: T.sub, fontFamily: 'ui-monospace, monospace', padding: '2px 0' },
+              }, `${row.created_at} · ${row.action} · ${row.tool || 'host'} · ${row.outcome}`)))
+            : null),
+      )
     }
 
     /** Per-stage model routing: each capability can use its own model/budget. */
