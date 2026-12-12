@@ -9146,15 +9146,14 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
     }
 
     /* ============================================================ help panes
-       「使用教程」与「联系我」。仓库公开前默认隐藏「去 GitHub 提 Issue」。
-       把 SHOW_GITHUB_ISSUE_BUTTON 改成 true 即可放出（见 contact 页底部注释）。 */
+       「使用教程」与「联系我」。仓库已公开，「去 GitHub 提 Issue」已打开。 */
 
     const PLUGIN_VERSION = '0.13.0'
     const PLUGIN_BUILD = 'BP b153'
     const PLUGIN_REPO = 'BJwang01/patent-bot-dsh'
     const HELP_TUTORIAL_SEEN_KEY = 'pa-help-tutorial-seen'
-    /** 仓库仍是 private 时保持 false；bj 手动改成 public 后再改 true。 */
-    const SHOW_GITHUB_ISSUE_BUTTON = false
+    /** 仓库已公开，放出「去 GitHub 提 Issue」。 */
+    const SHOW_GITHUB_ISSUE_BUTTON = true
     const EXAMPLE_IDEA = '我做了个弱网退避对时方法，时钟漂移消失了，续航稳定在 19 个月。帮我从这段描述拆出技术特征树，再写一份交底书草案。'
     const HELP_DISCLAIMER = '本工具协助整理技术交底与流程材料，不代为申请专利，不保证授权；法律与撰写结论须由你或代理人自行确认。'
 
