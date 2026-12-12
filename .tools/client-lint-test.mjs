@@ -161,6 +161,16 @@ check('九点候选读取的是产物内容', /function unwrapArtifact\(/.test(s
   check('密码箱页仍保留 .pa-vault-page 类', source.includes("className: 'pa-pane pa-vault-page'"), '')
 }
 
+/* 18) 帮助页的版本/构建号不能过期：必须与 package.json、徽标一致 */
+{
+  const pkgVersion = JSON.parse(fs.readFileSync(new URL('../plugin/package.json', import.meta.url), 'utf8')).version
+  const versionHit = source.match(/const PLUGIN_VERSION = '([^']+)'/)
+  const buildHit = source.match(/const PLUGIN_BUILD = '(BP b\d+)'/)
+  const badgeHit = source.match(/pa-bp-badge'\s*\},\s*'(BP b\d+)'/)
+  check('帮助页 PLUGIN_VERSION 与 package.json 一致', Boolean(versionHit) && versionHit[1] === pkgVersion, { versionHit: versionHit?.[1], pkgVersion })
+  check('帮助页 PLUGIN_BUILD 与页面徽标一致', Boolean(buildHit) && Boolean(badgeHit) && buildHit[1] === badgeHit[1], { buildHit: buildHit?.[1], badgeHit: badgeHit?.[1] })
+}
+
 const failed = results.filter(ok => !ok).length
 console.log(`\n${results.length - failed}/${results.length} passed`)
 process.exit(failed ? 1 : 0)

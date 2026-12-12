@@ -1,8 +1,8 @@
     /* ============================================================ help panes
        「使用教程」与「联系我」。仓库已公开，「去 GitHub 提 Issue」已打开。 */
 
-    const PLUGIN_VERSION = '0.13.0'
-    const PLUGIN_BUILD = 'BP b153'
+    const PLUGIN_VERSION = '0.13.2'
+    const PLUGIN_BUILD = 'BP b155'
     const PLUGIN_REPO = 'BJwang01/patent-bot-dsh'
     const HELP_TUTORIAL_SEEN_KEY = 'pa-help-tutorial-seen'
     /** 仓库已公开，放出「去 GitHub 提 Issue」。 */
