@@ -151,6 +151,17 @@ npm run test:eval # 评测脚手架
 
 ---
 
+## 贡献与 Pull Request
+
+- **先开 issue 说明来意**，再提 PR；没讨论过的改动可能不被合并。
+- `main` 已开启分支保护：**任何 PR 都必须通过 CI（`确定性测试（不调用模型）`）才能合并**，同时禁止 force push、禁止删除分支。
+- CI 只跑确定性测试，不调用付费模型；来自 fork 的 PR 不会拿到本仓库的 secrets。
+- 建议用 **Squash and merge**，保持 `main` 的线性历史。
+- 不要在代码、测试或示例数据里放真实客户信息、密钥、授权码。
+- 提交即表示同意按本仓库的 [PolyForm Noncommercial 1.0.0](LICENSE) 授权。
+
+---
+
 ## License
 
 [PolyForm Noncommercial License 1.0.0](LICENSE)。Copyright 2026 BJwang01。
