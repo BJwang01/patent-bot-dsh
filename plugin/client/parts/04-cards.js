@@ -474,7 +474,10 @@
                     .catch(error => onError?.(error.message)),
                 }, '导出 Word')),
               h('div', { className: 'pa-report-concl' }, `结论：${content.conclusion ?? '需进一步检索'}`),
-              rows.length && docs.length
+              content.no_hits
+                ? h('div', { className: 'pa-report-note' },
+                  `本次检索 0 命中${content.search_error ? `（${content.search_error}）` : ''}；检索式已记录在报告里，可直接随交接包发出`)
+                : rows.length && docs.length
                 ? h('table', { className: 'pa-report-table' },
                   h('thead', null, h('tr', null,
                     h('th', null, '特征'),

@@ -186,6 +186,16 @@ check('九点候选读取的是产物内容', /function unwrapArtifact\(/.test(s
     }
   } catch { /* 开发仓根不是组合包：跳过 */ }
 }
+/* 20) 案件编号回收后会复用 id：缓存必须跟着失效，切目标不能串案件轨迹 */
+{
+  check('切案件时先保存旧目标再恢复新目标',
+    source.includes('justSwitched.current') && source.includes('targetRef.current'), '')
+  check('删除案件时清掉按 id 缓存的轨迹与草稿',
+    source.includes('uiCache.launches.delete(String(item.id))')
+    && source.includes("uiCache.drafts.delete('chat:' + item.id)"), '')
+  check('选中案件消失时回落到首页',
+    source.includes('setSelectedId(null)') && source.includes("current === 'case' ? 'home' : current"), '')
+}
 const failed = results.filter(ok => !ok).length
 console.log(`\n${results.length - failed}/${results.length} passed`)
 process.exit(failed ? 1 : 0)

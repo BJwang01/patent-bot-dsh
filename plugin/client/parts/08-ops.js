@@ -67,6 +67,12 @@
                   try {
                     await api.del(`/kernel/api/cases/${item.id}`, { confirm: true })
                     setMessage(`已删除案件 #${item.id}`)
+                    // 案件编号会被回收复用：清掉按 id 缓存的上一个案件的轨迹与草稿，
+                    // 否则同 id 的新案件会显示已删案件的流程（表现为"卡在上一个流程点"）。
+                    try {
+                      uiCache.launches.delete(String(item.id))
+                      uiCache.drafts.delete('chat:' + item.id)
+                    } catch { /* 缓存清理失败不影响删除 */ }
                     await reload?.()
                   } catch (error) {
                     setDeleteError(error.message)

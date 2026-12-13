@@ -1,6 +1,6 @@
 {
   "name": "patent-bot-dsh",
-  "version": "0.13.2",
+  "version": "0.13.3",
   "private": true,
   "description": "DSH 专利交底书插件：立项评估、九点交底书、检索报告、交接包与 OA 答复。仓库根为组合包入口，实体在 plugin/。",
   "license": "PolyForm-Noncommercial-1.0.0",

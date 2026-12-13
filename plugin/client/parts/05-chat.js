@@ -422,7 +422,7 @@
       const autoSearch = () => run('auto-search', async () => {
         const result = await api.post(`/kernel/api/cases/${caseId}/search/auto`, {})
         if (!result?.ok) throw new Error(result?.error ?? '自动检索失败')
-        setNotice(`已检索 ${result.imported} 条并生成检索报告`)
+        setNotice(result.warning ?? `已检索 ${result.imported} 条并生成检索报告`)
         await load()
         await onReload?.()
       })

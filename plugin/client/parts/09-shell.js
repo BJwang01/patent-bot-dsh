@@ -507,6 +507,15 @@
         }
       }, [])
 
+      // 案件被删除后（或编号被回收复用），当前选中的 id 可能已经不存在：回落到新想法/首页
+      useEffect(() => {
+        if (!selectedId) return
+        if (!Array.isArray(cases)) return
+        if (cases.some(item => item.id === selectedId)) return
+        setSelectedId(null)
+        setView(current => (current === 'case' ? 'home' : current))
+      }, [cases, selectedId])
+
       const loadCases = useCallback(async () => {
         try {
           const data = await api.get('/kernel/api/cases')
@@ -858,7 +867,7 @@
               h('div', { className: 'v3-demo' },
                 h('span', { className: kernel && kernel.connected ? 'v3-dot on' : 'v3-dot' }),
                 h('span', { style: { fontSize: 11, color: 'var(--ink-2)' } }, kernel && kernel.connected ? '内核在线' : '内核离线'),
-                h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b155')))),
+                h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b156')))),
           h('section', { className: 'v3-main' },
             h('header', { className: 'v3-top' + (isHelp ? ' help-top' : '') },
               h('img', { className: 'v3-mark', src: HEADER_MARK_SVG, alt: '', 'aria-hidden': 'true' }),

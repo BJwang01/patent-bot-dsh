@@ -523,14 +523,31 @@
 
       // 草稿与最近一次编排结果都留在缓存里
       useEffect(() => { uiCache.drafts.set('launcher:goal', goal) }, [goal])
-      useEffect(() => { uiCache.launches.set(target, { events, landing }) }, [target, events, landing])
 
-      // 切换目标案件时恢复该案件上一次的轨迹
+      // 目标切换：先把旧目标的轨迹存回去，再恢复新目标的轨迹。
+      // 旧写法在同一个渲染里把「旧 events」写进「新 target」，切换案件会显示上一个案件的流程。
+      const targetRef = React.useRef(target)
+      const eventsRef = React.useRef(events)
+      const landingRef = React.useRef(landing)
+      const justSwitched = React.useRef(false)
+      useEffect(() => { eventsRef.current = events }, [events])
+      useEffect(() => { landingRef.current = landing }, [landing])
       useEffect(() => {
+        const prev = targetRef.current
+        if (prev === target) return
+        uiCache.launches.set(prev, { events: eventsRef.current, landing: landingRef.current })
+        targetRef.current = target
+        justSwitched.current = true
         const snapshot = uiCache.launches.get(target)
         setEvents(snapshot?.events ?? [])
         setLanding(snapshot?.landing ?? null)
+        setRunning(false)
       }, [target])
+      useEffect(() => {
+        // 刚切换目标的那一帧不写：此时 events/landing 还是上一个案件的值
+        if (justSwitched.current) { justSwitched.current = false; return }
+        uiCache.launches.set(target, { events, landing })
+      }, [target, events, landing])
 
       // 编排结束后（或切到某个案件时）看这个案件有没有修改意见
       useEffect(() => {
@@ -1158,7 +1175,7 @@
               target === 'new' ? 'CASE No. NEW' : `CASE No. ${String(target).padStart(2, '0')} / ${new Date().getFullYear()}`),
             h('div', { className: 'top-right' },
               h('span', { className: 'doc-no' }, 'DWG. 01 — WORKSPACE'),
-            h('span', { className: 'pa-bp-badge' }, 'BP b155'),
+            h('span', { className: 'pa-bp-badge' }, 'BP b156'),
               h('span', { className: 'live' }, running ? 'RUNNING' : 'ONLINE'))),
           h('section', { className: 'hero' },
             h('div', { className: 'hero-grid' },

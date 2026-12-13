@@ -4834,7 +4834,10 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
                     .catch(error => onError?.(error.message)),
                 }, '导出 Word')),
               h('div', { className: 'pa-report-concl' }, `结论：${content.conclusion ?? '需进一步检索'}`),
-              rows.length && docs.length
+              content.no_hits
+                ? h('div', { className: 'pa-report-note' },
+                  `本次检索 0 命中${content.search_error ? `（${content.search_error}）` : ''}；检索式已记录在报告里，可直接随交接包发出`)
+                : rows.length && docs.length
                 ? h('table', { className: 'pa-report-table' },
                   h('thead', null, h('tr', null,
                     h('th', null, '特征'),
@@ -5447,7 +5450,7 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
       const autoSearch = () => run('auto-search', async () => {
         const result = await api.post(`/kernel/api/cases/${caseId}/search/auto`, {})
         if (!result?.ok) throw new Error(result?.error ?? '自动检索失败')
-        setNotice(`已检索 ${result.imported} 条并生成检索报告`)
+        setNotice(result.warning ?? `已检索 ${result.imported} 条并生成检索报告`)
         await load()
         await onReload?.()
       })
@@ -7445,14 +7448,31 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
 
       // 草稿与最近一次编排结果都留在缓存里
       useEffect(() => { uiCache.drafts.set('launcher:goal', goal) }, [goal])
-      useEffect(() => { uiCache.launches.set(target, { events, landing }) }, [target, events, landing])
 
-      // 切换目标案件时恢复该案件上一次的轨迹
+      // 目标切换：先把旧目标的轨迹存回去，再恢复新目标的轨迹。
+      // 旧写法在同一个渲染里把「旧 events」写进「新 target」，切换案件会显示上一个案件的流程。
+      const targetRef = React.useRef(target)
+      const eventsRef = React.useRef(events)
+      const landingRef = React.useRef(landing)
+      const justSwitched = React.useRef(false)
+      useEffect(() => { eventsRef.current = events }, [events])
+      useEffect(() => { landingRef.current = landing }, [landing])
       useEffect(() => {
+        const prev = targetRef.current
+        if (prev === target) return
+        uiCache.launches.set(prev, { events: eventsRef.current, landing: landingRef.current })
+        targetRef.current = target
+        justSwitched.current = true
         const snapshot = uiCache.launches.get(target)
         setEvents(snapshot?.events ?? [])
         setLanding(snapshot?.landing ?? null)
+        setRunning(false)
       }, [target])
+      useEffect(() => {
+        // 刚切换目标的那一帧不写：此时 events/landing 还是上一个案件的值
+        if (justSwitched.current) { justSwitched.current = false; return }
+        uiCache.launches.set(target, { events, landing })
+      }, [target, events, landing])
 
       // 编排结束后（或切到某个案件时）看这个案件有没有修改意见
       useEffect(() => {
@@ -8080,7 +8100,7 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
               target === 'new' ? 'CASE No. NEW' : `CASE No. ${String(target).padStart(2, '0')} / ${new Date().getFullYear()}`),
             h('div', { className: 'top-right' },
               h('span', { className: 'doc-no' }, 'DWG. 01 — WORKSPACE'),
-            h('span', { className: 'pa-bp-badge' }, 'BP b155'),
+            h('span', { className: 'pa-bp-badge' }, 'BP b156'),
               h('span', { className: 'live' }, running ? 'RUNNING' : 'ONLINE'))),
           h('section', { className: 'hero' },
             h('div', { className: 'hero-grid' },
@@ -8343,6 +8363,12 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
                   try {
                     await api.del(`/kernel/api/cases/${item.id}`, { confirm: true })
                     setMessage(`已删除案件 #${item.id}`)
+                    // 案件编号会被回收复用：清掉按 id 缓存的上一个案件的轨迹与草稿，
+                    // 否则同 id 的新案件会显示已删案件的流程（表现为"卡在上一个流程点"）。
+                    try {
+                      uiCache.launches.delete(String(item.id))
+                      uiCache.drafts.delete('chat:' + item.id)
+                    } catch { /* 缓存清理失败不影响删除 */ }
                     await reload?.()
                   } catch (error) {
                     setDeleteError(error.message)
@@ -9148,8 +9174,8 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
     /* ============================================================ help panes
        「使用教程」与「联系我」。仓库已公开，「去 GitHub 提 Issue」已打开。 */
 
-    const PLUGIN_VERSION = '0.13.2'
-    const PLUGIN_BUILD = 'BP b155'
+    const PLUGIN_VERSION = '0.13.3'
+    const PLUGIN_BUILD = 'BP b156'
     const PLUGIN_REPO = 'BJwang01/patent-bot-dsh'
     const HELP_TUTORIAL_SEEN_KEY = 'pa-help-tutorial-seen'
     /** 仓库已公开，放出「去 GitHub 提 Issue」。 */
@@ -10214,6 +10240,15 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
         }
       }, [])
 
+      // 案件被删除后（或编号被回收复用），当前选中的 id 可能已经不存在：回落到新想法/首页
+      useEffect(() => {
+        if (!selectedId) return
+        if (!Array.isArray(cases)) return
+        if (cases.some(item => item.id === selectedId)) return
+        setSelectedId(null)
+        setView(current => (current === 'case' ? 'home' : current))
+      }, [cases, selectedId])
+
       const loadCases = useCallback(async () => {
         try {
           const data = await api.get('/kernel/api/cases')
@@ -10565,7 +10600,7 @@ html.dark .pa-mail-guide .ml-ghost{background:rgba(56,56,63,.6);border-color:rgb
               h('div', { className: 'v3-demo' },
                 h('span', { className: kernel && kernel.connected ? 'v3-dot on' : 'v3-dot' }),
                 h('span', { style: { fontSize: 11, color: 'var(--ink-2)' } }, kernel && kernel.connected ? '内核在线' : '内核离线'),
-                h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b155')))),
+                h('span', { style: { marginLeft: 'auto', fontFamily: 'var(--mono)', fontSize: 10, color: 'var(--ink-2)' } }, 'BP b156')))),
           h('section', { className: 'v3-main' },
             h('header', { className: 'v3-top' + (isHelp ? ' help-top' : '') },
               h('img', { className: 'v3-mark', src: HEADER_MARK_SVG, alt: '', 'aria-hidden': 'true' }),

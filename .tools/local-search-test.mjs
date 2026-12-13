@@ -72,8 +72,12 @@ check('入库时保存了权利要求节选',
   const emptyCase = db.createCase('TEST-一键检索-无命中', '物联网', '张工')
   db.saveArtifact(emptyCase, 'search_plan', { query_groups: [{ features: ['F1'], keywords_cn: ['不存在词甲', '不存在词乙'], keywords_en: [], ipc_cpc: [] }] })
   const missed = await agents.autoSearch(emptyCase)
-  check('一键检索：没有命中时返回可执行提示，不硬生成报告',
-    missed.ok === false && /导入日包|EPO OPS/.test(missed.error) && !missed.steps.includes('report'), missed)
+  check('一键检索：没有命中时生成「0 命中」报告，不卡住流程',
+    missed.ok === true && missed.no_hits === true && missed.steps.includes('report') && /EPO OPS|导入/.test(missed.warning), missed)
+  const noHitReport = db.getArtifact(emptyCase, 'research_report')?.content
+  check('0 命中报告记录原因与检索式，不编造对比文件',
+    noHitReport?.no_hits === true && noHitReport.hits.length === 0
+    && /EPO OPS/.test(noHitReport.conclusion) && Array.isArray(noHitReport.next_queries), noHitReport?.conclusion)
 
   const hitCase = db.createCase('TEST-一键检索-有命中', '物联网', '张工')
   db.saveArtifact(hitCase, 'search_plan', { query_groups: [{ features: ['F1'], keywords_cn: ['传感节点', '对时'], keywords_en: [], ipc_cpc: [] }] })

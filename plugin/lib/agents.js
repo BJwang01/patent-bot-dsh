@@ -1543,6 +1543,47 @@ export async function runSearch(caseId, input = {}) {  const plan = store.getArt
 }
 
 /**
+ * 0 命中 / 检索未执行时的报告：记录检索式与原因，不编造对比文件。
+ * 目的是让"检索过但没命中"也能成为一份可交付的报告，而不是把流程卡死。
+ */
+export function buildNoHitReport(caseId, reason = '') {
+  requireIdeaConfirmed(caseId)
+  const plan = store.getArtifact(caseId, 'search_plan')?.content
+  const tree = store.getArtifact(caseId, 'feature_tree')?.content
+  const features = (tree?.necessary_features ?? []).map(item => ({
+    feature_id: String(item.id ?? ''),
+    feature_name: String(item.name ?? ''),
+    cells: [],
+  }))
+  const queries = (Array.isArray(plan?.query_groups) ? plan.query_groups : [])
+    .flatMap(group => (Array.isArray(group?.queries) ? group.queries : []))
+    .map(String)
+    .filter(Boolean)
+    .slice(0, 6)
+  const result = {
+    rows: features,
+    hits: [],
+    no_hits: true,
+    search_status: reason ? 'not_run' : 'no_results',
+    search_error: reason || '',
+    conclusion: reason
+      ? `本次未完成检索（${reason}）；报告按「0 命中」记录`
+      : '本次检索式在已导入样本中 0 命中',
+    risk_notes: [
+      '0 命中不代表全库没有相关文献：本次只覆盖已导入的数据源与检索式',
+      '建议扩展检索式或补同义词，再换用国知局数据 / EPO OPS 重跑',
+    ],
+    next_queries: queries,
+    coverage: { abstracts_used: 0, abstracts_total: 0 },
+    summary: { features: features.length, documents: 0, disclosed: 0, at: store.now() },
+    disclaimer: '本报告只记录本次检索式与 0 命中结果，未接入专利库全量/全文；不构成法律意见。',
+  }
+  store.saveArtifact(caseId, 'research_report', result)
+  audit(caseId, 'research', { model: '' }, 'OK', reason ? `0 命中（未执行：${reason}）` : '0 命中')
+  return result
+}
+
+/**
  * 一键检索：计划 → 检索 → 报告。任一步已有就跳过。
  * 用在发送卡的缺件提示里：用户不用记住三个工具名。
  */
@@ -1552,24 +1593,29 @@ export async function autoSearch(caseId, input = {}) {
     await planSearch(caseId)
     steps.push('plan')
   }
-  let run
+  // 检索失败 / 0 命中都不能把流程卡死：仍然出一份「0 命中」报告，
+  // 让它成为可交付的检索报告（含本次检索式与原因），律师能看出"检索过、没命中"。
+  let run = null
+  let searchError = ''
   try {
     run = await runSearch(caseId, input)
   } catch (error) {
-    return {
-      ok: false,
-      steps,
-      imported: 0,
-      error: `检索没有命中（${String(error?.message ?? error).slice(0, 120)}）。请在「数据 → 国知局批量数据」导入日包，或在检索卡片配置 EPO OPS，或用「导入检索结果」手动粘贴公开号`,
-    }
+    searchError = String(error?.message ?? error).slice(0, 120)
   }
   steps.push('search')
-  if (!run.imported) {
+  if (!run || !run.imported) {
+    const report = buildNoHitReport(caseId, searchError)
+    steps.push('report')
+    audit(caseId, 'auto_search', { model: '' }, 'OK', `0 命中：${searchError || '数据源无结果'}`)
     return {
-      ok: false,
+      ok: true,
       steps,
       imported: 0,
-      error: '检索没有命中：先在「数据 → 国知局批量数据」导入日包（本地库），或在检索卡片里配置 EPO OPS；也可以用「导入检索结果」手动粘贴公开号',
+      no_hits: true,
+      report: { rows: report.rows.length, conclusion: report.conclusion },
+      warning: searchError
+        ? `检索没有执行（${searchError}），已按「0 命中」生成检索报告`
+        : '检索没有命中，已按「0 命中」生成检索报告（含检索式与结论）',
     }
   }
   const report = await buildResearchReport(caseId)

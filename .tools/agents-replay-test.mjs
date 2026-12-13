@@ -27,6 +27,25 @@ const check = (name, ok, detail) => {
   console.log(`${ok ? 'PASS' : 'FAIL'}  ${name}${ok ? '' : '  <- ' + JSON.stringify(detail ?? '').slice(0, 300)}`)
 }
 
+/* --------------- 0 命中：一键检索仍然产出可交付的「0 命中」报告 --------------- */
+{
+  const noHitCase = db.createCase('无命中检索', '软件', '张工')
+  db.decideGate(noHitCase, 'IDEA_CONFIRM', 'PASS', '测试确认')
+  db.saveArtifact(noHitCase, 'feature_tree', {
+    necessary_features: [{ id: 'F1', name: '退避对时', detail: '30→300 s' }],
+  })
+  db.saveArtifact(noHitCase, 'search_plan', {
+    query_groups: [{ queries: ['退避 对时 弱网', '时钟漂移 补偿'] }],
+  })
+  const result = await agents.autoSearch(noHitCase)
+  check('一键检索 0 命中不再报错', result.ok === true && result.no_hits === true, result)
+  check('0 命中仍生成 research_report', Boolean(db.getArtifact(noHitCase, 'research_report')), '')
+  const content = db.getArtifact(noHitCase, 'research_report')?.content ?? {}
+  check('0 命中报告记录检索式与原因',
+    content.no_hits === true && Array.isArray(content.next_queries) && content.next_queries.length === 2,
+    content.next_queries)
+}
+
 /* ------------------------------------------------------ 录制式 fetch stub */
 let queue = []
 let calls = 0
