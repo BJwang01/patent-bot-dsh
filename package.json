@@ -13,7 +13,8 @@
   },
   "files": [
     "plugin",
-    "locale"
+    "locale",
+    "cordis.patch.yml"
   ],
   "dsh": {
     "manifestVersion": 1,
