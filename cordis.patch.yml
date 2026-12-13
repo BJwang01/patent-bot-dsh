@@ -1,0 +1,6 @@
+# 仓库根组合包：让「插件 → 添加插件 → 粘贴 GitHub 仓库地址」直接可用。
+# 插件实体在 plugin/，这里只做入口转发：row 的 name 解析到包根 exports["."] → plugin/index.js。
+- insert:
+    - id: patent-agent
+      name: patent-bot-dsh
+      config: {}

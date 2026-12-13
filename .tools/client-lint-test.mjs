@@ -1,5 +1,7 @@
 // 客户端静态检查：catch 到「用了没解构的 hook」这类会让整页空白的错误
 import fs from 'node:fs'
+import nodePath from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const path = new URL('../plugin/client.js', import.meta.url)
 const source = fs.readFileSync(path, 'utf8')
@@ -171,6 +173,19 @@ check('九点候选读取的是产物内容', /function unwrapArtifact\(/.test(s
   check('帮助页 PLUGIN_BUILD 与页面徽标一致', Boolean(buildHit) && Boolean(badgeHit) && buildHit[1] === badgeHit[1], { buildHit: buildHit?.[1], badgeHit: badgeHit?.[1] })
 }
 
+/* 19) 仓库根若是组合包入口（公开仓），version 必须与 plugin 一致 */
+{
+  try {
+    const rootManifest = JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+    if (rootManifest?.dsh?.bundle) {
+      const pluginManifest = JSON.parse(fs.readFileSync(new URL('../plugin/package.json', import.meta.url), 'utf8'))
+      check('根组合包 version 与 plugin 一致', rootManifest.version === pluginManifest.version, { root: rootManifest.version, plugin: pluginManifest.version })
+      const patchFile = nodePath.join(nodePath.dirname(fileURLToPath(import.meta.url)), '..', 'package.json')
+      const patchPath = nodePath.resolve(nodePath.dirname(patchFile), String(rootManifest.dsh.bundle.patch))
+      check('根组合包 patch 指向存在的文件', fs.existsSync(patchPath), patchPath)
+    }
+  } catch { /* 开发仓根不是组合包：跳过 */ }
+}
 const failed = results.filter(ok => !ok).length
 console.log(`\n${results.length - failed}/${results.length} passed`)
 process.exit(failed ? 1 : 0)

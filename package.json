@@ -1,10 +1,33 @@
 {
   "name": "patent-bot-dsh",
+  "version": "0.13.2",
   "private": true,
-  "description": "DeepSeek Harness patent disclosure plugin (PolyForm Noncommercial 1.0.0). Public release repo.",
+  "description": "DSH 专利交底书插件：立项评估、九点交底书、检索报告、交接包与 OA 答复。仓库根为组合包入口，实体在 plugin/。",
   "license": "PolyForm-Noncommercial-1.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./plugin/index.js",
+    "./client": "./plugin/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./plugin/icon.svg"
+  },
+  "files": [
+    "plugin",
+    "locale"
+  ],
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
   "engines": {
-    "node": ">=22"
+    "node": ">=22",
+    "dsh": ">=0.2.0-0 <0.3.0"
   },
   "scripts": {
     "test": "node .tools/run-deterministic.mjs",
