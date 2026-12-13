@@ -73,24 +73,54 @@
 
 包名 **`patent-bot-dsh`**，当前版本 **0.13.2**（以 `plugin/package.json` 为准）。
 
-### 方式 1：从 GitHub 直接安装（推荐）
+安装入口只有一个：侧栏 **插件 → 添加插件**。那个输入框接受三种输入：
 
-在 DSH 插件管理里：
+| 输入 | 本插件是否可用 | 说明 |
+| --- | --- | --- |
+| npm 包名 | ❌ | 还没发布到 npm |
+| GitHub 仓库地址 | ⚠️ 当前不可用 | 包在 `plugin/` 子目录，仓库根不是组合包，会报 `not a bundle` |
+| **本地目录路径** | ✅ **推荐** | 指向解压后的 `plugin/` 目录 |
+
+### 步骤：用本地目录安装
+
+1. 下载仓库（任选其一）：
+   - `git clone git@github.com:BJwang01/patent-bot-dsh.git`
+   - GitHub 页面 **Code → Download ZIP**，解压
+2. DSH 侧栏 **插件 → 添加插件**，粘贴**仓库里的 `plugin` 子目录**：
+
+   ```
+   D:\patent-bot-dsh\plugin          ← Windows 示例
+   /Users/you/patent-bot-dsh/plugin  ← macOS 示例
+   ```
+
+3. 点 **安装**，按提示重启 DSH。
+4. 侧栏出现 **专利智能体** 即成功。
+
+> 注意填的是 `plugin` 子目录，不是仓库根目录。DSH 会把该目录链接进 profile，之后 `git pull` 更新、重启 DSH 即可。
+
+### 开发者：命令行等价操作
+
+对 Agent 说，或直接调用插件管理工具：
+
+```
+plugin_manager install_bundle
+  → target: <仓库路径>/plugin
+```
+
+git 形式（钉死提交，适合分发）：
 
 ```
 plugin_manager install_bundle
   → target: git+https://github.com/BJwang01/patent-bot-dsh.git#<commit>&path:/plugin
 ```
 
-把 `<commit>` 换成仓库最新提交的 40 位哈希（GitHub 提交页复制）。
+### 常见报错
 
-### 方式 2：本地链接（网络不稳时）
-
-```bash
-git clone git@github.com:BJwang01/patent-bot-dsh.git
-```
-
-在 `~/.dsh/profiles/<profile>/package.json` 里把 `patent-bot-dsh` 链到 `<仓库路径>/plugin`，加入 `dsh.profile.bundles`，再 `pnpm install`。
+| 报错 | 原因 | 处理 |
+| --- | --- | --- |
+| 「连接 GitHub 超时，请尝试其他安装来源」 | 安装前会跑一次 `git ls-remote` 检查仓库，默认 **5 秒**超时；网络慢、需要代理或暂时抖动都会触发 | 改用**本地目录**安装（推荐），或换个网络重试 |
+| 「不是组合包 / not a bundle」 | 粘贴的是仓库根目录，不是 `plugin/` | 路径补上 `plugin` |
+| 「incompatible-version」 | DSH 版本不在 `0.2.x` 范围 | 升级/降级 DSH，或临时加版本豁免 |
 
 ### 装完先做这几步
 
@@ -99,9 +129,7 @@ git clone git@github.com:BJwang01/patent-bot-dsh.git
 3. **发信 / 收信（可选）**：密码箱填 SMTP / IMAP 授权码。建议专利工作单独邮箱。  
 4. **数据位置**：`~/.dsh/patent-agent/patent_agent.db`（可用环境变量 `PATENT_AGENT_DB_PATH` 覆盖）。
 
-
 ---
-
 ## 在对话里直接用
 
 领域工具注册为 DSH 工具（`patent_*` 前缀），例如：
